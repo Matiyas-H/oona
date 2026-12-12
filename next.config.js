@@ -77,6 +77,13 @@ const nextConfig = {
     // target staying correct.
     return [
       { source: "/docs", destination: "https://guide.omnia-voice.com", permanent: true },
+      // The starter kit's own pages have no counterpart in the guide, so the
+      // path-keeping rule below would send them to a 404 there. They go to
+      // the guide's front page instead; these must stay above that rule.
+      { source: "/docs/installation", destination: "https://guide.omnia-voice.com", permanent: true },
+      { source: "/docs/in-progress", destination: "https://guide.omnia-voice.com", permanent: true },
+      { source: "/docs/configuration/:path*", destination: "https://guide.omnia-voice.com", permanent: true },
+      { source: "/docs/documentation/:path*", destination: "https://guide.omnia-voice.com", permanent: true },
       { source: "/docs/:path*", destination: "https://guide.omnia-voice.com/:path*", permanent: true },
       { source: "/guides", destination: "https://guide.omnia-voice.com", permanent: true },
       { source: "/guides/:path*", destination: "https://guide.omnia-voice.com", permanent: true },
