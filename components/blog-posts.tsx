@@ -19,9 +19,9 @@ export function BlogPosts({ posts }) {
             <span className="size-1.5 rounded-full bg-[#2D5A27]" />
             LATEST UPDATES
           </div>
-          <h2 className="mb-3 text-pretty font-heading text-3xl font-semibold tracking-tight text-[#1a1a1a] md:mb-4 md:text-4xl lg:mb-6 lg:max-w-3xl lg:text-5xl">
-            Blog Posts
-          </h2>
+          <h1 className="mb-3 text-pretty font-heading text-3xl font-semibold tracking-tight text-[#1a1a1a] md:mb-4 md:text-4xl lg:mb-6 lg:max-w-3xl lg:text-5xl">
+            Voice AI blog
+          </h1>
           <p className="mb-8 text-[#1a1a1a]/60 md:text-base lg:max-w-2xl lg:text-lg">
             Discover the latest insights on voice AI automation, customer service transformation, and conversational AI solutions from Omnia-Voice.
           </p>

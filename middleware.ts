@@ -144,7 +144,6 @@ export default middleware((req: NextRequest & { auth: Session | null }): Respons
     nextUrl.pathname === '/favicon.ico' ||
     nextUrl.pathname === '/robots.txt' ||
     nextUrl.pathname === '/sitemap.xml' ||
-    nextUrl.pathname === '/llm.txt' ||
     nextUrl.pathname === '/note.txt' ||
     nextUrl.pathname === '/site.webmanifest'
   ) {
@@ -189,10 +188,14 @@ export const config = {
   // They are excluded here so the redirect fires before auth middleware runs —
   // otherwise the deny-by-default 404 below would shadow it.
   //
-  // `llms.txt` / `llms-full.txt` / `llm.txt` are static files in public/ that
-  // describe the site to language models. They are excluded because
-  // publicRoutes does not list them, so the deny-by-default 404 would otherwise
-  // hide them from exactly the readers they exist for — which is what was
-  // happening to /llms.txt.
-  matcher: ['/((?!api|_next/static|_next/image|images|favicon.ico|robots.txt|sitemap.xml|docs|guides|llms\\.txt|llms-full\\.txt|llm\\.txt|note.txt|site.webmanifest|\\.well-known).*)'],
+  // `llms.txt` / `llms-full.txt` are static files in public/ that describe the
+  // site to language models. They are excluded because publicRoutes does not
+  // list them, so the deny-by-default 404 would otherwise hide them from
+  // exactly the readers they exist for — which is what was happening to
+  // /llms.txt. (/llm.txt now redirects to /llms-full.txt in next.config.js.)
+  //
+  // The icons, and the logo structured data will point at, are excluded for
+  // the same reason: they sit in public/, and the deny-by-default 404 was
+  // answering for them. Only /favicon.ico got through.
+  matcher: ['/((?!api|_next/static|_next/image|images|favicon|apple-touch-icon\\.png|android-chrome-|omnia-logo\\.png|robots.txt|sitemap.xml|docs|guides|llms\\.txt|llms-full\\.txt|note.txt|site.webmanifest|\\.well-known).*)'],
 }
