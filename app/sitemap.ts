@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { allPosts, allPages } from "contentlayer/generated";
 
+import { comparisons as comparisonPages } from "@/config/comparisons";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // www, matching the canonical. The apex 301s here, so declaring the apex
   // pointed every sitemap entry at a redirect.
@@ -56,12 +58,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },
-    {
-      url: `${baseUrl}/llm.txt`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.5,
-    },
   ];
 
   // Blog posts
@@ -74,14 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Comparison pages. Live but unlisted until now, which meant they could not
   // rank — and a comparison page that does not rank is a page nobody reads.
-  const comparisons = [
-    "vapi-alternative",
-    "retell-alternative",
-    "bland-alternative",
-    "elevenlabs-alternative",
-    "deepgram-alternative",
-    "openai-realtime-alternative",
-  ].map((slug) => ({
+  const comparisons = comparisonPages.map(({ slug }) => ({
     url: `${baseUrl}/${slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

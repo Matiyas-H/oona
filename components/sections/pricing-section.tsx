@@ -5,137 +5,21 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { Check, ArrowRight, Infinity } from "lucide-react";
 
-type BillingPeriod = "monthly" | "yearly";
+import { plans } from "@/config/plans";
 
-export const plans = [
-  {
-    name: "Free",
-    description: "Try it out",
-    monthly: 0,
-    yearly: null,
-    credits: 120,
-    voiceMinutes: 15,
-    sttMinutes: 30,
-    agents: 1,
-    concurrency: 2,
-    rollover: null,
-    highlighted: false,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Starter",
-    description: "For side projects",
-    monthly: 9,
-    yearly: 90,
-    credits: 900,
-    voiceMinutes: 112,
-    sttMinutes: 225,
-    agents: 3,
-    concurrency: 5,
-    rollover: null,
-    highlighted: false,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Creator",
-    description: "For growing apps",
-    monthly: 29,
-    yearly: 290,
-    credits: 3000,
-    voiceMinutes: 375,
-    sttMinutes: 750,
-    agents: 7,
-    concurrency: 10,
-    rollover: null,
-    highlighted: false,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Pro",
-    description: "For professionals",
-    monthly: 99,
-    yearly: 990,
-    credits: 10000,
-    voiceMinutes: 1250,
-    sttMinutes: 2500,
-    agents: 20,
-    concurrency: 20,
-    rollover: "1 month",
-    highlighted: true,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Scale",
-    description: "For scaling teams",
-    monthly: 299,
-    yearly: 2990,
-    credits: 32000,
-    voiceMinutes: 4000,
-    sttMinutes: 8000,
-    agents: 50,
-    concurrency: 30,
-    rollover: "2 months",
-    highlighted: false,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Business",
-    description: "For organizations",
-    monthly: 599,
-    yearly: 5990,
-    credits: 70000,
-    voiceMinutes: 8750,
-    sttMinutes: 17500,
-    agents: "unlimited",
-    concurrency: 40,
-    rollover: "3 months",
-    highlighted: false,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Business Plus",
-    description: "For large teams",
-    monthly: 999,
-    yearly: 9990,
-    credits: 130000,
-    voiceMinutes: 16250,
-    sttMinutes: 32500,
-    agents: "unlimited",
-    concurrency: 50,
-    rollover: "3 months",
-    highlighted: false,
-    cta: "Get started",
-    href: "https://dashboard.omnia-voice.com/login",
-  },
-  {
-    name: "Enterprise",
-    description: "Custom solutions",
-    monthly: "Custom",
-    yearly: "Custom",
-    credits: "Custom",
-    voiceMinutes: "Custom",
-    sttMinutes: "Custom",
-    agents: "unlimited",
-    concurrency: "100+",
-    rollover: "Custom",
-    highlighted: false,
-    cta: "Contact sales",
-    href: "/contact",
-  },
-];
+// Re-exported for the components that already import it from here.
+export { plans };
+
+type BillingPeriod = "monthly" | "yearly";
 
 const formatNumber = (num: number | string): string => {
   if (typeof num === "string") return num;
   return num.toLocaleString("en-US");
 };
 
-const PricingSection = () => {
+// The section is the page's main heading on /pricing and one section among
+// many on the homepage, so the page says which.
+const PricingSection = ({ headingAs: Heading = "h2" }: { headingAs?: "h1" | "h2" }) => {
   const [billingPeriod, setBillingPeriod] = useState<BillingPeriod>("monthly");
 
   return (
@@ -146,9 +30,9 @@ const PricingSection = () => {
           <span className="text-xs font-medium tracking-wide text-[#1a1a1a]/40">
             PRICING
           </span>
-          <h2 className="mt-4 font-heading text-3xl text-[#1a1a1a] md:text-4xl lg:text-5xl">
+          <Heading className="mt-4 font-heading text-3xl text-[#1a1a1a] md:text-4xl lg:text-5xl">
             Simple, transparent pricing
-          </h2>
+          </Heading>
           <p className="mt-4 text-[#1a1a1a]/60 md:text-lg">
             Start free, scale as you grow. All plans include the same API and features.
           </p>

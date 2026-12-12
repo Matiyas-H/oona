@@ -9,8 +9,9 @@ import "@/styles/mdx.css";
 import { Metadata } from "next";
 import Link from "next/link";
 
-import { env } from "@/env.mjs";
-import { absoluteUrl, cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/metadata";
+import { blogPosting } from "@/lib/structured-data";
+import { JsonLd } from "@/components/json-ld";
 import { buttonVariants } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -41,39 +42,17 @@ export async function generateMetadata({
     return {};
   }
 
-  const url = env.NEXT_PUBLIC_APP_URL;
-
-  const ogUrl = new URL(`${url}/api/og`);
-  ogUrl.searchParams.set("heading", post.title);
-  ogUrl.searchParams.set("type", "Blog Post");
-  ogUrl.searchParams.set("mode", "dark");
-
   return {
-    title: post.title,
-    description: post.description,
+    ...pageMetadata({
+      path: post.slug,
+      title: post.metaTitle ? { absolute: post.metaTitle } : post.title,
+      description: post.metaDescription ?? post.description,
+      ogHeading: post.title,
+      type: "article",
+    }),
     authors: post.authors.map((author) => ({
       name: author,
     })),
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      url: absoluteUrl(post.slug),
-      images: [
-        {
-          url: ogUrl.toString(),
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [ogUrl.toString()],
-    },
   };
 }
 
@@ -97,6 +76,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
   return (
     <section className="bg-[#FAFAF9] py-32">
+      <JsonLd data={blogPosting(post)} />
       <div className="container">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 text-center">
           <h1 className="max-w-3xl text-pretty font-heading text-5xl font-semibold tracking-tight text-[#1a1a1a] md:text-6xl">

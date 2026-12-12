@@ -1,48 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
 
-// FAQ data exported so voice control can access it
-export const faqData = [
-  {
-    id: "1",
-    question: "What makes Omnia different from traditional STT services?",
-    answer:
-      "We encode audio directly into embeddings that language models understand natively. There's no separate transcription step, which eliminates STT errors and cuts latency significantly. You get the accuracy of transcription with the intelligence of a reasoning layer — or use standalone STT if that's all you need.",
-  },
-  {
-    id: "2",
-    question: "What latency should we expect?",
-    answer:
-      "Hosted Omnia Voice delivers ~250ms first-token response, with processing starting while the caller is still speaking. Dedicated and self-hosted deployments maintain the same performance profile — we help you size hardware to match.",
-  },
-  {
-    id: "3",
-    question: "Which languages do you support?",
-    answer:
-      "50+ languages with particular strength in English and Nordic languages. The system auto-detects language — no need to specify a language parameter. Mid-conversation language switching is handled seamlessly.",
-  },
-  {
-    id: "4",
-    question: "Can we move between deployment options?",
-    answer:
-      "Yes. The API surface is identical across cloud, dedicated, and self-hosted. Most customers start on our cloud platform, then graduate to dedicated or self-hosted as compliance or scale requirements evolve. No code changes required.",
-  },
-  {
-    id: "5",
-    question: "What about compliance and data sovereignty?",
-    answer:
-      "All data is hosted in the EU with encryption in transit and at rest. Self-hosted customers keep all audio and metadata inside their own environment. We already serve regulated enterprises across healthcare, finance, and government.",
-  },
-  {
-    id: "6",
-    question: "Do you support batch processing?",
-    answer:
-      "Yes. Both streaming (real-time) and batch processing are supported through the same API. Use streaming for live conversations, batch for processing recordings at scale.",
-  },
-];
+import { faqData } from "@/config/faq";
+
+// Re-exported for the components that already import it from here.
+export { faqData };
 
 const FAQNew = () => {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -87,6 +51,8 @@ const FAQNew = () => {
             >
               <button
                 onClick={() => setOpenId(openId === item.id ? null : item.id)}
+                aria-expanded={openId === item.id}
+                aria-controls={`faq-answer-${item.id}`}
                 className="flex w-full items-start justify-between gap-4 py-6 text-left transition-colors hover:text-[#2D5A27]"
               >
                 <span className="font-heading text-lg text-[#1a1a1a]">
@@ -101,19 +67,21 @@ const FAQNew = () => {
                 </span>
               </button>
 
-              <AnimatePresence>
-                {openId === item.id && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="pb-6 pr-12 text-[#1a1a1a]/60">{item.answer}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Every answer is in the HTML, closed ones collapsed with CSS.
+                  They used to be added only when opened, so search engines
+                  never saw them and the FAQ structured data had nothing
+                  visible to match. */}
+              <div
+                id={`faq-answer-${item.id}`}
+                aria-hidden={openId !== item.id}
+                className={`grid transition-[grid-template-rows,opacity] duration-200 ${
+                  openId === item.id ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <p className="pb-6 pr-12 text-[#1a1a1a]/60">{item.answer}</p>
+                </div>
+              </div>
             </div>
           ))}
         </div>

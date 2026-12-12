@@ -17,8 +17,10 @@ export function formatDate(input: string | number): string {
   })
 }
 
+// The env var carries a trailing slash in production; strip it so a path never
+// joins with a double slash.
 export function absoluteUrl(path: string) {
-  return `${env.NEXT_PUBLIC_APP_URL}${path}`
+  return `${env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, "")}${path}`
 }
 
 // Utils from precedent.dev

@@ -80,6 +80,17 @@ const nextConfig = {
       { source: "/docs/:path*", destination: "https://guide.omnia-voice.com/:path*", permanent: true },
       { source: "/guides", destination: "https://guide.omnia-voice.com", permanent: true },
       { source: "/guides/:path*", destination: "https://guide.omnia-voice.com", permanent: true },
+      // Was a word-for-word copy of the Jira post (93% the same text), so the
+      // two competed for the same searches. Its one unique section, on the
+      // Houston Inc. partnership, now lives in the post it points to.
+      {
+        source: "/blog/always-on-voice-ai-it-support",
+        destination: "/blog/ai-voice-automation-it-support-jira-integration",
+        permanent: true,
+      },
+      // An identical copy of /llms-full.txt under an older name, which Google
+      // was crawling from the sitemap as if it were a page.
+      { source: "/llm.txt", destination: "/llms-full.txt", permanent: true },
     ];
   },
 
@@ -99,7 +110,6 @@ const nextConfig = {
       // homepage discovers the index without having to guess the filename.
       '</llms.txt>; rel="llms-txt"; type="text/plain"',
       '</llms-full.txt>; rel="llms-full-txt"; type="text/plain"',
-      '</llm.txt>; rel="describedby"; type="text/plain"',
       '<https://guide.omnia-voice.com>; rel="service-doc"; type="text/html"',
     ].join(", ");
 

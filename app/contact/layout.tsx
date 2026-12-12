@@ -6,6 +6,16 @@ import { NavBar } from "@/components/layout/navbar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CookieBanner } from "@/components/cookie-banner";
 import { GoogleTag } from "@/components/google-tag";
+import { pageMetadata } from "@/lib/metadata";
+
+// Here rather than in page.tsx, which is a client component and cannot export
+// metadata. Before this the page had no title of its own: just "Omnia Voice".
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact Sales",
+  description:
+    "Talk to the Omnia Voice team about voice AI agents for your phone lines, volume pricing, custom integrations or self-hosting. We reply within 24 hours.",
+});
 
 interface MarketingLayoutProps {
   children: React.ReactNode;

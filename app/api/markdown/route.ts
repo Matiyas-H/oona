@@ -4,7 +4,7 @@ import path from "node:path";
 export const dynamic = "force-static";
 
 export async function GET() {
-  const filePath = path.join(process.cwd(), "public", "llm.txt");
+  const filePath = path.join(process.cwd(), "public", "llms-full.txt");
   const markdown = await readFile(filePath, "utf8");
 
   return new Response(markdown, {

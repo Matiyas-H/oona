@@ -3,11 +3,14 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { partners } from "@/config/partners";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Partners",
-  description: "Our partners bring the integrations, infrastructure, implementation expertise, and ongoing care that makes voice AI work in production.",
-};
+export const metadata = pageMetadata({
+  path: "/partners",
+  title: "Voice AI Implementation Partners",
+  description:
+    "Our partners bring the integrations, infrastructure, implementation expertise, and ongoing care that makes voice AI work in production.",
+});
 
 
 export default function PartnersPage() {

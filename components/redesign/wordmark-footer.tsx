@@ -8,18 +8,9 @@ import { footerLinks } from "@/config/site";
 import { toPreview } from "./preview-links";
 import { WAVE_ROWS, waveLevels } from "./waveform";
 
-const comparisons = [
-  { title: "Vapi", href: "/vapi-alternative" },
-  { title: "Retell", href: "/retell-alternative" },
-  { title: "Bland", href: "/bland-alternative" },
-  { title: "ElevenLabs", href: "/elevenlabs-alternative" },
-  { title: "Deepgram", href: "/deepgram-alternative" },
-  { title: "OpenAI Realtime", href: "/openai-realtime-alternative" },
-];
-
 const columns = [
+  // footerLinks carries the Compare column (config/comparisons.ts).
   ...footerLinks.map((s) => ({ title: s.title, items: s.items ?? [] })),
-  { title: "Compare", items: comparisons },
 ];
 
 // Wordmark geometry, in SVG user units. Cells are 10 units with a 2-unit gap;
