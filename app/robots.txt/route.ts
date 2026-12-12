@@ -25,6 +25,11 @@ function buildRobotsTxt(): string {
   // Single rule set for all crawlers (search, AI retrieval, AI training).
   // Only private/auth paths are off-limits.
   lines.push("User-agent: *");
+  // The share image every page names in og:image sits under /api/, which is
+  // otherwise off-limits. Link-preview crawlers that honour robots.txt (X's,
+  // LinkedIn's) would skip it and show a card with no image. Listed first for
+  // parsers that take the first match; Google takes the longest.
+  lines.push("Allow: /api/og");
   for (const path of BLOCKED_PATHS) {
     lines.push(`Disallow: ${path}`);
   }
