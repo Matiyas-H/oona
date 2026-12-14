@@ -76,6 +76,17 @@ export const Post = defineDocumentType(() => ({
     description: {
       type: "string",
     },
+    // The <title>, used as written (the " | Omnia Voice" template is not
+    // added). For when the headline on the page is too long for a search
+    // result, or not the words people search for.
+    metaTitle: {
+      type: "string",
+    },
+    // The meta description, when the description shown under the headline is
+    // longer than a search result shows (about 155 characters).
+    metaDescription: {
+      type: "string",
+    },
     date: {
       type: "date",
       required: true,
@@ -135,6 +146,12 @@ export const Page = defineDocumentType(() => ({
       required: true,
     },
     description: {
+      type: "string",
+    },
+    // The <title>, used as written (the " | Omnia Voice" template is not
+    // added). For when the headline on the page is too long for a search
+    // result, or not the words people search for.
+    metaTitle: {
       type: "string",
     },
   },

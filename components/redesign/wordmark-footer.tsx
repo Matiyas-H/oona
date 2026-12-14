@@ -5,16 +5,8 @@ import { footerLinks } from "@/config/site";
 import { toPreview } from "./preview-links";
 import { ThemeSwitcher } from "./theme-switcher";
 
-const comparisons = [
-  { title: "Vapi", href: "/vapi-alternative" },
-  { title: "Retell", href: "/retell-alternative" },
-  { title: "Bland", href: "/bland-alternative" },
-  { title: "ElevenLabs", href: "/elevenlabs-alternative" },
-  { title: "Deepgram", href: "/deepgram-alternative" },
-  { title: "OpenAI Realtime", href: "/openai-realtime-alternative" },
-];
-
-// Omnia Meet, our meeting assistant, joins the company links.
+// Omnia Meet, our meeting assistant, joins the company links. footerLinks
+// carries the Compare column (config/comparisons.ts).
 const meet = { title: "Omnia Meet", href: "https://meet.omnia-voice.com" };
 
 const columns = [
@@ -22,7 +14,6 @@ const columns = [
     title: s.title,
     items: s.title === "Company" ? [...(s.items ?? []), meet] : (s.items ?? []),
   })),
-  { title: "Compare", items: comparisons },
 ];
 
 // Link columns, the company details and the closing line. No wordmark.

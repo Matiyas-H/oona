@@ -19,31 +19,18 @@ export const metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    "Next.js",
-    "React",
-    "Prisma",
-    "Neon",
-    "Auth.js",
-    "shadcn ui",
-    "Resend",
-    "React Email",
-    "Stripe",
-  ],
-  authors: [
-    {
-      name: "Mattishu",
-    },
-  ],
   creator: "Omnia-Voice",
   metadataBase: new URL(siteConfig.url),
+  // No canonical and no og:url here: both would be inherited by every page
+  // that does not set its own and point it at the homepage. Public pages set
+  // theirs through pageMetadata() in lib/metadata.ts.
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
     title: siteConfig.name,
     description: siteConfig.description,
     siteName: siteConfig.name,
+    images: [siteConfig.ogImage],
   },
   twitter: {
     card: "summary_large_image",
@@ -61,7 +48,7 @@ export const metadata = {
     shortcut: "/favicon-32x32.png",
     apple: "/apple-touch-icon.png",
   },
-  manifest: `${siteConfig.url}/site.webmanifest`,
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -2,8 +2,11 @@ import Script from "next/script";
 
 import { CONSENT_COOKIE, REGION_COOKIE } from "@/lib/consent";
 
+/** Our Google Tag Manager container. Container ids are public. */
+const GTM_ID = "GTM-KQFV89VV";
+
 /**
- * The Google tag, wired to Consent Mode v2.
+ * Google Tag Manager and the Google tag, wired to Consent Mode v2.
  *
  * WHY CONSENT MODE AT ALL: since March 2024 Google requires it for advertisers
  * sending EEA traffic through a Google tag. Without it, conversion measurement
@@ -30,12 +33,15 @@ import { CONSENT_COOKIE, REGION_COOKIE } from "@/lib/consent";
  * script reads document.cookie synchronously, which is why this works before
  * React has hydrated anything.
  *
- * RENDERS NOTHING WITHOUT AN ID. No env var, no tag, no network request — so
- * this is inert until someone deliberately sets NEXT_PUBLIC_GOOGLE_ADS_ID.
+ * GTM IS ALWAYS LOADED, after the same defaults, so every tag in the container
+ * starts from the visitor's consent. Tags in the container must respect it:
+ * Google's own tags do; others need consent checks set in GTM.
+ *
+ * THE ADS TAG NEEDS ITS ID. Without NEXT_PUBLIC_GOOGLE_ADS_ID, gtag.js is not
+ * loaded and only GTM runs.
  */
 export function GoogleTag() {
   const id = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
-  if (!id) return null;
 
   // Mirrors effectiveConsent() in lib/consent.ts, inlined because it has to run
   // before hydration. Keep the two in step.
@@ -70,6 +76,7 @@ export function GoogleTag() {
       security_storage: "granted",
       wait_for_update: 500
     });
+    gtag("js", new Date());
   `;
 
   return (
@@ -80,13 +87,22 @@ export function GoogleTag() {
         dangerouslySetInnerHTML={{ __html: consentDefaults }}
       />
       <Script
-        id="google-tag"
-        src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+        id="google-tag-manager"
+        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         strategy="afterInteractive"
       />
-      <Script id="google-tag-init" strategy="afterInteractive">
-        {`gtag('js', new Date()); gtag('config', ${JSON.stringify(id)});`}
-      </Script>
+      {id && (
+        <>
+          <Script
+            id="google-tag"
+            src={`https://www.googletagmanager.com/gtag/js?id=${id}`}
+            strategy="afterInteractive"
+          />
+          <Script id="google-tag-init" strategy="afterInteractive">
+            {`gtag('config', ${JSON.stringify(id)});`}
+          </Script>
+        </>
+      )}
     </>
   );
 }

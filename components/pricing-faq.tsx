@@ -61,7 +61,9 @@ export function PricingFaq() {
         {pricingFaqData.map((faqItem) => (
           <AccordionItem key={faqItem.id} value={faqItem.id}>
             <AccordionTrigger>{faqItem.question}</AccordionTrigger>
-            <AccordionContent className="text-sm text-muted-foreground sm:text-[15px]">
+            {/* forceMount keeps closed answers in the HTML (hidden), so search
+                engines read them and they match the FAQ structured data. */}
+            <AccordionContent forceMount className="text-sm text-muted-foreground sm:text-[15px]">
               {faqItem.answer}
             </AccordionContent>
           </AccordionItem>

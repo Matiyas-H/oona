@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allPages } from "contentlayer/generated";
 
@@ -7,9 +8,8 @@ import "@/styles/mdx.css";
 
 import { Metadata } from "next";
 
-import { env } from "@/env.mjs";
-import { siteConfig } from "@/config/site";
-import { absoluteUrl } from "@/lib/utils";
+import { comparisons } from "@/config/comparisons";
+import { pageMetadata } from "@/lib/metadata";
 
 interface PageProps {
   params: {
@@ -37,37 +37,16 @@ export async function generateMetadata({
     return {};
   }
 
-  const url = env.NEXT_PUBLIC_APP_URL;
-
-  const ogUrl = new URL(`${url}/api/og`);
-  ogUrl.searchParams.set("heading", page.title);
-  ogUrl.searchParams.set("type", siteConfig.name);
-  ogUrl.searchParams.set("mode", "light");
-
-  return {
-    title: page.title,
+  // The path is slugAsParams ("vapi-alternative"), not slug: slug keeps the
+  // content folder ("/pages/vapi-alternative"), which is not a URL we serve,
+  // and was what og:url pointed at.
+  return pageMetadata({
+    path: `/${page.slugAsParams}`,
+    title: page.metaTitle ? { absolute: page.metaTitle } : page.title,
     description: page.description,
-    openGraph: {
-      title: page.title,
-      description: page.description,
-      type: "article",
-      url: absoluteUrl(page.slug),
-      images: [
-        {
-          url: ogUrl.toString(),
-          width: 1200,
-          height: 630,
-          alt: page.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: page.title,
-      description: page.description,
-      images: [ogUrl.toString()],
-    },
-  };
+    ogHeading: page.title,
+    type: "article",
+  });
 }
 
 export async function generateStaticParams(): Promise<PageProps["params"][]> {
@@ -96,7 +75,34 @@ export default async function PagePage({ params }: PageProps) {
         </div>
         <hr className="my-8 border-[#1a1a1a]/10" />
         <Mdx code={page.body.code} />
+        {comparisons.some((c) => c.slug === page.slugAsParams) && (
+          <OtherComparisons current={page.slugAsParams} />
+        )}
       </article>
     </section>
+  );
+}
+
+// Each comparison links to the other five, so a reader (and a crawler) who
+// lands on one can reach the rest.
+function OtherComparisons({ current }: { current: string }) {
+  return (
+    <nav aria-label="Other comparisons" className="mt-16 border-t border-[#1a1a1a]/10 pt-8">
+      <p className="text-sm font-medium text-[#1a1a1a]">How Omnia Voice compares</p>
+      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
+        {comparisons
+          .filter((c) => c.slug !== current)
+          .map((c) => (
+            <li key={c.slug}>
+              <Link
+                href={`/${c.slug}`}
+                className="text-sm text-[#1a1a1a]/60 underline-offset-4 hover:text-[#1a1a1a] hover:underline"
+              >
+                {c.label}
+              </Link>
+            </li>
+          ))}
+      </ul>
+    </nav>
   );
 }

@@ -1,7 +1,30 @@
 import { SidebarNavItem, SiteConfig } from "types";
 import { env } from "@/env.mjs";
 
-const site_url = env.NEXT_PUBLIC_APP_URL;
+import { comparisons } from "./comparisons";
+
+// NEXT_PUBLIC_APP_URL is set with a trailing slash in production, so joining
+// it to a path gave "https://www.omnia-voice.com//og.jpg". Strip it once, here.
+const site_url = env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, "");
+
+// The one address search engines should index, whatever deployment is serving
+// the page. Hard-coded for the same reason as in app/sitemap.ts and
+// robots.txt: the apex 301s to www, and a preview URL is never canonical.
+export const canonicalOrigin = "https://www.omnia-voice.com";
+
+export function canonicalUrl(path: string) {
+  return path === "/" ? `${canonicalOrigin}/` : `${canonicalOrigin}${path}`;
+}
+
+// Share image drawn by app/api/og. /og.jpg, which every page used to name, was
+// never committed, so every shared link had a broken image.
+export function ogImageUrl(heading: string, mode: "light" | "dark" = "light") {
+  const url = new URL(`${site_url}/api/og`);
+  url.searchParams.set("heading", heading);
+  url.searchParams.set("type", "Omnia Voice");
+  url.searchParams.set("mode", mode);
+  return url.toString();
+}
 
 export const siteConfig: SiteConfig = {
   name: "Omnia Voice",
@@ -9,10 +32,14 @@ export const siteConfig: SiteConfig = {
   // via app/layout.tsx. It was an empty string, so Next omitted the tags
   // entirely — every page shipped with no description and every shared link
   // rendered a blank card.
+  //
+  // Search engines show this as the homepage's summary, so it says only what
+  // the guide (guide.omnia-voice.com) says. "~250ms response" came out: the
+  // guide puts a typical answer at around a second after the caller stops.
   description:
-    "Build voice AI agents that answer the phone, use your tools, and speak 50+ languages. Audio-native, ~250ms response, EU-hosted or self-hosted.",
+    "Build voice AI agents that answer the phone, use your tools, and speak 50+ languages. Audio-native, EU-hosted or self-hosted.",
   url: site_url,
-  ogImage: `${site_url}/og.jpg`,
+  ogImage: ogImageUrl("Voice AI agents that answer the phone"),
   links: {
     twitter: "/",
     github: "/",
@@ -37,6 +64,10 @@ export const footerLinks: SidebarNavItem[] = [
       { title: "Healthcare AI", href: "/blog/ai-voice-automation-healthcare-transformation" },
       { title: "IT Support AI", href: "/blog/ai-voice-automation-it-support-jira-integration" },
     ],
+  },
+  {
+    title: "Compare",
+    items: comparisons.map(({ slug, label }) => ({ title: label, href: `/${slug}` })),
   },
   {
     title: "Legal",

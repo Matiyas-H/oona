@@ -87,6 +87,12 @@ export default function ContactPage() {
       if (!response.ok) throw new Error("Failed to send");
 
       setSubmitted(true);
+      // Google Ads: a sent form is a conversion. gtag is set up on this page
+      // (components/google-tag.tsx), under the visitor's consent.
+      const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+      gtag?.("event", "conversion", {
+        send_to: "AW-18627625486/q08dCKyixskdEI6ErLJF",
+      });
       toast({
         title: "Message sent",
         description: "We'll get back to you within 24 hours.",
