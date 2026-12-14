@@ -8,6 +8,10 @@ import("./env.mjs");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // The share-image route reads its fonts from disk (app/api/og/route.tsx).
+  outputFileTracingIncludes: {
+    "/api/og": ["./assets/fonts/Inter-Regular.ttf", "./assets/fonts/CalSans-SemiBold.ttf"],
+  },
   async redirects() {
     // Documentation lives at guide.omnia-voice.com (Mintlify, repo
     // Matiyas-H/documentation). /docs and /guides on this domain previously
