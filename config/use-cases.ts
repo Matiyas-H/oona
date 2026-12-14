@@ -156,7 +156,7 @@ export const useCases: UseCase[] = [
       },
       {
         title: "Test it before it goes live",
-        body: "Talk to it with Test call in the dashboard, and place a call to it yourself before it answers your number.",
+        body: "Run simulated calls with the tools mocked, then call it yourself before it answers your number.",
       },
     ],
     docs: [
