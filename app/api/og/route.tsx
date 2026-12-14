@@ -1,8 +1,8 @@
-import { ImageResponse } from "@vercel/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { ImageResponse } from "next/og";
 
 import { ogImageSchema } from "@/lib/validations/og";
-
-export const runtime = "edge";
 
 // The share image for every public page (see ogImageUrl in config/site.ts).
 //
@@ -11,13 +11,11 @@ export const runtime = "edge";
 // the renderer throw once the response has started, so every request got a
 // 200 with an empty body: every shared link showed no image.
 
-const interRegular = fetch(
-  new URL("../../../assets/fonts/Inter-Regular.ttf", import.meta.url),
-).then((res) => res.arrayBuffer());
-
-const calSans = fetch(
-  new URL("../../../assets/fonts/CalSans-SemiBold.ttf", import.meta.url),
-).then((res) => res.arrayBuffer());
+// Runs on Node.js (the Edge runtime is deprecated). The fonts are read from
+// disk; next.config.js lists them in outputFileTracingIncludes so they ship
+// with the function.
+const interRegular = readFile(join(process.cwd(), "assets/fonts/Inter-Regular.ttf"));
+const calSans = readFile(join(process.cwd(), "assets/fonts/CalSans-SemiBold.ttf"));
 
 export async function GET(req: Request) {
   try {

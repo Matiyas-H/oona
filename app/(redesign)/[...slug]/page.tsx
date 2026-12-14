@@ -15,16 +15,16 @@ import { pageMetadata } from "@/lib/metadata";
 // is decided in routes.ts, not here.
 
 interface PageProps {
-  params: { slug: string[] };
+  params: Promise<{ slug: string[] }>;
 }
 
-function getPage(params: PageProps["params"]) {
+function getPage(params: Awaited<PageProps["params"]>) {
   const slug = params?.slug?.join("/");
   return allPages.find((page) => page.slugAsParams === slug) ?? null;
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const page = getPage(params);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const page = getPage(await params);
   if (!page) return {};
   // The path is slugAsParams ("vapi-alternative"), not slug: slug keeps the
   // content folder ("/pages/vapi-alternative"), which is not a URL we serve.
@@ -37,12 +37,12 @@ export function generateMetadata({ params }: PageProps): Metadata {
   });
 }
 
-export function generateStaticParams(): PageProps["params"][] {
+export function generateStaticParams(): Awaited<PageProps["params"]>[] {
   return allPages.map((page) => ({ slug: page.slugAsParams.split("/") }));
 }
 
-export default function ContentPage({ params }: PageProps) {
-  const page = getPage(params);
+export default async function ContentPage({ params }: PageProps) {
+  const page = getPage(await params);
   if (!page) notFound();
 
   const isComparison = comparisons.some((c) => c.slug === page.slugAsParams);

@@ -13,16 +13,16 @@ import { pageMetadata } from "@/lib/metadata";
 import { blogPosting } from "@/lib/structured-data";
 
 interface PostPageProps {
-  params: { slug: string[] };
+  params: Promise<{ slug: string[] }>;
 }
 
-function getPost(params: PostPageProps["params"]) {
+function getPost(params: Awaited<PostPageProps["params"]>) {
   const slug = params?.slug?.join("/");
   return allPosts.find((post) => post.slugAsParams === slug) ?? null;
 }
 
-export function generateMetadata({ params }: PostPageProps): Metadata {
-  const post = getPost(params);
+export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
+  const post = getPost(await params);
   if (!post) return {};
   return {
     ...pageMetadata({
@@ -36,15 +36,15 @@ export function generateMetadata({ params }: PostPageProps): Metadata {
   };
 }
 
-export function generateStaticParams(): PostPageProps["params"][] {
+export function generateStaticParams(): Awaited<PostPageProps["params"]>[] {
   return allPosts.map((post) => ({ slug: post.slugAsParams.split("/") }));
 }
 
 const textLink =
   "border-b border-[color:var(--ov-accent-line)] pb-0.5 text-[15px] text-[color:var(--ov-accent)] transition-colors hover:border-[color:var(--ov-accent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--ov-accent)]";
 
-export default function PostPage({ params }: PostPageProps) {
-  const post = getPost(params);
+export default async function PostPage({ params }: PostPageProps) {
+  const post = getPost(await params);
   if (!post) notFound();
 
   const author = post.authors?.[0] === "omnia-voice" ? "Omnia Voice" : post.authors?.[0];

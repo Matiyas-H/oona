@@ -1,66 +1,16 @@
-// // FIX: I changed .mjs to .js 
-// // More info: https://github.com/shadcn-ui/taxonomy/issues/100#issuecomment-1605867844
-
-// const { createContentlayerPlugin } = require("next-contentlayer");
-
-// import("./env.mjs");
-
-// /** @type {import('next').NextConfig} */
-// const nextConfig = {
-//   reactStrictMode: true,
-//   swcMinify: true,
-//   images: {
-//     remotePatterns: [
-//       {
-//         protocol: 'https',
-//         hostname: 'avatars.githubusercontent.com',
-//       },
-//       {
-//         protocol: 'https',
-//         hostname: 'lh3.googleusercontent.com',
-//       },
-//       {
-//         protocol: 'https',
-//         hostname: 'randomuser.me'
-//       }
-//     ],
-//   },
-//   experimental: {
-//     serverComponentsExternalPackages: ["@prisma/client"],
-//   },
-// }
-
-// const withContentlayer = createContentlayerPlugin({
-//   // Additional Contentlayer config options
-// });
-
-// module.exports = withContentlayer(nextConfig);
-
-
-
-const { createContentlayerPlugin } = require("next-contentlayer");
-
+// Validates the environment (env.mjs) when the config loads.
 import("./env.mjs");
+
+// Content (content/blog, content/pages) is compiled by `contentlayer2 build`,
+// which the dev and build scripts run before Next.js. Its Next.js plugin only
+// hooks into webpack, and Next.js builds with Turbopack.
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'avatars.githubusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'lh3.googleusercontent.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'randomuser.me'
-      }
-    ],
+  // The share-image route reads its fonts from disk (app/api/og/route.tsx).
+  outputFileTracingIncludes: {
+    "/api/og": ["./assets/fonts/Inter-Regular.ttf", "./assets/fonts/CalSans-SemiBold.ttf"],
   },
   async redirects() {
     // Documentation lives at guide.omnia-voice.com (Mintlify, repo
@@ -126,8 +76,4 @@ const nextConfig = {
   },
 }
 
-const withContentlayer = createContentlayerPlugin({
-  // Additional Contentlayer config options
-});
-
-module.exports = withContentlayer(nextConfig);
+module.exports = nextConfig;

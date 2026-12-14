@@ -32,10 +32,10 @@ const REGION_COOKIE = "ov_region";
  * attribution. NOT asking someone who did is the failure that gets you fined.
  * So every uncertain case takes the expensive side.
  *
- * This lives in middleware rather than the layout on purpose. Reading headers()
+ * This lives in the proxy rather than the layout on purpose. Reading headers()
  * in a server component would opt the whole marketing tree out of static
  * generation, and /[...slug] — every comparison page we are about to buy ads
- * for — is prerendered today. Middleware keeps those pages on the CDN.
+ * for — is prerendered today. The proxy keeps those pages on the CDN.
  *
  * Written once per browser, not per request, so a cached page is not re-cookied
  * on every hit.
@@ -45,10 +45,7 @@ function withRegionCookie(req: NextRequest): NextResponse {
 
   if (req.cookies.get(REGION_COOKIE)) return res;
 
-  const country =
-    (req as NextRequest & { geo?: { country?: string } }).geo?.country ||
-    req.headers.get("x-vercel-ip-country") ||
-    null;
+  const country = req.headers.get("x-vercel-ip-country") || null;
 
   const region =
     country && !CONSENT_REQUIRED_COUNTRIES.has(country.toUpperCase())
@@ -107,7 +104,7 @@ function prefersMarkdown(accept: string | null): boolean {
   return mdQ > 0 && mdQ >= htmlQ;
 }
 
-export default function middleware(req: NextRequest): Response | void {
+export default function proxy(req: NextRequest): Response | void {
   const { nextUrl } = req;
 
   // Markdown content negotiation on the homepage — agents that send
@@ -183,13 +180,13 @@ export default function middleware(req: NextRequest): Response | void {
   return withRegionCookie(req);
 }
 
-// Optionally, don't invoke Middleware on some paths
+// Paths the proxy skips
 export const config = {
   // `/api` is matched: API routes go through the same deny-by-default check
   // as pages (publicApiRoutes in routes.ts).
   //
   // `docs` and `guides` are 301'd to guide.omnia-voice.com in next.config.js.
-  // They are excluded here so the redirect fires before the middleware runs —
+  // They are excluded here so the redirect fires before the proxy runs —
   // otherwise the deny-by-default 404 below would shadow it.
   //
   // `llms.txt` / `llms-full.txt` are static files in public/ that describe the

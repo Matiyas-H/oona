@@ -1,7 +1,7 @@
 /**
  * The complete allowlist of publicly reachable paths.
  *
- * The middleware denies by default: a path is served only if it appears here
+ * The proxy (proxy.ts) denies by default: a path is served only if it appears here
  * (exactly, or as a `/prefix/...` child). Anything else returns a hard 404.
  * Adding a marketing page therefore means adding it here too — that is
  * deliberate, so nothing reaches the public web by accident.
@@ -16,7 +16,7 @@
  *            "build-blog-using-contentlayer-mdx"). Nothing of ours lives there.
  *
  * Both are now 301'd to guide.omnia-voice.com in next.config.js, and both are
- * excluded from the middleware matcher so the redirect fires before the
+ * excluded from the proxy matcher so the redirect fires before the
  * deny-by-default 404 below can shadow it. They must NOT be listed here.
  *
  * app/(docs)/ and content/docs|guides are now unreachable and can be deleted.
@@ -57,7 +57,7 @@ export const publicRoutes = [
 
 /**
  * The API routes the site serves. Deny-by-default, like the pages: every other
- * path under /api is a 404 in middleware.ts, whether or not a route file
+ * path under /api is a 404 in proxy.ts, whether or not a route file
  * exists for it.
  */
 export const publicApiRoutes = [

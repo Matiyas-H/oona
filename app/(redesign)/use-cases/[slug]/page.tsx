@@ -8,17 +8,17 @@ import { pageMetadata } from "@/lib/metadata";
 import { faqPage } from "@/lib/structured-data";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export const dynamicParams = false;
 
-export function generateStaticParams(): PageProps["params"][] {
+export function generateStaticParams(): Awaited<PageProps["params"]>[] {
   return useCases.map((u) => ({ slug: u.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const u = findUseCase(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const u = findUseCase((await params).slug);
   if (!u) return {};
   return pageMetadata({
     path: `/use-cases/${u.slug}`,
@@ -28,8 +28,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
   });
 }
 
-export default function UseCasePage({ params }: PageProps) {
-  const u = findUseCase(params.slug);
+export default async function UseCasePage({ params }: PageProps) {
+  const u = findUseCase((await params).slug);
   if (!u) notFound();
   return (
     <>
