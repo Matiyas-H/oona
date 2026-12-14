@@ -2,7 +2,8 @@ import { JsonLd } from "@/components/json-ld";
 import { PartnersStrip } from "@/components/redesign/partners-strip";
 import { Platform } from "@/components/redesign/platform";
 import { Hero } from "@/components/redesign/hero";
-import { Faq, faqData } from "@/components/redesign/sections";
+import { faqData } from "@/components/redesign/home-faq";
+import { Faq } from "@/components/redesign/sections";
 import { pageMetadata } from "@/lib/metadata";
 import { faqPage, organization, softwareApplication, website } from "@/lib/structured-data";
 import {
