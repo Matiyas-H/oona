@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { allPosts, allPages } from "contentlayer/generated";
 
 import { comparisons as comparisonPages } from "@/config/comparisons";
+import { useCases } from "@/config/use-cases";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // www, matching the canonical. The apex 301s here, so declaring the apex
@@ -77,6 +78,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // The use-case overview and one page per use case (config/use-cases.ts).
+  const useCasePages = ["/use-cases", ...useCases.map(({ slug }) => `/use-cases/${slug}`)].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
   // /docs and /guides are deliberately absent. They mapped over the shadcn
   // starter-kit content that used to be served here, and every one of those
   // URLs now 301s to guide.omnia-voice.com — so listing them asked crawlers to
@@ -85,5 +94,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The real documentation is a separate Mintlify site with its own sitemap at
   // https://guide.omnia-voice.com/sitemap.xml.
 
-  return [...staticPages, ...comparisons, ...blogPosts];
+  return [...staticPages, ...useCasePages, ...comparisons, ...blogPosts];
 }

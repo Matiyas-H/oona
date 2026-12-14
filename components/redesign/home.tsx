@@ -32,6 +32,8 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { useCases as useCasePages } from "@/config/use-cases";
+
 import { frame } from "./frame";
 import { clientLogos } from "./logos";
 import { CodeTabs, McpConnect } from "./mcp-connect";
@@ -183,6 +185,27 @@ export function UseCases() {
         intro="Where teams put voice agents to work."
       />
       <Cards items={useCases} />
+      {/* The use-case pages (config/use-cases.ts), one line each. */}
+      <nav
+        aria-label="Use-case pages"
+        className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[color:var(--ov-line)] px-5 py-6 md:px-10"
+      >
+        <Link
+          href="/use-cases"
+          className={`font-mono text-[11px] uppercase tracking-[0.14em] ${muted} transition-colors hover:text-[color:var(--ov-text)]`}
+        >
+          See it in detail
+        </Link>
+        {useCasePages.map((u) => (
+          <Link
+            key={u.slug}
+            href={`/use-cases/${u.slug}`}
+            className="border-b border-[color:var(--ov-line-strong)] pb-0.5 text-[15px] text-[color:var(--ov-text-soft)] transition-colors hover:border-[color:var(--ov-text)] hover:text-[color:var(--ov-text)]"
+          >
+            {u.name}
+          </Link>
+        ))}
+      </nav>
     </Section>
   );
 }
