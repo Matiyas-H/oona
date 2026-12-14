@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { btnPrimary, btnSecondary } from "@/components/redesign/buttons";
 import { frame } from "@/components/redesign/frame";
-import { UseCaseLinks } from "@/components/redesign/use-case-page";
+import { UseCaseLinks } from "@/components/redesign/detail-page";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({

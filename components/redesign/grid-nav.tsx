@@ -4,14 +4,53 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 import { marketingConfig } from "@/config/marketing";
+import { productMenu } from "@/config/product";
 import { useCases } from "@/config/use-cases";
-
 
 const LOGIN_URL = "https://dashboard.omnia-voice.com/login";
 const REGISTER_URL = "https://dashboard.omnia-voice.com/register";
+
+type MenuItem = { name: string; tagline: string; href: string };
+type Menu = {
+  id: string;
+  label: string;
+  /** The section the menu covers, for "current" and the overview link. */
+  base: string;
+  overview: string;
+  columns: { heading?: string; items: MenuItem[] }[];
+  /** Width of the desktop panel. */
+  width: string;
+};
+
+// Product (Build / Deploy / Monitor) and Use cases: each a nav cell that opens
+// a panel of pages with a one-liner each. config/product.ts and
+// config/use-cases.ts hold the entries.
+const menus: Menu[] = [
+  {
+    id: "product",
+    label: "Product",
+    base: "/product",
+    overview: "All of the platform",
+    columns: productMenu().map(({ group, items }) => ({ heading: group, items })),
+    width: "w-[820px]",
+  },
+  {
+    id: "use-cases",
+    label: "Use cases",
+    base: "/use-cases",
+    overview: "All use cases",
+    columns: [
+      { items: useCases.slice(0, 3).map((u) => ({ name: u.name, tagline: u.tagline, href: `/use-cases/${u.slug}` })) },
+      { items: useCases.slice(3).map((u) => ({ name: u.name, tagline: u.tagline, href: `/use-cases/${u.slug}` })) },
+    ],
+    width: "w-[560px]",
+  },
+];
+
+const external = (href: string) => href.startsWith("http");
 
 // Every nav item is its own bordered cell, so the header reads as the top row
 // of the page grid rather than a bar floating over it. Below md the links fold
@@ -19,37 +58,36 @@ const REGISTER_URL = "https://dashboard.omnia-voice.com/register";
 export function GridNav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  // The desktop panel that is open, by menu id.
+  const [panel, setPanel] = useState<string | null>(null);
+  // In the phone menu each group folds under its row; the one the visitor is
+  // in is open already.
+  const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+  const panelRef = useRef<HTMLUListElement>(null);
 
-  const links = marketingConfig.mainNav.map((item) => {
-    const href = item.href;
-    return {
-      title: item.title,
-      href,
-      current: pathname === href || pathname.startsWith(`${href}/`),
-    };
-  });
+  const inSection = (base: string) => pathname === base || pathname.startsWith(`${base}/`);
+  const currentMenu = menus.find((m) => inSection(m.base))?.id ?? null;
 
-  const [useCasesOpen, setUseCasesOpen] = useState(false);
-  // In the phone menu the use cases fold under their row; open already when
-  // the visitor is on one of them.
-  const [mobileUseCasesOpen, setMobileUseCasesOpen] = useState(false);
-  const useCasesRef = useRef<HTMLLIElement>(null);
-  const onUseCases = pathname === "/use-cases" || pathname.startsWith("/use-cases/");
+  const links = marketingConfig.mainNav.map((item) => ({
+    title: item.title,
+    href: item.href,
+    current: inSection(item.href),
+  }));
 
-  // Close on navigation, and on Escape.
+  // Close on navigation.
   useEffect(() => {
     setMenuOpen(false);
-    setUseCasesOpen(false);
+    setPanel(null);
   }, [pathname]);
   useEffect(() => {
-    if (menuOpen) setMobileUseCasesOpen(onUseCases);
-  }, [menuOpen, onUseCases]);
-  // The use-cases menu also closes on Escape and on a click outside it.
+    if (menuOpen) setMobileOpen(currentMenu);
+  }, [menuOpen, currentMenu]);
+  // A desktop panel also closes on Escape and on a click outside the nav.
   useEffect(() => {
-    if (!useCasesOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setUseCasesOpen(false);
+    if (!panel) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
     const onDown = (e: PointerEvent) => {
-      if (!useCasesRef.current?.contains(e.target as Node)) setUseCasesOpen(false);
+      if (!panelRef.current?.contains(e.target as Node)) setPanel(null);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onDown);
@@ -57,7 +95,7 @@ export function GridNav() {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, [useCasesOpen]);
+  }, [panel]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
@@ -78,62 +116,84 @@ export function GridNav() {
           Omnia Voice
         </Link>
 
-        <ul className="hidden md:flex">
-          {/* Use cases: a menu of the use-case pages, each with its one-liner.
-              Opens on hover with a mouse, and on click or Enter for everyone. */}
-          <li
-            ref={useCasesRef}
-            className="relative flex border-r border-[color:var(--ov-line)]"
-            onPointerEnter={(e) => e.pointerType === "mouse" && setUseCasesOpen(true)}
-            onPointerLeave={(e) => e.pointerType === "mouse" && setUseCasesOpen(false)}
-          >
-            <button
-              type="button"
-              aria-expanded={useCasesOpen}
-              aria-controls="ov-use-cases-menu"
-              onClick={() => setUseCasesOpen((o) => !o)}
-              className={`flex items-center gap-1.5 px-5 text-[15px] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)] focus-visible:bg-[color:var(--ov-line)] focus-visible:outline-none ${
-                onUseCases || useCasesOpen
-                  ? "bg-[color:var(--ov-hover)] text-[color:var(--ov-text)]"
-                  : "text-[color:var(--ov-text-soft)]"
-              } ${onUseCases ? "shadow-[inset_0_-2px_0_var(--ov-accent)]" : ""}`}
-            >
-              Use cases
-              <ChevronDown
-                aria-hidden
-                className={`size-3.5 transition-transform ${useCasesOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-            <div
-              id="ov-use-cases-menu"
-              hidden={!useCasesOpen}
-              className="absolute -left-px top-full w-[560px] border border-[color:var(--ov-line)] bg-[color:var(--ov-ground)] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)]"
-            >
-              <ul className="grid grid-cols-2 gap-px bg-[color:var(--ov-line)]">
-                {useCases.map((u) => (
-                  <li key={u.slug} className="bg-[color:var(--ov-ground)]">
-                    <Link
-                      href={`/use-cases/${u.slug}`}
-                      aria-current={pathname === `/use-cases/${u.slug}` ? "page" : undefined}
-                      className="block h-full px-5 py-4 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:bg-[color:var(--ov-hover)] focus-visible:outline-none"
-                    >
-                      <span className="block text-[15px] text-[color:var(--ov-text)]">{u.name}</span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-[color:var(--ov-muted)]">
-                        {u.tagline}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/use-cases"
-                className="flex items-center justify-between border-t border-[color:var(--ov-line)] px-5 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)]"
+        <ul ref={panelRef} className="hidden md:flex">
+          {/* The menus open on hover with a mouse, and on click or Enter for
+              everyone. */}
+          {menus.map((m) => {
+            const open = panel === m.id;
+            const current = currentMenu === m.id;
+            return (
+              <li
+                key={m.id}
+                className="relative flex border-r border-[color:var(--ov-line)]"
+                onPointerEnter={(e) => e.pointerType === "mouse" && setPanel(m.id)}
+                onPointerLeave={(e) => e.pointerType === "mouse" && setPanel(null)}
               >
-                All use cases
-                <span aria-hidden>→</span>
-              </Link>
-            </div>
-          </li>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`ov-menu-${m.id}`}
+                  onClick={() => setPanel(open ? null : m.id)}
+                  className={`flex items-center gap-1.5 px-5 text-[15px] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)] focus-visible:bg-[color:var(--ov-line)] focus-visible:outline-none ${
+                    current || open
+                      ? "bg-[color:var(--ov-hover)] text-[color:var(--ov-text)]"
+                      : "text-[color:var(--ov-text-soft)]"
+                  } ${current ? "shadow-[inset_0_-2px_0_var(--ov-accent)]" : ""}`}
+                >
+                  {m.label}
+                  <ChevronDown aria-hidden className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+                </button>
+                <div
+                  id={`ov-menu-${m.id}`}
+                  hidden={!open}
+                  className={`absolute -left-px top-full ${m.width} border border-[color:var(--ov-line)] bg-[color:var(--ov-ground)] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.5)]`}
+                >
+                  <div
+                    className="grid gap-px bg-[color:var(--ov-line)]"
+                    style={{ gridTemplateColumns: `repeat(${m.columns.length}, minmax(0, 1fr))` }}
+                  >
+                    {m.columns.map((col, i) => (
+                      <div key={col.heading ?? i} className="bg-[color:var(--ov-ground)] py-2">
+                        {col.heading && (
+                          <p className="px-5 pb-1 pt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--ov-muted)]">
+                            {col.heading}
+                          </p>
+                        )}
+                        <ul>
+                          {col.items.map((item) => (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                aria-current={pathname === item.href ? "page" : undefined}
+                                className="block px-5 py-3 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:bg-[color:var(--ov-hover)] focus-visible:outline-none"
+                              >
+                                <span className="flex items-center gap-1 text-[15px] text-[color:var(--ov-text)]">
+                                  {item.name}
+                                  {external(item.href) && (
+                                    <ArrowUpRight aria-hidden className="size-3.5 text-[color:var(--ov-muted)]" />
+                                  )}
+                                </span>
+                                <span className="mt-0.5 block text-[13px] leading-snug text-[color:var(--ov-muted)]">
+                                  {item.tagline}
+                                </span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <Link
+                    href={m.base}
+                    className="flex items-center justify-between border-t border-[color:var(--ov-line)] px-5 py-3 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)]"
+                  >
+                    {m.overview}
+                    <span aria-hidden>→</span>
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
           {links.map((link) => (
             <li key={link.title} className="flex border-r border-[color:var(--ov-line)]">
               <Link
@@ -200,66 +260,85 @@ export function GridNav() {
         className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-[color:var(--ov-line)] bg-[color:var(--ov-ground)] md:hidden"
       >
         <ul className="divide-y divide-[color:var(--ov-line)] border-x border-[color:var(--ov-line)]">
-          {/* Use cases: a row like the others that opens the list beneath it. */}
-          <li>
-            <button
-              type="button"
-              aria-expanded={mobileUseCasesOpen}
-              aria-controls="ov-mobile-use-cases"
-              onClick={() => setMobileUseCasesOpen((o) => !o)}
-              className={`flex w-full items-center justify-between px-5 py-4 text-left text-lg transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] ${
-                onUseCases || mobileUseCasesOpen ? "text-[color:var(--ov-text)]" : "text-[color:var(--ov-text-soft)]"
-              }`}
-            >
-              Use cases
-              <ChevronDown
-                aria-hidden
-                className={`size-5 transition-transform ${mobileUseCasesOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-            <ul
-              id="ov-mobile-use-cases"
-              hidden={!mobileUseCasesOpen}
-              className="divide-y divide-[color:var(--ov-line)] border-t border-[color:var(--ov-line)] bg-[color:var(--ov-field)]"
-            >
-              {useCases.map((u) => {
-                const current = pathname === `/use-cases/${u.slug}`;
-                return (
-                  <li key={u.slug}>
-                    <Link
-                      href={`/use-cases/${u.slug}`}
-                      aria-current={current ? "page" : undefined}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center justify-between gap-4 py-3 pl-9 pr-5 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)]"
-                    >
-                      <span>
-                        <span
-                          className={`block text-[16px] ${current ? "text-[color:var(--ov-text)]" : "text-[color:var(--ov-text-soft)]"}`}
-                        >
-                          {u.name}
-                        </span>
-                        <span className="mt-0.5 block text-[13px] leading-snug text-[color:var(--ov-muted)]">
-                          {u.tagline}
-                        </span>
-                      </span>
-                      {current && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[color:var(--ov-text)]" />}
-                    </Link>
-                  </li>
-                );
-              })}
-              <li>
-                <Link
-                  href="/use-cases"
-                  aria-current={pathname === "/use-cases" ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between py-3 pl-9 pr-5 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)]"
+          {/* Product and Use cases: rows like the others that open their list
+              beneath them. */}
+          {menus.map((m) => {
+            const open = mobileOpen === m.id;
+            return (
+              <li key={m.id}>
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`ov-mobile-${m.id}`}
+                  onClick={() => setMobileOpen(open ? null : m.id)}
+                  className={`flex w-full items-center justify-between px-5 py-4 text-left text-lg transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] ${
+                    currentMenu === m.id || open ? "text-[color:var(--ov-text)]" : "text-[color:var(--ov-text-soft)]"
+                  }`}
                 >
-                  All use cases
-                  <span aria-hidden>→</span>
-                </Link>
+                  {m.label}
+                  <ChevronDown aria-hidden className={`size-5 transition-transform ${open ? "rotate-180" : ""}`} />
+                </button>
+                <div
+                  id={`ov-mobile-${m.id}`}
+                  hidden={!open}
+                  className="border-t border-[color:var(--ov-line)] bg-[color:var(--ov-field)]"
+                >
+                  {m.columns.map((col, i) => (
+                    <div key={col.heading ?? i}>
+                      {col.heading && (
+                        <p className="px-9 pb-1 pt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--ov-muted)]">
+                          {col.heading}
+                        </p>
+                      )}
+                      <ul className={col.heading ? "" : "divide-y divide-[color:var(--ov-line)]"}>
+                        {col.items.map((item) => {
+                          const current = pathname === item.href;
+                          return (
+                            <li key={item.href}>
+                              <Link
+                                href={item.href}
+                                aria-current={current ? "page" : undefined}
+                                onClick={() => setMenuOpen(false)}
+                                className="flex items-center justify-between gap-4 py-3 pl-9 pr-5 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)]"
+                              >
+                                <span>
+                                  <span
+                                    className={`flex items-center gap-1 text-[16px] ${
+                                      current ? "text-[color:var(--ov-text)]" : "text-[color:var(--ov-text-soft)]"
+                                    }`}
+                                  >
+                                    {item.name}
+                                    {external(item.href) && (
+                                      <ArrowUpRight aria-hidden className="size-3.5 text-[color:var(--ov-muted)]" />
+                                    )}
+                                  </span>
+                                  <span className="mt-0.5 block text-[13px] leading-snug text-[color:var(--ov-muted)]">
+                                    {item.tagline}
+                                  </span>
+                                </span>
+                                {current && (
+                                  <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-[color:var(--ov-text)]" />
+                                )}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
+                  <Link
+                    href={m.base}
+                    aria-current={pathname === m.base ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between border-t border-[color:var(--ov-line)] py-3 pl-9 pr-5 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)]"
+                  >
+                    {m.overview}
+                    <span aria-hidden>→</span>
+                  </Link>
+                </div>
               </li>
-            </ul>
-          </li>
+            );
+          })}
           {[...links, { title: "Log in", href: LOGIN_URL, current: false }].map((link) => (
             <li key={link.title}>
               <Link

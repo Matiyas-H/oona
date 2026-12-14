@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 
-import { useCases, type UseCase } from "@/config/use-cases";
+import type { DetailPage } from "@/config/detail-page";
+import { productMenu } from "@/config/product";
+import { useCases } from "@/config/use-cases";
 import { btnPrimary, btnSecondary } from "@/components/redesign/buttons";
 import { frame } from "@/components/redesign/frame";
-import { useCaseIcons } from "@/components/redesign/use-case-icons";
+import { detailIcons } from "@/components/redesign/detail-icons";
 
 const REGISTER = "https://dashboard.omnia-voice.com/register";
 const muted = "text-[color:var(--ov-muted)]";
@@ -22,14 +24,25 @@ function Band({ children, label }: { children: React.ReactNode; label?: string }
   );
 }
 
-export function UseCaseArticle({ useCase: u }: { useCase: UseCase }) {
+// A use-case page (/use-cases/<slug>) or a product page (/product/<slug>):
+// the same sections, with the section it belongs to in the eyebrow and the
+// links to its siblings at the end.
+export function DetailArticle({
+  page: u,
+  section,
+  more,
+}: {
+  page: DetailPage;
+  section: { href: string; label: string };
+  more: React.ReactNode;
+}) {
   return (
     <article>
       <header className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} px-5 py-16 md:px-10 md:py-24`}>
           <p className={eyebrow}>
-            <Link href="/use-cases" className="transition-colors hover:text-[color:var(--ov-text)]">
-              Use cases
+            <Link href={section.href} className="transition-colors hover:text-[color:var(--ov-text)]">
+              {section.label}
             </Link>
             <span aria-hidden> / </span>
             {u.name}
@@ -53,7 +66,7 @@ export function UseCaseArticle({ useCase: u }: { useCase: UseCase }) {
         <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>What it does</h2>
         <ul className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] md:grid-cols-2">
           {u.does.map(({ icon, title, body }) => {
-            const Icon = useCaseIcons[icon];
+            const Icon = detailIcons[icon];
             return (
               <li key={title} className={`grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 ${cell}`}>
                 <span className={`row-span-2 ${iconBox}`}>
@@ -68,7 +81,7 @@ export function UseCaseArticle({ useCase: u }: { useCase: UseCase }) {
       </Band>
 
       <Band label="How to set it up">
-        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>Set it up in three steps</h2>
+        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>How to set it up</h2>
         <ol className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] md:grid-cols-3">
           {u.steps.map((s, i) => (
             <li key={s.title} className={cell}>
@@ -138,7 +151,7 @@ export function UseCaseArticle({ useCase: u }: { useCase: UseCase }) {
         </div>
       </Band>
 
-      <UseCaseLinks current={u.slug} title="More use cases" />
+      {more}
     </article>
   );
 }
@@ -170,6 +183,48 @@ export function UseCaseLinks({ current, title }: { current?: string; title: stri
             </li>
           ))}
         </ul>
+      </div>
+    </nav>
+  );
+}
+
+// The product pages and links, in their three groups: the end of every
+// product page (without the current one) and the body of /product.
+export function ProductLinks({ current, title }: { current?: string; title: string }) {
+  return (
+    <nav aria-label={title} className="border-b border-[color:var(--ov-line)]">
+      <div className={frame}>
+        <p className="px-5 pb-6 pt-12 text-[17px] font-medium md:px-10">{title}</p>
+        <div className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] lg:grid-cols-3">
+          {productMenu().map(({ group, items }) => (
+            <div key={group} className="bg-[color:var(--ov-ground)]">
+              <p className={`px-5 pb-2 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] md:px-10 lg:px-6 ${muted}`}>
+                {group}
+              </p>
+              <ul>
+                {items
+                  .filter((i) => i.href !== current)
+                  .map((i) => (
+                    <li key={i.href}>
+                      <Link
+                        href={i.href}
+                        className="group flex items-start justify-between gap-3 px-5 py-4 transition-colors hover:bg-[color:var(--ov-hover)] md:px-10 lg:px-6"
+                      >
+                        <span>
+                          <span className="block text-[16px]">{i.name}</span>
+                          <span className={`mt-1 block text-[14px] ${muted}`}>{i.tagline}</span>
+                        </span>
+                        <ArrowUpRight
+                          aria-hidden
+                          className={`mt-1 size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${muted}`}
+                        />
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
     </nav>
   );

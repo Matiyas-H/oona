@@ -77,6 +77,21 @@ https://guide.omnia-voice.com/voice-api/supported-models
 Use Omnia's numbers, or bring your own: Twilio, Telnyx and Plivo, any SIP
 trunk, your existing PBX, or your contact center on Amazon Connect or Genesys.
 
+## Product pages
+
+One page per part of the platform, grouped as Build, Deploy and Monitor:
+
+- Voice models (Build: realtime or cascade, 100+ models): https://www.omnia-voice.com/product/voice-models
+- Call transfer (Build: cold or warm, with a briefing): https://www.omnia-voice.com/product/call-transfer
+- Tools and actions (Build: look up, book and update in your systems): https://www.omnia-voice.com/product/tools
+- Knowledge base (Build: answers from your documents): https://www.omnia-voice.com/product/knowledge-base
+- Phone menus and voicemail (Build: get through keypad menus, detect voicemail): https://www.omnia-voice.com/product/ivr-and-voicemail
+- MCP server (Build: your coding agent builds it): https://www.omnia-voice.com/product/mcp-server
+- Phone numbers and carriers (Deploy: keep your numbers and your carrier): https://www.omnia-voice.com/product/phone-numbers
+- Post-call analysis (Monitor: summaries, scores and structured data): https://www.omnia-voice.com/product/call-analysis
+- Testing and simulation (Monitor: simulated callers, mocked tools): https://www.omnia-voice.com/product/testing
+- Call records and webhooks (Monitor: transcripts, events and recordings): https://www.omnia-voice.com/product/call-records
+
 ## Use cases
 
 - Customer service: resolve enquiries, manage orders and give personal support
@@ -250,6 +265,7 @@ storage, and card and ID numbers are stored encrypted.
 
 - Homepage: https://www.omnia-voice.com
 - Pricing: https://www.omnia-voice.com/pricing
+- Product: https://www.omnia-voice.com/product
 - Use cases: https://www.omnia-voice.com/use-cases
 - Partners: https://www.omnia-voice.com/partners
 - Blog: https://www.omnia-voice.com/blog
