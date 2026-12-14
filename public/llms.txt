@@ -52,6 +52,16 @@ talk time, and a free plan with 15 minutes.
 - [Sign up](https://dashboard.omnia-voice.com/register): Free plan, no credit card
 - [Omnia Meet](https://meet.omnia-voice.com): Omnia's meeting assistant, built on the same speech-to-text
 
+## Use cases
+
+- [All use cases](https://www.omnia-voice.com/use-cases): What teams build with Omnia Voice
+- [AI receptionist](https://www.omnia-voice.com/use-cases/ai-receptionist): Answer every call, day or night
+- [Appointment booking](https://www.omnia-voice.com/use-cases/appointment-booking): Check availability and book on the call
+- [Outbound campaigns](https://www.omnia-voice.com/use-cases/outbound-campaigns): An AI auto dialer with retries and voicemail
+- [AI IVR](https://www.omnia-voice.com/use-cases/ai-ivr): Replace press-1 menus with a conversation
+- [Answering service](https://www.omnia-voice.com/use-cases/answering-service): Overflow and after-hours calls
+- [Lead qualification](https://www.omnia-voice.com/use-cases/lead-qualification): Qualify leads and route the ready ones
+
 ## Company
 
 - [Partners](https://www.omnia-voice.com/partners): Nitor, Houston Inc. and Setera Communications

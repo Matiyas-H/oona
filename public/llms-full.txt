@@ -90,6 +90,16 @@ trunk, your existing PBX, or your contact center on Amazon Connect or Genesys.
   campaigns with calling windows and retries.
 - Voice-enabled products: voice inside your websites, apps and services.
 
+A page for each common job, with what the agent does, how to set it up and
+answers to the usual questions:
+
+- AI receptionist (answer every call, day or night): https://www.omnia-voice.com/use-cases/ai-receptionist
+- Appointment booking (check availability and book on the call): https://www.omnia-voice.com/use-cases/appointment-booking
+- Outbound campaigns (an AI auto dialer with retries and voicemail): https://www.omnia-voice.com/use-cases/outbound-campaigns
+- AI IVR (replace press-1 menus with a conversation): https://www.omnia-voice.com/use-cases/ai-ivr
+- Answering service (overflow and after-hours calls): https://www.omnia-voice.com/use-cases/answering-service
+- Lead qualification (qualify leads and route the ready ones): https://www.omnia-voice.com/use-cases/lead-qualification
+
 ## Build it with your coding agent
 
 Connect Claude, ChatGPT, Cursor or any MCP client to the hosted MCP server at
@@ -240,6 +250,7 @@ storage, and card and ID numbers are stored encrypted.
 
 - Homepage: https://www.omnia-voice.com
 - Pricing: https://www.omnia-voice.com/pricing
+- Use cases: https://www.omnia-voice.com/use-cases
 - Partners: https://www.omnia-voice.com/partners
 - Blog: https://www.omnia-voice.com/blog
 - Contact: https://www.omnia-voice.com/contact

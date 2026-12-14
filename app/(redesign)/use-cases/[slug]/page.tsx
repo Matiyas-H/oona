@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { findUseCase, useCases } from "@/config/use-cases";
+import { JsonLd } from "@/components/json-ld";
+import { UseCaseArticle } from "@/components/redesign/use-case-page";
+import { pageMetadata } from "@/lib/metadata";
+import { faqPage } from "@/lib/structured-data";
+
+interface PageProps {
+  params: { slug: string };
+}
+
+export const dynamicParams = false;
+
+export function generateStaticParams(): PageProps["params"][] {
+  return useCases.map((u) => ({ slug: u.slug }));
+}
+
+export function generateMetadata({ params }: PageProps): Metadata {
+  const u = findUseCase(params.slug);
+  if (!u) return {};
+  return pageMetadata({
+    path: `/use-cases/${u.slug}`,
+    title: { absolute: u.metaTitle },
+    description: u.description,
+    ogHeading: u.title,
+  });
+}
+
+export default function UseCasePage({ params }: PageProps) {
+  const u = findUseCase(params.slug);
+  if (!u) notFound();
+  return (
+    <>
+      <JsonLd data={[faqPage(u.faq)]} />
+      <UseCaseArticle useCase={u} />
+    </>
+  );
+}
