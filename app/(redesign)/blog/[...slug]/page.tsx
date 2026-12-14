@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/json-ld";
+import { btnPrimary } from "@/components/redesign/buttons";
 import { frame } from "@/components/redesign/frame";
 import { RedesignMdx } from "@/components/redesign/mdx";
 import { pageMetadata } from "@/lib/metadata";
@@ -52,7 +53,7 @@ export default function PostPage({ params }: PostPageProps) {
     <article>
       <JsonLd data={blogPosting(post)} />
       <header className="border-b border-[color:var(--ov-line)]">
-        <div className={`${frame} px-5 pb-14 pt-10 md:px-12 md:pb-20 md:pt-14`}>
+        <div className={`${frame} px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-14`}>
           <Link href="/blog" className={textLink}>
             All posts
           </Link>
@@ -77,7 +78,7 @@ export default function PostPage({ params }: PostPageProps) {
       {/* The text column sits left-aligned on the frame's grid, at a reading
           measure, rather than centred in empty space. */}
       <div className="border-b border-[color:var(--ov-line)]">
-        <div className={`${frame} px-5 py-14 md:px-12 md:py-20`}>
+        <div className={`${frame} px-5 py-14 md:px-10 md:py-20`}>
           <div className="max-w-[68ch]">
             <RedesignMdx code={post.body.code} />
           </div>
@@ -85,13 +86,13 @@ export default function PostPage({ params }: PostPageProps) {
       </div>
 
       <div className="border-b border-[color:var(--ov-line)]">
-        <div className={`${frame} flex flex-wrap items-center justify-between gap-6 px-5 py-10 md:px-12`}>
+        <div className={`${frame} flex flex-wrap items-center justify-between gap-6 px-5 py-10 md:px-10`}>
           <Link href="/blog" className={textLink}>
             All posts
           </Link>
           <Link
             href="https://dashboard.omnia-voice.com/register"
-            className="inline-flex h-11 items-center rounded-md bg-[color:var(--ov-btn)] px-5 text-[15px] font-medium text-[color:var(--ov-btn-text)] transition-colors hover:bg-[color:var(--ov-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ov-accent)]"
+            className={btnPrimary}
           >
             Start building
           </Link>

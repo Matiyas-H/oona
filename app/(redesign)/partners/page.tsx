@@ -21,7 +21,7 @@ export default function PartnersPage() {
     <>
       {/* id="partners" is Luna's navigation target. */}
       <section id="partners" className="border-b border-[color:var(--ov-line)]">
-        <div className={`${frame} px-5 py-16 md:px-12 md:py-24`}>
+        <div className={`${frame} px-5 py-16 md:px-10 md:py-24`}>
           <h1 className="font-heading text-[3rem] leading-[0.95] tracking-[-0.02em] md:text-[5rem]">
             Partners.
           </h1>
@@ -93,7 +93,7 @@ export default function PartnersPage() {
 
       <section className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} grid md:grid-cols-[minmax(0,1fr)_auto]`}>
-          <div className="px-5 py-12 md:px-12 md:py-16">
+          <div className="px-5 py-12 md:px-10 md:py-16">
             <h2 className="font-heading text-[2rem] leading-[1.05] md:text-[2.75rem]">
               Become a partner.
             </h2>

@@ -20,7 +20,7 @@ export default function BlogPage() {
   return (
     <>
       <section className="border-b border-[color:var(--ov-line)]">
-        <div className={`${frame} px-5 py-16 md:px-12 md:py-24`}>
+        <div className={`${frame} px-5 py-16 md:px-10 md:py-24`}>
           <h1 className="font-heading text-[3rem] leading-[0.95] tracking-[-0.02em] md:text-[5rem]">
             Blog.
           </h1>
@@ -38,7 +38,7 @@ export default function BlogPage() {
             <li key={post.slug}>
               <Link
                 href={post.slug}
-                className="group grid gap-3 px-5 py-10 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] md:grid-cols-[11rem_minmax(0,1fr)_auto] md:gap-10 md:px-12"
+                className="group grid gap-3 px-5 py-10 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] md:grid-cols-[11rem_minmax(0,1fr)_auto] md:gap-10 md:px-10"
               >
                 <time
                   dateTime={post.date}

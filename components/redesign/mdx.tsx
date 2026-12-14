@@ -102,7 +102,14 @@ const components = {
   hr: ({ ...props }) => <hr className="my-12 border-[color:var(--ov-line)]" {...props} />,
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-8 w-full overflow-x-auto border border-[color:var(--ov-line)]">
-      <table className={cn("w-full border-collapse text-[15px]", className)} {...props} />
+      {/* A table whose header cells are all empty (| | | in the MDX) shows no header row. */}
+      <table
+        className={cn(
+          "w-full border-collapse text-[15px] [&_thead:not(:has(th:not(:empty)))]:hidden",
+          className,
+        )}
+        {...props}
+      />
     </div>
   ),
   tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
