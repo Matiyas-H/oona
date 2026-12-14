@@ -1,9 +1,8 @@
 import * as React from "react";
-import NextImage, { ImageProps } from "next/image";
+import { allPages, allPosts } from "contentlayer/generated";
 import { getMDXComponent } from "next-contentlayer2/hooks";
 
 import { cn } from "@/lib/utils";
-import { MdxCard } from "@/components/content/mdx-card";
 import { CookieSettings } from "@/components/cookie-settings";
 import { Callout } from "@/components/shared/callout";
 
@@ -89,14 +88,6 @@ const components = {
       {...props}
     />
   ),
-  img: ({ className, alt, ...props }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={cn("my-8 border border-[color:var(--ov-line)]", className)}
-      alt={alt}
-      {...props}
-    />
-  ),
   hr: ({ ...props }) => <hr className="my-12 border-[color:var(--ov-line)]" {...props} />,
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-8 w-full overflow-x-auto border border-[color:var(--ov-line)]">
@@ -149,28 +140,24 @@ const components = {
       {...props}
     />
   ),
-  Image: (props: ImageProps) => <NextImage {...props} />,
   Callout,
   CookieSettings,
-  Card: MdxCard,
 };
 
 // Rendered on the server only: the pages are prerendered, so neither the
-// compiled MDX nor its runtime is sent to the browser. One component per
-// document, cached, so its identity is stable across renders.
-const compiled = new Map<string, ReturnType<typeof getMDXComponent>>();
-function mdxComponent(code: string) {
-  let c = compiled.get(code);
-  if (!c) {
-    c = getMDXComponent(code);
-    compiled.set(code, c);
-  }
-  return c;
-}
+// compiled MDX nor its runtime is sent to the browser. Every document is
+// compiled and turned into its element once, when this module loads; a
+// render only returns the element (React elements are immutable, so one can
+// be reused).
+const rendered = new Map<string, React.ReactElement>(
+  [...allPosts, ...allPages].map((doc) => [
+    doc.body.code,
+    React.createElement(getMDXComponent(doc.body.code), { components }),
+  ]),
+);
 
 export function RedesignMdx({ code }: { code: string }) {
-  const Content = mdxComponent(code);
-  // Not a new component per render: mdxComponent caches one per document.
-  // eslint-disable-next-line react-hooks/static-components
-  return <Content components={components} />;
+  const content = rendered.get(code);
+  if (!content) throw new Error("RedesignMdx: no compiled document for this code");
+  return content;
 }
