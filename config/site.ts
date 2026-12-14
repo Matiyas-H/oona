@@ -1,11 +1,13 @@
 import { SidebarNavItem, SiteConfig } from "types";
-import { env } from "@/env.mjs";
 
 import { comparisons } from "./comparisons";
 
 // NEXT_PUBLIC_APP_URL is set with a trailing slash in production, so joining
 // it to a path gave "https://www.omnia-voice.com//og.jpg". Strip it once, here.
-const site_url = env.NEXT_PUBLIC_APP_URL.replace(/\/+$/, "");
+// Read straight from process.env, not env.mjs: client components import this
+// file, and env.mjs would bring zod with it. next.config.js still validates
+// the environment at build time.
+const site_url = (process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/+$/, "");
 
 // The one address search engines should index, whatever deployment is serving
 // the page. Hard-coded for the same reason as in app/sitemap.ts and

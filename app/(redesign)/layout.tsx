@@ -22,7 +22,9 @@ const ovMono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "-
 // The dashboard's vendored Bricolage file holds a single weight, so bold
 // headlines could not render; Next's Google loader (as this repo already uses
 // for Inter and Urbanist) serves the full 200–800 range.
-const ovDisplay = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-ov-display", display: "swap" });
+// Latin only: the site's text (Finnish included) has no latin-ext characters,
+// and each subset is another preloaded file the headline waits behind.
+const ovDisplay = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-ov-display", display: "swap" });
 
 // Nav, footer and Luna live here rather than on each page: a layout stays
 // mounted across navigation, so a Luna session survives moving between pages.

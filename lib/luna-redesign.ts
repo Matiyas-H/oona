@@ -86,7 +86,7 @@ Omnia Voice, from Helsinki, Finland, is a platform for voice AI agents in custom
 - Cold and warm transfers: straight through, or the agent briefs the colleague first while the caller hears hold music, so nobody repeats themselves.
 - Inbound and outbound calls: answers every call, calls lists, gets past phone menus, retries after voicemail.
 - Actions during the call: looks up, books and updates in the customer's systems, through their APIs or MCP servers.
-- Any phone system: Omnia's numbers, Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys.
+- Any phone system: customers keep their own numbers, on Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys. Omnia does not sell numbers; Setera, a partner, can provide them.
 - Sensitive data kept out: card and ID numbers are confirmed, stored encrypted and left out of transcripts.
 - And more: natural turn-taking, outbound campaigns, call analysis, live listen and instruct, a website widget, and standalone speech-to-text.
 - Over fifty languages, with particular depth in English and the Nordic languages, Finnish and Swedish included.

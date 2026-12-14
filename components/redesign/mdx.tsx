@@ -1,8 +1,6 @@
-"use client";
-
 import * as React from "react";
 import NextImage, { ImageProps } from "next/image";
-import { useMDXComponent } from "next-contentlayer2/hooks";
+import { getMDXComponent } from "next-contentlayer2/hooks";
 
 import { cn } from "@/lib/utils";
 import { MdxCard } from "@/components/content/mdx-card";
@@ -157,7 +155,22 @@ const components = {
   Card: MdxCard,
 };
 
+// Rendered on the server only: the pages are prerendered, so neither the
+// compiled MDX nor its runtime is sent to the browser. One component per
+// document, cached, so its identity is stable across renders.
+const compiled = new Map<string, ReturnType<typeof getMDXComponent>>();
+function mdxComponent(code: string) {
+  let c = compiled.get(code);
+  if (!c) {
+    c = getMDXComponent(code);
+    compiled.set(code, c);
+  }
+  return c;
+}
+
 export function RedesignMdx({ code }: { code: string }) {
-  const Component = useMDXComponent(code);
-  return <Component components={components} />;
+  const Content = mdxComponent(code);
+  // Not a new component per render: mdxComponent caches one per document.
+  // eslint-disable-next-line react-hooks/static-components
+  return <Content components={components} />;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 // Dark or Light, in the footer. Dark is the default; a visitor's pick is
 // remembered on this device, and ?theme=light picks one from a link. The
@@ -18,12 +18,20 @@ const themes: { id: Theme; label: string }[] = [
   { id: "light", label: "Light" },
 ];
 
+// The theme lives on .ov-root's data-theme (the boot script may set it before
+// React runs), so that attribute is the store and "ov-theme" says it changed.
+const THEME_EVENT = "ov-theme";
+const readTheme = (): Theme =>
+  document.querySelector<HTMLElement>(".ov-root")?.dataset.theme === "light" ? "light" : "dark";
+const onThemeChange = (cb: () => void) => {
+  window.addEventListener(THEME_EVENT, cb);
+  return () => window.removeEventListener(THEME_EVENT, cb);
+};
+
 export function ThemeSwitcher() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const theme = useSyncExternalStore(onThemeChange, readTheme, (): Theme => "dark");
 
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".ov-root");
-    if (root?.dataset.theme === "light") setTheme("light");
     const onSet = (e: Event) => {
       const t = (e as CustomEvent<{ theme: Theme }>).detail?.theme;
       if (t === "dark" || t === "light") apply(t);
@@ -39,7 +47,7 @@ export function ThemeSwitcher() {
       else delete root.dataset.theme;
     }
     window.localStorage.setItem(THEME_KEY, t);
-    setTheme(t);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }
 
   return (

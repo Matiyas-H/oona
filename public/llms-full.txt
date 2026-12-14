@@ -74,8 +74,9 @@ https://guide.omnia-voice.com/voice-api/supported-models
 
 ## Phone systems
 
-Use Omnia's numbers, or bring your own: Twilio, Telnyx and Plivo, any SIP
-trunk, your existing PBX, or your contact center on Amazon Connect or Genesys.
+Keep the numbers you have, on Twilio, Telnyx and Plivo, any SIP trunk, your
+existing PBX, or your contact center on Amazon Connect or Genesys. Omnia does
+not sell numbers; Setera, a telephony partner, can provide them.
 
 ## Product pages
 

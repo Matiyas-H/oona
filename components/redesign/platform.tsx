@@ -102,8 +102,8 @@ function ActionsVisual() {
 
 function PhoneSystemsVisual() {
   const rows = [
-    ["Our numbers", "Twilio", "Telnyx"],
-    ["Plivo", "Any SIP trunk", "Your PBX"],
+    ["Twilio", "Telnyx", "Plivo"],
+    ["Any SIP trunk", "Your PBX"],
     ["Amazon Connect", "Genesys"],
   ];
   return (
@@ -228,7 +228,7 @@ const cards: { title: string; body: string; Icon: LucideIcon; Visual: () => Reac
   },
   {
     title: "Any phone system",
-    body: "Our numbers or yours: any SIP trunk, PBX, Amazon Connect or Genesys.",
+    body: "The numbers you already have, on your carrier: Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys.",
     Icon: Network,
     Visual: PhoneSystemsVisual,
   },

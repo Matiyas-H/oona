@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import { consentRequired, readConsent, setConsent } from "@/lib/consent";
+import { useClientValue } from "@/lib/use-client-value";
 import { deleteAttribution, flushPendingAttribution } from "@/lib/attribution";
 
 /**
@@ -27,17 +28,14 @@ import { deleteAttribution, flushPendingAttribution } from "@/lib/attribution";
  * screens it lifts above the button instead of beside it.
  */
 export function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  // Ask only where consent is required, and only if unanswered. Outside the
+  // EEA/UK/CH there is no opt-in rule for this cookie, so a banner there would
+  // cost attribution on paid traffic and buy nothing. /cookies still lets
+  // anyone turn it off. The server renders nothing: it cannot read either.
+  const unanswered = useClientValue(() => consentRequired() && !readConsent(), false);
+  const [dismissed, setDismissed] = useState(false);
 
-  useEffect(() => {
-    // Ask only where consent is required, and only if unanswered. Outside the
-    // EEA/UK/CH there is no opt-in rule for this cookie, so a banner there would
-    // cost attribution on paid traffic and buy nothing. /cookies still lets
-    // anyone turn it off.
-    if (consentRequired() && !readConsent()) setVisible(true);
-  }, []);
-
-  if (!visible) return null;
+  if (!unanswered || dismissed) return null;
 
   const decide = (granted: boolean) => {
     setConsent(granted ? "granted" : "denied");
@@ -47,13 +45,13 @@ export function CookieBanner() {
     } else {
       deleteAttribution();
     }
-    setVisible(false);
+    setDismissed(true);
   };
 
   return (
     <section
       aria-label="Cookie consent"
-      className="fixed bottom-20 left-4 right-4 z-50 rounded-lg border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/85 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
+      className="fixed inset-x-4 bottom-20 z-50 rounded-lg border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/85 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
     >
       <div className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">

@@ -49,7 +49,9 @@ export function LandingVoiceControl({
   const router = useRouter();
   // A ref because the tool handler is bound once, when the session starts.
   const sectionPagesRef = useRef(sectionPages);
-  sectionPagesRef.current = sectionPages;
+  useEffect(() => {
+    sectionPagesRef.current = sectionPages;
+  }, [sectionPages]);
   const [isOpen, setIsOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [transcript, setTranscript] = useState("");
@@ -490,24 +492,27 @@ export function LandingVoiceControl({
   // End the call after Luna's last words have played: wait until no audio
   // has arrived for a moment and the queue has drained (at most 8 seconds),
   // then hang up and close the panel.
-  finishCallRef.current = () => {
-    if (endingRef.current) return;
-    endingRef.current = true;
-    const started = Date.now();
-    const check = () => {
-      const ctx = playbackContextRef.current;
-      const drained = !ctx || ctx.currentTime >= nextPlayTimeRef.current - 0.05;
-      const quiet = Date.now() - lastAudioAtRef.current > 800;
-      if ((drained && quiet) || Date.now() - started > 8000) {
-        endingRef.current = false;
-        stopSession();
-        setIsOpen(false);
-      } else {
-        setTimeout(check, 200);
-      }
+  // Reassigned after every render, so it ends the call with current state.
+  useEffect(() => {
+    finishCallRef.current = () => {
+      if (endingRef.current) return;
+      endingRef.current = true;
+      const started = Date.now();
+      const check = () => {
+        const ctx = playbackContextRef.current;
+        const drained = !ctx || ctx.currentTime >= nextPlayTimeRef.current - 0.05;
+        const quiet = Date.now() - lastAudioAtRef.current > 800;
+        if ((drained && quiet) || Date.now() - started > 8000) {
+          endingRef.current = false;
+          stopSession();
+          setIsOpen(false);
+        } else {
+          setTimeout(check, 200);
+        }
+      };
+      setTimeout(check, 300);
     };
-    setTimeout(check, 300);
-  };
+  });
 
   // Send a tapped suggestion: straight away when connected, or start the
   // call and send it once connected.

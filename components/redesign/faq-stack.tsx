@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { useMediaQuery } from "@/lib/use-client-value";
+
 // The FAQ as a stack of cards, swiped away like Tinder: drag or flick the top
 // card left or right and the next question comes up; Previous and Next (and
 // the arrow keys) do the same without a gesture. Every card is in the page,
@@ -19,12 +21,8 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [leaving, setLeaving] = useState<-1 | 0 | 1>(0);
-  const [still, setStill] = useState(false);
+  const still = useMediaQuery("(prefers-reduced-motion: reduce)");
   const start = useRef<{ x: number; y: number; id: number } | null>(null);
-
-  useEffect(() => {
-    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
 
   const go = useCallback(
     (step: 1 | -1, dir: -1 | 1 = 1) => {
