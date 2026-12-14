@@ -7,11 +7,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@/components/analytics";
-import { ModalProvider } from "@/components/modal-provider";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
-
-// Remove this incorrect import
-// import { AIConfigDisplay } from "./(dashboard)/dashboard/ai-config/page";
 
 export const metadata = {
   title: {
@@ -74,7 +70,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Analytics />
           <Toaster />
-          <ModalProvider />
           <TailwindIndicator />
         </ThemeProvider>
       </body>

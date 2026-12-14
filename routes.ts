@@ -56,25 +56,14 @@ export const publicRoutes = [
 ];
 
 /**
- * An array of routes that are used for authentication
- * These routes will redirect logged in users to /settings
- * @type {string[]}
+ * The API routes the site serves. Deny-by-default, like the pages: every other
+ * path under /api is a 404 in middleware.ts, whether or not a route file
+ * exists for it.
  */
-export const authRoutes = [
-  "/login",
-  "/register",
-  "/auth/error",
+export const publicApiRoutes = [
+  "/api/contact", // the contact form (components/redesign/contact-form.tsx)
+  "/api/voice/landing-demo", // Luna (components/voice/landing-voice-control.tsx)
+  "/api/markdown", // the homepage as markdown, for Accept: text/markdown
+  "/api/og", // share images
+  "/api/well-known", // /.well-known/agent-skills, rewritten here in next.config.js
 ];
-
-/**
- * The prefix for API authentication routes
- * Routes that start with this prefix are used for API authentication purposes
- * @type {string}
- */
-export const apiAuthPrefix = "/api/auth";
-
-/**
- * The default redirect path after logging in
- * @type {string}
- */
-export const DEFAULT_LOGIN_REDIRECT = "/dashboard";

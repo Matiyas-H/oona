@@ -1,15 +1,6 @@
-import NextAuth, { Session } from "next-auth"
 import { NextRequest, NextResponse } from 'next/server';
 
-import authConfig from "./auth.config"
-import {
-  DEFAULT_LOGIN_REDIRECT,
-  apiAuthPrefix,
-  authRoutes,
-  publicRoutes,
-} from "@/routes";
-
-const { auth: middleware } = NextAuth(authConfig)
+import { publicApiRoutes, publicRoutes } from "@/routes";
 
 /**
  * Where consent is legally required before storing the attribution cookie:
@@ -116,7 +107,7 @@ function prefersMarkdown(accept: string | null): boolean {
   return mdQ > 0 && mdQ >= htmlQ;
 }
 
-export default middleware((req: NextRequest & { auth: Session | null }): Response | void  => {
+export default function middleware(req: NextRequest): Response | void {
   const { nextUrl } = req;
 
   // Markdown content negotiation on the homepage — agents that send
@@ -131,9 +122,19 @@ export default middleware((req: NextRequest & { auth: Session | null }): Respons
     }
   }
 
-  // Allow access to API routes for authentication
-  if (nextUrl.pathname.startsWith(apiAuthPrefix)) {
-    return;
+  // API routes are deny-by-default too: only the ones publicApiRoutes lists
+  // answer. A route file left behind, or added without being listed, is a 404
+  // rather than a public endpoint. (That is how the old dashboard's routes
+  // stayed reachable after its pages were switched off.)
+  if (nextUrl.pathname === "/api" || nextUrl.pathname.startsWith("/api/")) {
+    const listed = publicApiRoutes.some(
+      (route) => nextUrl.pathname === route || nextUrl.pathname.startsWith(route + "/"),
+    );
+    if (listed) return;
+    return NextResponse.json(
+      { error: "Not found" },
+      { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow" } },
+    );
   }
   
   // Allow access to static assets and well-known agent/crawler files
@@ -180,12 +181,15 @@ export default middleware((req: NextRequest & { auth: Session | null }): Respons
   }
 
   return withRegionCookie(req);
-})
+}
 
 // Optionally, don't invoke Middleware on some paths
 export const config = {
+  // `/api` is matched: API routes go through the same deny-by-default check
+  // as pages (publicApiRoutes in routes.ts).
+  //
   // `docs` and `guides` are 301'd to guide.omnia-voice.com in next.config.js.
-  // They are excluded here so the redirect fires before auth middleware runs —
+  // They are excluded here so the redirect fires before the middleware runs —
   // otherwise the deny-by-default 404 below would shadow it.
   //
   // `llms.txt` / `llms-full.txt` are static files in public/ that describe the
@@ -197,5 +201,5 @@ export const config = {
   // The icons, and the logo structured data will point at, are excluded for
   // the same reason: they sit in public/, and the deny-by-default 404 was
   // answering for them. Only /favicon.ico got through.
-  matcher: ['/((?!api|_next/static|_next/image|images|favicon|apple-touch-icon\\.png|android-chrome-|omnia-logo\\.png|robots.txt|sitemap.xml|docs|guides|llms\\.txt|llms-full\\.txt|note.txt|site.webmanifest|\\.well-known).*)'],
+  matcher: ['/((?!_next/static|_next/image|images|favicon|apple-touch-icon\\.png|android-chrome-|omnia-logo\\.png|robots.txt|sitemap.xml|docs|guides|llms\\.txt|llms-full\\.txt|note.txt|site.webmanifest|\\.well-known).*)'],
 }
