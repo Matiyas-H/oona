@@ -8,17 +8,17 @@ import { pageMetadata } from "@/lib/metadata";
 import { faqPage } from "@/lib/structured-data";
 
 interface PageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export const dynamicParams = false;
 
-export function generateStaticParams(): PageProps["params"][] {
+export function generateStaticParams(): Awaited<PageProps["params"]>[] {
   return productPages.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const p = findProductPage(params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const p = findProductPage((await params).slug);
   if (!p) return {};
   return pageMetadata({
     path: `/product/${p.slug}`,
@@ -28,8 +28,8 @@ export function generateMetadata({ params }: PageProps): Metadata {
   });
 }
 
-export default function ProductPage({ params }: PageProps) {
-  const p = findProductPage(params.slug);
+export default async function ProductPage({ params }: PageProps) {
+  const p = findProductPage((await params).slug);
   if (!p) notFound();
   return (
     <>

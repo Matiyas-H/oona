@@ -16,11 +16,11 @@
  *     said no" is necessary to honour the refusal. Asking consent to store the
  *     refusal would be circular.
  *
- * WHERE it is asked is decided in middleware, which reads the visitor's country
+ * WHERE it is asked is decided in proxy.ts, which reads the visitor's country
  * and writes ov_region. Consent is an EEA/UK/Swiss requirement; the rest of the
  * world has no equivalent opt-in rule for a first-party cookie used only for our
  * own measurement, so asking there costs attribution and buys nothing. An
- * unknown region resolves to "ask" — see middleware.ts for why the uncertain
+ * unknown region resolves to "ask" — see proxy.ts for why the uncertain
  * case always takes the expensive side.
  *
  * Retention differs by answer on purpose. A yes is remembered for a year. A no
@@ -111,7 +111,7 @@ export const REGION_COOKIE = "ov_region";
 
 /**
  * Does this visitor have to be asked? Anything other than an explicit "row"
- * means yes, so a missing cookie — middleware skipped, cookie cleared, someone
+ * means yes, so a missing cookie — proxy skipped, cookie cleared, someone
  * poking at devtools — lands on asking rather than on storing.
  */
 export function consentRequired(): boolean {
