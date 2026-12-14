@@ -62,9 +62,6 @@ const nextConfig = {
       }
     ],
   },
-  experimental: {
-    serverComponentsExternalPackages: ["@prisma/client"],
-  },
   async redirects() {
     // Documentation lives at guide.omnia-voice.com (Mintlify, repo
     // Matiyas-H/documentation). /docs and /guides on this domain previously

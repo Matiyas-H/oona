@@ -183,32 +183,6 @@ export function LandingVoiceControl({
           }, 600);
         }
         break;
-      case "switchPlaygroundTab":
-        const tab = params?.tab;
-        if (tab && !window.playgroundControl && goToSectionPage("playground")) {
-          setTimeout(() => window.playgroundControl?.switchTab(tab), 900);
-        } else if (tab && window.playgroundControl) {
-          window.playgroundControl.switchTab(tab);
-          // Highlight playground section
-          setTimeout(() => {
-            const playground = document.getElementById("playground");
-            if (playground) highlightSection(playground);
-          }, 600);
-        }
-        break;
-      case "setTranscribeMode":
-        const mode = params?.mode;
-        if (mode && !window.playgroundControl && goToSectionPage("playground")) {
-          setTimeout(() => window.playgroundControl?.setTranscribeMode(mode), 900);
-        } else if (mode && window.playgroundControl) {
-          window.playgroundControl.setTranscribeMode(mode);
-          // Highlight playground section
-          setTimeout(() => {
-            const playground = document.getElementById("playground");
-            if (playground) highlightSection(playground);
-          }, 600);
-        }
-        break;
       case "openDocs":
         // guide.omnia-voice.com, NOT docs.omnia-voice.com — the latter is a
         // different product's documentation (an LLM inference gateway) that
