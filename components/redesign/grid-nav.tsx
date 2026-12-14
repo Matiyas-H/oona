@@ -44,14 +44,8 @@ export function GridNav() {
       >
         <Link
           href="/redesign"
-          className="flex items-center gap-2.5 border-r border-[color:var(--ov-line)] px-5 font-heading text-lg"
+          className="flex items-center border-r border-[color:var(--ov-line)] px-5 font-heading text-lg"
         >
-          <span aria-hidden className="grid grid-cols-2 gap-[2px]">
-            <span className="size-[5px] bg-[color:var(--ov-accent)]" />
-            <span className="size-[5px] bg-[color:var(--ov-brand)]" />
-            <span className="size-[5px] bg-[color:var(--ov-brand)]" />
-            <span className="size-[5px] bg-[color:var(--ov-accent)]" />
-          </span>
           Omnia Voice
         </Link>
 
@@ -82,7 +76,7 @@ export function GridNav() {
           </Link>
           <Link
             href={REGISTER_URL}
-            className="flex items-center bg-[color:var(--ov-brand)] px-5 text-[15px] font-medium text-[color:var(--ov-on-brand)] transition-colors hover:bg-[color:var(--ov-brand-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[color:var(--ov-accent)]"
+            className="flex items-center border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-line-stronger)]"
           >
             Start building
           </Link>
@@ -133,7 +127,7 @@ export function GridNav() {
                 }`}
               >
                 {link.title}
-                {link.current && <span aria-hidden className="size-2 bg-[color:var(--ov-accent)]" />}
+                {link.current && <span aria-hidden className="size-1.5 rounded-full bg-[color:var(--ov-text)]" />}
               </Link>
             </li>
           ))}

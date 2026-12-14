@@ -75,7 +75,7 @@ export default function RedesignPostPage({ params }: PostPageProps) {
           </Link>
           <Link
             href="https://dashboard.omnia-voice.com/register"
-            className="inline-flex h-12 items-center bg-[color:var(--ov-brand)] px-7 text-[15px] font-medium text-[color:var(--ov-on-brand)] transition-colors hover:bg-[color:var(--ov-brand-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ov-accent)]"
+            className="inline-flex h-11 items-center rounded-md bg-[color:var(--ov-btn)] px-5 text-[15px] font-medium text-[color:var(--ov-btn-text)] transition-colors hover:bg-[color:var(--ov-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ov-accent)]"
           >
             Start building
           </Link>

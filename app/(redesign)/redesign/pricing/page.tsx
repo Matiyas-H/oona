@@ -26,7 +26,7 @@ export default function RedesignPricingPage() {
           </div>
           <Link
             href="/contact"
-            className="flex items-center justify-center border-t border-[color:var(--ov-line)] bg-[color:var(--ov-brand)] px-12 py-6 font-medium text-[color:var(--ov-on-brand)] transition-colors hover:bg-[color:var(--ov-brand-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[color:var(--ov-accent)] md:border-l md:border-t-0"
+            className="flex items-center justify-center border-t border-[color:var(--ov-line)] px-12 py-6 font-medium text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[color:var(--ov-accent)] md:border-l md:border-t-0"
           >
             Contact sales
           </Link>

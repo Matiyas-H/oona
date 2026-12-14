@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { Fragment, useState, useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mic, MicOff, Upload, Phone, PhoneOff, Headphones, X, Loader2 } from "lucide-react";
 import { trackFunnel } from "@/lib/track";
@@ -33,8 +33,18 @@ const formatRetryTime = (seconds: number): string => {
   }
 };
 
-const Playground = ({ header }: { header?: React.ReactNode }) => {
-  const [activeTab, setActiveTab] = useState<Tab>("transcribe");
+const Playground = ({
+  header,
+  defaultTab = "transcribe",
+  agentFeatures = ["~250ms response", "Tool integrations", "Knowledge bases"],
+  showTabs = true,
+}: {
+  header?: React.ReactNode;
+  defaultTab?: Tab;
+  agentFeatures?: string[];
+  showTabs?: boolean;
+}) => {
+  const [activeTab, setActiveTab] = useState<Tab>(defaultTab);
   const [transcribeMode, setTranscribeMode] = useState<TranscribeMode>("live");
 
   // Did the visitor actually get here? Fires once, on arrival, so the
@@ -699,6 +709,7 @@ const Playground = ({ header }: { header?: React.ReactNode }) => {
         )}
 
         {/* Tabs */}
+        {showTabs && (
         <div className="mx-auto mb-8 flex max-w-md overflow-hidden border border-white/10">
           <button
             onClick={() => setActiveTab("transcribe")}
@@ -721,6 +732,7 @@ const Playground = ({ header }: { header?: React.ReactNode }) => {
             VOICE AGENT
           </button>
         </div>
+        )}
 
         {/* Content */}
         <div className="mx-auto max-w-3xl">
@@ -970,11 +982,12 @@ const Playground = ({ header }: { header?: React.ReactNode }) => {
                 {/* Features - only show when disconnected */}
                 {agentStatus === "disconnected" && (
                   <div className="mt-8 flex flex-wrap justify-center gap-4 text-xs text-white/40">
-                    <span>~250ms response</span>
-                    <span className="text-white/20">·</span>
-                    <span>Tool integrations</span>
-                    <span className="text-white/20">·</span>
-                    <span>Knowledge bases</span>
+                    {agentFeatures.map((f, i) => (
+                      <Fragment key={f}>
+                        {i > 0 && <span className="text-white/20">·</span>}
+                        <span>{f}</span>
+                      </Fragment>
+                    ))}
                   </div>
                 )}
               </div>

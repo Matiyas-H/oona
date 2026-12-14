@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 
+import { redesignGreeting, redesignPrompt, redesignTools } from '@/lib/luna-redesign';
+
 export const dynamic = 'force-dynamic';
 
 // Tool definitions for the landing page voice control
@@ -194,8 +196,13 @@ Working with: Nitor, Houston Inc., Setera
    - Ask if they'd like you to open the contact page
    - Only use openContact AFTER they confirm`;
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
+    // The redesign (/redesign) asks for its own prompt and tools; the live
+    // site sends no body and gets the ones above, unchanged.
+    const body = await request.json().catch(() => null);
+    const redesign = body?.variant === 'redesign';
+
     const voiceApiKey = process.env.OMNIA_VOICE_API_KEY;
 
     if (!voiceApiKey) {
@@ -213,10 +220,12 @@ export async function POST() {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        systemPrompt,
+        systemPrompt: redesign ? redesignPrompt : systemPrompt,
         voice: "4fed8c41-bb30-45d6-bf65-47aa0b326523",
         language: "en",
-        greeting: "Hi, I'm Luna! I can answer questions and control this page with my voice. Try asking about pricing, or say 'show me the playground' and watch me navigate for you.",
+        greeting: redesign
+          ? redesignGreeting
+          : "Hi, I'm Luna! I can answer questions and control this page with my voice. Try asking about pricing, or say 'show me the playground' and watch me navigate for you.",
         firstSpeaker: "agent",
         temperature: 0.3,
         maxDuration: 300,
@@ -226,7 +235,7 @@ export async function POST() {
           outputSampleRate: 16000,
           codec: 'pcm',
         },
-        selectedTools: toolDefinitions,
+        selectedTools: redesign ? redesignTools : toolDefinitions,
       }),
     });
 

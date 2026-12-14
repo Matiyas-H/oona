@@ -6,15 +6,15 @@ import Link from "next/link";
 import { codeExamples } from "@/components/sections/code-section";
 
 const rows = [
-  { id: "transcribe", index: "Transcribe" },
-  { id: "agents", index: "Voice agents" },
-  { id: "code", index: "API" },
+  { id: "handoff", index: "Hand over to staff" },
+  { id: "transcribe", index: "Report on every call" },
+  { id: "code", index: "Build and extend" },
 ] as const;
 
 type RowId = (typeof rows)[number]["id"];
 
 export function ProductRows() {
-  const [active, setActive] = useState<RowId>("transcribe");
+  const [active, setActive] = useState<RowId>("handoff");
 
   // Highlight whichever row crosses the upper third of the viewport.
   useEffect(() => {
@@ -36,10 +36,10 @@ export function ProductRows() {
   return (
     <section className="border-b border-[color:var(--ov-line)]">
       <div className="mx-auto max-w-screen-xl border-x border-[color:var(--ov-line)]">
-        <h2 className="border-b border-[color:var(--ov-line)] px-5 py-14 font-heading text-[2.25rem] leading-[1.05] tracking-[-0.01em] md:px-12 md:py-20 md:text-[3.5rem]">
-          One audio-native model.
+        <h2 className="border-b border-[color:var(--ov-line)] px-5 py-14 font-heading text-[2.25rem] leading-[1.05] tracking-[-0.01em] md:px-10 md:py-20 md:text-[3.5rem]">
+          More calls handled.
           <br />
-          Take all of it, or just the part you need.
+          Less work for your team.
         </h2>
 
         <div className="md:grid md:grid-cols-[220px_minmax(0,1fr)]">
@@ -73,33 +73,33 @@ export function ProductRows() {
 
           <div className="divide-y divide-[color:var(--ov-line)]">
             <Row
-              id="transcribe"
-              title="You talk. We write down every word."
-              body="Batch a folder of recordings or stream live audio as it happens. The language is detected for you, even when a speaker switches mid-conversation."
+              id="handoff"
+              title="Your team takes only the calls that need a person."
+              body="When a caller needs someone, the agent transfers the call. On a warm transfer it briefs your colleague first, so nobody has to explain their problem twice."
               link={{
-                label: "Transcription docs",
+                label: "Call transfers",
                 href: "https://guide.omnia-voice.com",
               }}
               field="green"
             >
-              <TranscriptVisual />
+              <HandoffVisual />
             </Row>
             <Row
-              id="agents"
-              title="We answer the phone. You decide what happens next."
-              body="Audio goes straight to reasoning, so the agent starts answering in about 250ms. It can call your tools, read your documents, and hand off to a person when it should."
+              id="transcribe"
+              title="Know what happened on every call."
+              body="Every call comes with a transcript, a summary and a verdict on whether it went the way you wanted. The details you ask for are sent to your own systems as each call ends."
               link={{
-                label: "Build an agent",
+                label: "Call reports",
                 href: "https://guide.omnia-voice.com",
               }}
               field="sage"
             >
-              <CallVisual />
+              <TranscriptVisual />
             </Row>
             <Row
               id="code"
-              title="We keep the API small. You build the rest."
-              body="One endpoint for files, one WebSocket for live audio, one SDK for agents. The same calls work on every deployment."
+              title="Your team builds it. Your developers extend it."
+              body="Your team sets up agents in the dashboard, no code needed. Your developers can do everything through the API and put agents into your own apps."
               link={{
                 label: "API reference",
                 href: "https://guide.omnia-voice.com",
@@ -182,7 +182,7 @@ function TranscriptVisual() {
   return (
     <>
       <PanelHeader>
-        <span>support-call-0412.mp3</span>
+        <span>Call report</span>
         <span>Example</span>
       </PanelHeader>
       <ol className="divide-y divide-[color:var(--ov-line)]">
@@ -197,32 +197,39 @@ function TranscriptVisual() {
           </li>
         ))}
       </ol>
+      <dl className="grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-2 border-t border-[color:var(--ov-line)] px-4 py-3.5 text-[13px]">
+        <dt className="text-[color:var(--ov-muted)]">Summary</dt>
+        <dd>Delivery of order 4471 moved to Friday. Wants a call back this afternoon.</dd>
+        <dt className="text-[color:var(--ov-muted)]">Outcome</dt>
+        <dd className="text-[color:var(--ov-accent)]">Resolved</dd>
+      </dl>
     </>
   );
 }
 
-function CallVisual() {
+function HandoffVisual() {
   return (
     <>
       <PanelHeader>
-        <span>Inbound call</span>
+        <span>Transfer to billing</span>
         <span>Example</span>
       </PanelHeader>
       <div className="space-y-3 p-4 text-[15px]">
         <p className="text-[color:var(--ov-muted)]">
-          <span className="text-[color:var(--ov-text)]">Caller</span> Where&apos;s my order?
-          It was due yesterday.
+          <span className="text-[color:var(--ov-text)]">Caller</span> Can I talk to
+          someone about my invoice?
         </p>
-        <div className="border border-[color:var(--ov-line)] bg-[color:var(--ov-hover)] px-3 py-2 font-mono text-[13px] text-[color:var(--ov-accent)]">
-          lookup_order(&quot;4471&quot;)
+        <div className="border border-[color:var(--ov-line)] bg-[color:var(--ov-hover)] px-3 py-2.5 text-[14px]">
+          <p className="text-[13px] text-[color:var(--ov-accent)]">
+            Briefing for your colleague
+          </p>
+          <p className="mt-1.5 text-[color:var(--ov-text-soft)]">
+            March invoice went to an old address. Caller is verified and
+            wants it sent again.
+          </p>
         </div>
-        <p className="text-[color:var(--ov-muted)]">
-          <span className="text-[color:var(--ov-text)]">Agent</span> It left the warehouse
-          this morning and arrives Friday. Want a text when it&apos;s out for
-          delivery?
-        </p>
         <p className="border-t border-[color:var(--ov-line)] pt-3 text-[13px] text-[color:var(--ov-muted)]">
-          Hands off to a person if the caller asks for one.
+          The caller hears hold music while your colleague is briefed.
         </p>
       </div>
     </>
@@ -230,7 +237,10 @@ function CallVisual() {
 }
 
 function CodeVisual() {
-  const [tab, setTab] = useState(codeExamples[0].id);
+  // Agents are what this page sells, so their example opens first.
+  const [tab, setTab] = useState(
+    codeExamples.find((e) => e.id === "voice-agent")?.id ?? codeExamples[0].id,
+  );
   const example = codeExamples.find((e) => e.id === tab) ?? codeExamples[0];
 
   return (

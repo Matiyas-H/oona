@@ -12,10 +12,11 @@ export const toPreview = (href: string): string =>
 // Where Luna finds each section from any preview page.
 export const lunaSectionPages: Record<string, string> = {
   hero: "/redesign#hero",
-  playground: "/redesign#playground",
   features: "/redesign#features",
+  "use-cases": "/redesign#use-cases",
   code: "/redesign#code",
   deployment: "/redesign#deployment",
+  "partners-home": "/redesign#partners-home",
   faq: "/redesign#faq",
   contact: "/redesign#contact",
   pricing: "/redesign/pricing",

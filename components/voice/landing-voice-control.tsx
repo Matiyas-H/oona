@@ -2,14 +2,43 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Mic, MicOff, X, Loader2, Send } from "lucide-react";
+import { ArrowRight, AudioLines, Loader2, Mic, MicOff, Send, X } from "lucide-react";
 import { trackFunnel } from "@/lib/track";
 
 type Status = "idle" | "connecting" | "listening" | "speaking" | "error";
 
+// What a visitor says to end the call. Caught on the page too, so a goodbye
+// always ends it.
+const GOODBYE = /\b(good ?bye|bye|bye-bye|see you|hang up|end (the )?(call|conversation)|stop talking|that'?s all)\b/i;
+
+// The redesigned homepage in page order, as Luna's panel lists it, then the
+// pricing page.
+const pageGuide = [
+  { id: "hero", label: "Overview" },
+  { id: "features", label: "Features" },
+  { id: "use-cases", label: "Use cases" },
+  { id: "code", label: "Coding agents" },
+  { id: "deployment", label: "Trust" },
+  { id: "partners-home", label: "Partners" },
+  { id: "faq", label: "FAQ" },
+  { id: "pricing", label: "Pricing" },
+];
+
+// Sections whose arrival Luna is told about, per site.
+const trackedSections = {
+  live: ["hero", "playground", "features", "code", "deployment", "pricing", "faq", "partners", "contact"],
+  redesign: ["hero", "features", "use-cases", "code", "deployment", "partners-home", "faq", "contact", "pricing", "partners"],
+};
+
 export function LandingVoiceControl({
   sectionPages = {},
+  variant = "live",
 }: {
+  /**
+   * "redesign" gets Luna's redesign prompt and tools (lib/luna-redesign.ts)
+   * and a panel in the redesign's colours; "live" is the current site.
+   */
+  variant?: "live" | "redesign";
   /**
    * Where to find sections that are not on the current page, e.g.
    * { pricing: "/pricing" }. Mount this in a layout so the session survives
@@ -34,6 +63,14 @@ export function LandingVoiceControl({
   const playbackContextRef = useRef<AudioContext | null>(null);
   const nextPlayTimeRef = useRef<number>(0);
   const activeSourcesRef = useRef<Set<AudioBufferSourceNode>>(new Set());
+  // Ending a call: when Luna's last audio arrived, whether an end is under
+  // way, and the function that ends it (a ref, so tool handlers bound at the
+  // start of the session reach the current one).
+  const lastAudioAtRef = useRef(0);
+  const endingRef = useRef(false);
+  const finishCallRef = useRef<() => void>(() => {});
+  // A suggestion tapped before the call was connected, sent once it is.
+  const pendingTextRef = useRef<string | null>(null);
 
   // Add visual feedback - highlight the section
   const highlightSection = useCallback((element: HTMLElement) => {
@@ -59,7 +96,7 @@ export function LandingVoiceControl({
 
   // Scroll listener for state awareness
   useEffect(() => {
-    const sections = ["hero", "playground", "features", "code", "deployment", "pricing", "faq", "partners", "contact"];
+    const sections = trackedSections[variant];
 
     const handleScroll = () => {
       // Only track if connected
@@ -97,7 +134,7 @@ export function LandingVoiceControl({
       window.removeEventListener("scroll", debouncedScroll);
       clearTimeout(timeoutId);
     };
-  }, [sendContextUpdate]);
+  }, [sendContextUpdate, variant]);
 
   // Open the page that holds a section when it is not on this one. Returns
   // whether it navigated.
@@ -180,25 +217,29 @@ export function LandingVoiceControl({
         window.open("https://guide.omnia-voice.com", "_blank");
         break;
       case "openDashboard":
-        window.open("https://dashboard.omnia-voice.com/login", "_blank");
+        window.open(
+          variant === "redesign"
+            ? "https://dashboard.omnia-voice.com/register"
+            : "https://dashboard.omnia-voice.com/login",
+          "_blank",
+        );
+        break;
+      case "openOmniaMeet":
+        window.open("https://meet.omnia-voice.com", "_blank");
+        break;
+      case "setColourTheme":
+        // The redesign's footer switcher listens for this (theme-switcher.tsx).
+        window.dispatchEvent(new CustomEvent("ov-set-theme", { detail: { theme: params?.theme } }));
         break;
       case "openContact":
         window.open("/contact", "_blank");
         break;
       case "endSession":
-        // Send hang_up and close after a brief delay
-        setTimeout(() => {
-          if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
-            wsRef.current.send(JSON.stringify({ type: "hang_up" }));
-          }
-          // Close panel after hang up
-          setTimeout(() => {
-            setIsOpen(false);
-          }, 500);
-        }, 1000);
+        // Hang up once Luna's goodbye has finished playing.
+        finishCallRef.current();
         break;
     }
-  }, [goToSectionPage, highlightSection]);
+  }, [goToSectionPage, highlightSection, variant]);
 
   // Stop all currently playing audio (for interruption)
   const stopPlayback = useCallback(() => {
@@ -309,6 +350,9 @@ export function LandingVoiceControl({
       // Create call via API
       const response = await fetch("/api/voice/landing-demo", {
         method: "POST",
+        ...(variant === "redesign"
+          ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ variant }) }
+          : {}),
       });
 
       if (!response.ok) {
@@ -368,6 +412,17 @@ export function LandingVoiceControl({
           }
         };
 
+        // A suggestion tapped before connecting goes in once Luna is on.
+        if (pendingTextRef.current) {
+          const text = pendingTextRef.current;
+          pendingTextRef.current = null;
+          setTimeout(() => {
+            if (ws.readyState === WebSocket.OPEN) {
+              ws.send(JSON.stringify({ type: "user_text_message", text }));
+            }
+          }, 800);
+        }
+
         source.connect(processor);
         const muteGain = audioContext.createGain();
         muteGain.gain.value = 0;
@@ -377,6 +432,7 @@ export function LandingVoiceControl({
 
       ws.onmessage = async (event) => {
         if (event.data instanceof ArrayBuffer) {
+          lastAudioAtRef.current = Date.now();
           setStatus("speaking");
           // Don't await - let audio play while other things happen
           playAudio(event.data);
@@ -404,6 +460,11 @@ export function LandingVoiceControl({
               } else if (msg.role === "user") {
                 // Clear transcript when user starts speaking
                 setTranscript("");
+                // A goodbye ends the call even if the model forgets to: give
+                // Luna a moment to answer, then hang up after her reply.
+                if (typeof msg.text === "string" && GOODBYE.test(msg.text)) {
+                  setTimeout(() => finishCallRef.current(), 2500);
+                }
               }
             } else if (msg.type === "client_tool_invocation") {
               // Execute tool IMMEDIATELY - don't wait
@@ -411,14 +472,15 @@ export function LandingVoiceControl({
               const params = msg.parameters || {};
 
               // Run tool synchronously for instant UI response
-              handleTool(toolName, params);
+              const outcome = handleTool(toolName, params);
 
-              // Send tool result back to the WebSocket immediately
+              // Send tool result back to the WebSocket immediately: what
+              // happened on the page, so Luna can talk about what is in view.
               if (ws.readyState === WebSocket.OPEN) {
                 ws.send(JSON.stringify({
                   type: "client_tool_result",
                   invocationId: msg.invocationId,
-                  result: "Done",
+                  result: typeof outcome === "string" ? outcome : "Done",
                 }));
               }
             }
@@ -449,6 +511,49 @@ export function LandingVoiceControl({
     cleanup();
     setStatus("idle");
     setTranscript("");
+  };
+
+  // End the call after Luna's last words have played: wait until no audio
+  // has arrived for a moment and the queue has drained (at most 8 seconds),
+  // then hang up and close the panel.
+  finishCallRef.current = () => {
+    if (endingRef.current) return;
+    endingRef.current = true;
+    const started = Date.now();
+    const check = () => {
+      const ctx = playbackContextRef.current;
+      const drained = !ctx || ctx.currentTime >= nextPlayTimeRef.current - 0.05;
+      const quiet = Date.now() - lastAudioAtRef.current > 800;
+      if ((drained && quiet) || Date.now() - started > 8000) {
+        endingRef.current = false;
+        stopSession();
+        setIsOpen(false);
+      } else {
+        setTimeout(check, 200);
+      }
+    };
+    setTimeout(check, 300);
+  };
+
+  // Send a tapped suggestion: straight away when connected, or start the
+  // call and send it once connected.
+  const sendSuggestion = (text: string) => {
+    if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
+      stopPlayback();
+      wsRef.current.send(JSON.stringify({ type: "user_text_message", text }));
+      setTranscript(text);
+    } else if (status === "idle" || status === "error") {
+      pendingTextRef.current = text;
+      startSession();
+    }
+  };
+
+  // Jump to a section from the panel: the page moves at once; in a call,
+  // Luna then explains what is on screen, and otherwise the call starts with
+  // that request.
+  const jumpTo = (section: string, label: string) => {
+    handleTool("scrollToSection", { section });
+    sendSuggestion(`I'm looking at ${label}. Tell me about it in two sentences.`);
   };
 
   // Toggle session
@@ -489,6 +594,162 @@ export function LandingVoiceControl({
     stopSession();
     setIsOpen(false);
   };
+
+  const connected = status === "listening" || status === "speaking";
+
+  if (variant === "redesign") {
+    const open = () => {
+      trackFunnel("voice_guide_opened");
+      setIsOpen(true);
+    };
+    if (!isOpen) {
+      return (
+        <button
+          type="button"
+          onClick={open}
+          className="fixed bottom-4 right-4 z-50 flex h-11 items-center gap-2.5 rounded-[2px] border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-btn)] px-4 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-btn-text)] transition-colors hover:bg-[color:var(--ov-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ov-line-stronger)] md:bottom-6 md:right-6"
+          aria-label="Talk to Luna, our voice guide"
+        >
+          <AudioLines aria-hidden className="size-4" />
+          Talk to Luna
+        </button>
+      );
+    }
+
+    const label =
+      status === "connecting"
+        ? "Connecting"
+        : status === "listening"
+          ? "Listening"
+          : status === "speaking"
+            ? "Speaking"
+            : status === "error"
+              ? "Could not connect"
+              : "Voice guide";
+    const muted = "text-[color:var(--ov-muted)]";
+
+    return (
+      <div
+        role="dialog"
+        aria-label="Luna, voice guide"
+        className="fixed bottom-4 right-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-[2px] border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-ground)] text-[color:var(--ov-text)] md:bottom-6 md:right-6"
+      >
+        <div className="flex items-center justify-between border-b border-[color:var(--ov-line)] px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden
+              className={`size-2 rounded-full ${
+                connected
+                  ? "animate-pulse bg-[color:var(--ov-accent)]"
+                  : status === "connecting"
+                    ? "animate-pulse bg-[color:var(--ov-line-stronger)]"
+                    : status === "error"
+                      ? "bg-red-500"
+                      : "bg-[color:var(--ov-line-strong)]"
+              }`}
+            />
+            <span className="text-[15px] font-medium">Luna</span>
+            <span className={`font-mono text-[11px] uppercase tracking-[0.08em] ${muted}`}>{label}</span>
+          </div>
+          <button
+            type="button"
+            onClick={closePanel}
+            aria-label="Close"
+            className={`rounded-[2px] p-1 ${muted} hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)]`}
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+
+        <div className="space-y-3 p-4">
+          {transcript ? (
+            <p className="rounded-[2px] bg-[color:var(--ov-field)] p-3 text-[14px] leading-relaxed">{transcript}</p>
+          ) : (
+            status === "idle" && (
+              <p className={`text-[14px] leading-relaxed ${muted}`}>
+                Luna is a voice agent running on Omnia. Ask about the platform, or tell her where to take
+                you.
+              </p>
+            )
+          )}
+
+          <button
+            type="button"
+            onClick={toggleSession}
+            disabled={status === "connecting"}
+            className={`flex h-11 w-full items-center justify-center gap-2 rounded-[2px] font-mono text-[12px] uppercase tracking-[0.08em] transition-colors ${
+              connected
+                ? "border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-field)] hover:border-[color:var(--ov-line-stronger)]"
+                : "bg-[color:var(--ov-btn)] text-[color:var(--ov-btn-text)] hover:bg-[color:var(--ov-btn-hover)] disabled:opacity-60"
+            }`}
+          >
+            {status === "connecting" ? (
+              <Loader2 aria-hidden className="size-4 animate-spin" />
+            ) : connected ? (
+              <MicOff aria-hidden className="size-4" />
+            ) : (
+              <Mic aria-hidden className="size-4" />
+            )}
+            {status === "connecting" ? "Connecting" : connected ? "End conversation" : status === "error" ? "Try again" : "Start talking"}
+          </button>
+
+          {connected && (
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={textInput}
+                onChange={(e) => setTextInput(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && sendTextMessage()}
+                placeholder="Or type a message"
+                aria-label="Message to Luna"
+                className="min-w-0 flex-1 rounded-[2px] border border-[color:var(--ov-line)] bg-[color:var(--ov-field)] px-3 py-2 text-[14px] placeholder:text-[color:var(--ov-muted)] focus:border-[color:var(--ov-line-stronger)] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={sendTextMessage}
+                disabled={!textInput.trim()}
+                aria-label="Send"
+                className="grid size-10 shrink-0 place-items-center rounded-[2px] bg-[color:var(--ov-btn)] text-[color:var(--ov-btn-text)] disabled:opacity-40"
+              >
+                <Send className="size-4" />
+              </button>
+            </div>
+          )}
+
+          {(status === "idle" || connected) && (
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={() => sendSuggestion("Give me a tour of the page.")}
+                className="flex h-10 w-full items-center justify-between rounded-[2px] border border-[color:var(--ov-line-strong)] px-3 text-[14px] transition-colors hover:border-[color:var(--ov-line-stronger)]"
+              >
+                Give me a tour
+                <ArrowRight aria-hidden className="size-4" />
+              </button>
+              <div>
+                <p className={`mb-1.5 font-mono text-[11px] uppercase tracking-[0.08em] ${muted}`}>Jump to</p>
+                <ol className="grid grid-cols-2 gap-x-3">
+                  {pageGuide.map((g, i) => (
+                    <li key={g.id}>
+                      <button
+                        type="button"
+                        onClick={() => jumpTo(g.id, g.label)}
+                        className="flex w-full items-baseline gap-2 rounded-[2px] py-1.5 text-left text-[13px] transition-colors hover:text-[color:var(--ov-text)]"
+                      >
+                        <span className={`font-mono text-[11px] ${muted}`}>{String(i + 1).padStart(2, "0")}</span>
+                        <span className={muted}>{g.label}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+          )}
+          {status === "idle" && <p className={`text-[12px] ${muted}`}>Uses your microphone while you talk.</p>}
+        </div>
+      </div>
+    );
+  }
 
   if (!isOpen) {
     // Floating button with label
