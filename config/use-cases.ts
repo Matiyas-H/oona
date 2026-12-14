@@ -6,47 +6,13 @@
 
 const GUIDE = "https://guide.omnia-voice.com";
 
-export type UseCaseIcon =
-  | "book"
-  | "calendar"
-  | "transfer"
-  | "languages"
-  | "clipboard"
-  | "bell"
-  | "list"
-  | "retry"
-  | "voicemail"
-  | "report"
-  | "message"
-  | "route"
-  | "keypad"
-  | "outbound"
-  | "incoming"
-  | "alert"
-  | "checks"
-  | "gauge"
-  | "database";
-
-export type UseCase = {
-  slug: string;
-  /** Short name, for the nav and links. */
-  name: string;
-  /** One line under the name in the nav and the overview. */
-  tagline: string;
-  metaTitle: string;
-  description: string;
-  title: string;
-  intro: string;
-  does: { icon: UseCaseIcon; title: string; body: string }[];
-  steps: { title: string; body: string }[];
-  docs: { label: string; href: string }[];
-  faq: { question: string; answer: string }[];
-};
+export type { DetailPage as UseCase, DetailIcon as UseCaseIcon } from "./detail-page";
+import type { DetailPage } from "./detail-page";
 
 const phoneSystems =
   "Yes. Use one of our numbers, or bring your own: Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys.";
 
-export const useCases: UseCase[] = [
+export const useCases: DetailPage[] = [
   {
     slug: "ai-receptionist",
     name: "AI receptionist",

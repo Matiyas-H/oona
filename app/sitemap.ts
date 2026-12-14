@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { allPosts, allPages } from "contentlayer/generated";
 
 import { comparisons as comparisonPages } from "@/config/comparisons";
+import { productPages } from "@/config/product";
 import { useCases } from "@/config/use-cases";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -79,7 +80,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // The use-case overview and one page per use case (config/use-cases.ts).
-  const useCasePages = ["/use-cases", ...useCases.map(({ slug }) => `/use-cases/${slug}`)].map((path) => ({
+  // And the product overview and pages (config/product.ts).
+  const useCasePages = [
+    "/use-cases",
+    ...useCases.map(({ slug }) => `/use-cases/${slug}`),
+    "/product",
+    ...productPages.map(({ slug }) => `/product/${slug}`),
+  ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

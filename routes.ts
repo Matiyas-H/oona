@@ -36,6 +36,8 @@ export const publicRoutes = [
   // config/use-cases.ts (generateStaticParams with dynamicParams false, so an
   // unknown slug is a 404).
   "/use-cases",
+  // The product overview and its pages, /product/<slug> from config/product.ts.
+  "/product",
 
   // Comparison pages. Served by app/(marketing)/[...slug] from
   // content/pages/*.mdx. Listed individually rather than behind a prefix

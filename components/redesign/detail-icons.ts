@@ -1,5 +1,21 @@
 import {
   AlertTriangle,
+  AppWindow,
+  Code2,
+  Cpu,
+  Eye,
+  FileText,
+  FlaskConical,
+  KeyRound,
+  Layers,
+  Lock,
+  Mic,
+  Phone,
+  Plug,
+  Search,
+  ShieldCheck,
+  Users,
+  Webhook,
   ArrowRightLeft,
   BarChart3,
   Bell,
@@ -21,11 +37,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import type { UseCaseIcon } from "@/config/use-cases";
+import type { DetailIcon } from "@/config/detail-page";
 
-// config/use-cases.ts names its icons; this maps the names to lucide icons, so
+// config/use-cases.ts and config/product.ts name their icons; this maps the names to lucide icons, so
 // the config stays plain data (the sitemap and agent files read it too).
-export const useCaseIcons: Record<UseCaseIcon, LucideIcon> = {
+export const detailIcons: Record<DetailIcon, LucideIcon> = {
   book: BookOpen,
   calendar: CalendarCheck,
   transfer: ArrowRightLeft,
@@ -45,4 +61,20 @@ export const useCaseIcons: Record<UseCaseIcon, LucideIcon> = {
   checks: ListChecks,
   gauge: Gauge,
   database: Database,
+  cpu: Cpu,
+  layers: Layers,
+  key: KeyRound,
+  code: Code2,
+  plug: Plug,
+  lock: Lock,
+  app: AppWindow,
+  file: FileText,
+  search: Search,
+  flask: FlaskConical,
+  phone: Phone,
+  shield: ShieldCheck,
+  eye: Eye,
+  webhook: Webhook,
+  users: Users,
+  mic: Mic,
 };

@@ -52,6 +52,20 @@ talk time, and a free plan with 15 minutes.
 - [Sign up](https://dashboard.omnia-voice.com/register): Free plan, no credit card
 - [Omnia Meet](https://meet.omnia-voice.com): Omnia's meeting assistant, built on the same speech-to-text
 
+## Product features
+
+- [Product overview](https://www.omnia-voice.com/product): Build, deploy and monitor
+- [Voice models](https://www.omnia-voice.com/product/voice-models): Realtime or cascade, 100+ models (Build)
+- [Call transfer](https://www.omnia-voice.com/product/call-transfer): Cold or warm, with a briefing (Build)
+- [Tools and actions](https://www.omnia-voice.com/product/tools): Look up, book and update in your systems (Build)
+- [Knowledge base](https://www.omnia-voice.com/product/knowledge-base): Answers from your documents (Build)
+- [Phone menus and voicemail](https://www.omnia-voice.com/product/ivr-and-voicemail): Get through keypad menus, detect voicemail (Build)
+- [MCP server](https://www.omnia-voice.com/product/mcp-server): Your coding agent builds it (Build)
+- [Phone numbers and carriers](https://www.omnia-voice.com/product/phone-numbers): Keep your numbers and your carrier (Deploy)
+- [Post-call analysis](https://www.omnia-voice.com/product/call-analysis): Summaries, scores and structured data (Monitor)
+- [Testing and simulation](https://www.omnia-voice.com/product/testing): Simulated callers, mocked tools (Monitor)
+- [Call records and webhooks](https://www.omnia-voice.com/product/call-records): Transcripts, events and recordings (Monitor)
+
 ## Use cases
 
 - [All use cases](https://www.omnia-voice.com/use-cases): What teams build with Omnia Voice

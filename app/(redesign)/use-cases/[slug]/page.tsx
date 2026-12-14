@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { findUseCase, useCases } from "@/config/use-cases";
 import { JsonLd } from "@/components/json-ld";
-import { UseCaseArticle } from "@/components/redesign/use-case-page";
+import { DetailArticle, UseCaseLinks } from "@/components/redesign/detail-page";
 import { pageMetadata } from "@/lib/metadata";
 import { faqPage } from "@/lib/structured-data";
 
@@ -34,7 +34,11 @@ export default function UseCasePage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={[faqPage(u.faq)]} />
-      <UseCaseArticle useCase={u} />
+      <DetailArticle
+        page={u}
+        section={{ href: "/use-cases", label: "Use cases" }}
+        more={<UseCaseLinks current={u.slug} title="More use cases" />}
+      />
     </>
   );
 }
