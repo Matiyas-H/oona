@@ -34,10 +34,5 @@ export const dashboardConfig: DashboardConfig = {
       href: "/dashboard/settings",
       icon: "settings",
     },
-    {
-      title: "Call Data",
-      href: "/dashboard/data",
-      icon: "post",  // You might need to add this icon to your Icons component
-    },
   ],
 }
