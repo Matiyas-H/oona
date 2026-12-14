@@ -3,12 +3,16 @@ import { allPosts } from "contentlayer/generated";
 import { compareDesc, format } from "date-fns";
 
 import { frame } from "@/components/redesign/frame";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Blog — redesign preview",
-};
+export const metadata = pageMetadata({
+  path: "/blog",
+  title: "Voice AI Blog: Case Studies and Guides",
+  description:
+    "Case studies and practical writing on voice AI for IT support, healthcare and customer service, from the Omnia Voice team in Helsinki.",
+});
 
-export default function RedesignBlogPage() {
+export default function BlogPage() {
   const posts = allPosts
     .filter((post) => post.published)
     .sort((a, b) => compareDesc(new Date(a.date), new Date(b.date)));
@@ -33,7 +37,7 @@ export default function RedesignBlogPage() {
           {posts.map((post) => (
             <li key={post.slug}>
               <Link
-                href={`/redesign${post.slug}`}
+                href={post.slug}
                 className="group grid gap-3 px-5 py-10 transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] md:grid-cols-[11rem_minmax(0,1fr)_auto] md:gap-10 md:px-12"
               >
                 <time

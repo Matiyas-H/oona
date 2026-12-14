@@ -1,49 +1,64 @@
 # Omnia Voice
 
-> Build voice AI agents that answer the phone, use your tools, and speak 50+ languages. Audio-native models for real-time conversation and transcription, from Helsinki.
+> Voice AI agents that answer and make phone calls, act in your systems during the call, and hand over to your team. 50+ languages, with particular depth in English and the Nordic languages. Built in Helsinki.
 
-Omnia Voice is a platform for building voice AI agents — AI that holds a real
-spoken conversation over the phone or in the browser, calls your APIs mid-call,
-and answers from your own documents. Standalone speech-to-text is available
-without an agent.
+Omnia Voice is a platform for voice AI agents in customer service, sales and
+contact centers. Agents handle inbound and outbound calls and campaigns, get
+through phone menus, transfer callers cold or warm with a briefing, and look
+up, book and update in your own systems while the caller waits. Run an agent
+on a realtime speech-to-speech model (Omnia Speech, Gemini Live, GPT-Live,
+GPT Realtime), or as a cascade of speech-to-text, language model and voice
+chosen from over 100 models that run on Omnia (OpenAI, Google, xAI, Deepgram,
+Cartesia and more) or 63 more providers with your own key, with backups.
+Switch at any time. Use Omnia's
+numbers or your own carrier, SIP trunk or PBX, or connect your Amazon Connect
+or Genesys contact center.
 
-Audio connects directly to the reasoning layer rather than passing through a
-separate transcription step, which is where the ~250ms first-response time comes
-from. Traditional pipelines chain speech-to-text, a language model, and
-text-to-speech, and typically land at 500–1000ms.
+Build agents in the dashboard without code, through the API, or let a coding
+agent build, test and deploy them through the hosted MCP server at
+https://mcp.omnia-voice.com (OAuth sign-in, no API key to copy; calls always
+wait for your confirmation). Plans from $9 a month, from $0.08 per minute of
+talk time, and a free plan with 15 minutes.
 
-Run it on our cloud, dedicated capacity, or your own infrastructure. All data is
-hosted in the EU.
+## Start here
+
+- [Full description](https://www.omnia-voice.com/llms-full.txt): Capabilities, models, pricing table, trust, partners and FAQ in one file
+- [Agent skill](https://www.omnia-voice.com/.well-known/agent-skills/omnia-voice/SKILL.md): How an AI agent builds, tests and deploys a voice agent on Omnia
+- [MCP server](https://mcp.omnia-voice.com): Connect Claude, ChatGPT, Cursor or any MCP client
+- [Documentation](https://guide.omnia-voice.com): Full guide; its own index is at https://guide.omnia-voice.com/llms.txt
 
 ## Documentation
 
-- [Docs home](https://guide.omnia-voice.com): Full documentation for the voice API
-- [Quickstart](https://guide.omnia-voice.com/quickstart): Four paths — browser, inbound phone, outbound, or your own telephony
-- [API reference](https://guide.omnia-voice.com/api-reference/introduction): Every endpoint, with an interactive playground
-- [Agents](https://guide.omnia-voice.com/concepts/agents): Personality, voice, language, and call behaviour
-- [Tools](https://guide.omnia-voice.com/tools/overview): Let an agent call your APIs and control the call
-- [Corpora](https://guide.omnia-voice.com/concepts/corpora): Ground answers in your own documents
-- [Telephony](https://guide.omnia-voice.com/telephony/overview): Our numbers, or bring your own carrier
+- [Quickstart](https://guide.omnia-voice.com/quickstart): Browser, inbound phone, outbound, or your own telephony
+- [Voice API](https://guide.omnia-voice.com/voice-api/overview): Choose your own speech-to-text, language model and voice
+- [Supported models](https://guide.omnia-voice.com/voice-api/supported-models): Every speech-to-text, language and text-to-speech model, by provider
+- [Models and voices](https://guide.omnia-voice.com/voice-api/models-and-voices): Find models for a language, pick a voice, add backups
+- [Build agents in code](https://guide.omnia-voice.com/voice-api/build-in-code): Agents as files, pushed from the CLI, your code or an AI assistant
+- [Tools](https://guide.omnia-voice.com/tools/overview): Call your APIs and control the call
+- [Call transfers](https://guide.omnia-voice.com/telephony/transfers): Hand a live call to a person, cold or warm
+- [Campaigns](https://guide.omnia-voice.com/voice-api/campaigns): Call a list with retries and a calling window
+- [Phone numbers and carriers](https://guide.omnia-voice.com/voice-api/phone-numbers): Our numbers or bring your own carrier
+- [Webhooks](https://guide.omnia-voice.com/voice-api/webhooks): Every call event, signed and retried
+- [Corpora](https://guide.omnia-voice.com/concepts/corpora): Answer from your own documents
 - [JavaScript SDK](https://guide.omnia-voice.com/voice-sdk/overview): Browser and React, or raw WebSocket
 - [Speech to text](https://guide.omnia-voice.com/speech-to-text/overview): Batch files or live streaming
-- [Worked examples](https://guide.omnia-voice.com/examples/clinic-agent): Complete builds, start to finish
-- [FAQ](https://guide.omnia-voice.com/faq): Short answers to common questions
+- [API reference](https://guide.omnia-voice.com/api-reference/introduction): Every endpoint
 
 ## Product
 
-- [Homepage](https://omnia-voice.com): What the platform does, with a live playground
-- [Pricing](https://omnia-voice.com/pricing): Plans from free to enterprise, from $0.08/minute
-- [Dashboard](https://dashboard.omnia-voice.com): Manage agents, tools, numbers, and billing
-- [Sign up](https://dashboard.omnia-voice.com/register): Free tier, no credit card
+- [Homepage](https://www.omnia-voice.com): What the platform does
+- [Pricing](https://www.omnia-voice.com/pricing): Plans from free to enterprise
+- [Dashboard](https://dashboard.omnia-voice.com): Agents, tools, numbers and billing
+- [Sign up](https://dashboard.omnia-voice.com/register): Free plan, no credit card
+- [Omnia Meet](https://meet.omnia-voice.com): Omnia's meeting assistant, built on the same speech-to-text
 
 ## Company
 
-- [Partners](https://omnia-voice.com/partners): Nitor, Houston Inc., and Setera Communications
-- [Blog](https://omnia-voice.com/blog): Writing on voice AI in production
-- [Contact](https://omnia-voice.com/contact): Talk to us
+- [Partners](https://www.omnia-voice.com/partners): Nitor, Houston Inc. and Setera Communications
+- [Blog](https://www.omnia-voice.com/blog): Writing on voice AI in production
+- [Contact](https://www.omnia-voice.com/contact): Talk to us
 
 ## Optional
 
-- [Full description](https://omnia-voice.com/llms-full.txt): Capabilities, pricing tiers, and partners in detail
-- [Terms](https://omnia-voice.com/terms)
-- [Privacy](https://omnia-voice.com/privacy)
+- [Terms](https://www.omnia-voice.com/terms)
+- [Privacy](https://www.omnia-voice.com/privacy)

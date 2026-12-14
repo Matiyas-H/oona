@@ -88,6 +88,10 @@ const nextConfig = {
         destination: "/blog/ai-voice-automation-it-support-jira-integration",
         permanent: true,
       },
+      // The redesign was previewed under /redesign before it became the site.
+      // Links to the preview land on the page it became.
+      { source: "/redesign", destination: "/", permanent: true },
+      { source: "/redesign/:path*", destination: "/:path*", permanent: true },
       // An identical copy of /llms-full.txt under an older name, which Google
       // was crawling from the sitemap as if it were a page.
       { source: "/llm.txt", destination: "/llms-full.txt", permanent: true },
