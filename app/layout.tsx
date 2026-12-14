@@ -50,6 +50,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head />
       <body
+        // Browser extensions write to <body> before React loads (Grammarly adds
+        // data-gr-ext-installed), which React reports as a hydration mismatch.
+        // This covers <body>'s own attributes only, not anything inside it.
+        suppressHydrationWarning
         // The fonts are loaded by the (redesign) layout, which every page uses.
         className="min-h-screen overflow-x-hidden bg-background font-sans antialiased"
       >
