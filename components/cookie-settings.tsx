@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { btnPrimary, btnSecondary } from "@/components/redesign/buttons";
 import { ConsentState, effectiveConsent, setConsent } from "@/lib/consent";
 import { deleteAttribution, flushPendingAttribution } from "@/lib/attribution";
 
@@ -42,27 +42,38 @@ export function CookieSettings() {
       ? "Analytics cookie: on. We can see which campaign brought you here."
       : "Analytics cookie: off. Nothing but sign-in and security cookies are stored.";
 
+  // Drawn in the site's colours (theme.ts): it sits on /cookies, which follows
+  // the visitor's Dark or Light choice. The current setting is the filled one.
+  const option = (on: boolean) => {
+    const current = (state === "granted") === on;
+    return `${current ? btnPrimary : btnSecondary} h-9 px-4`;
+  };
+
   return (
-    <div className="not-prose my-6 rounded-lg border p-5">
-      <p className="text-sm font-medium">Your current setting</p>
-      <p className="mt-1 text-sm text-muted-foreground">{label}</p>
-      <div className="mt-4 flex gap-3">
-        <Button
-          variant={state === "denied" ? "default" : "outline"}
-          size="sm"
+    <div className="not-prose my-6 rounded-[2px] border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-field)] p-5">
+      <p className="text-sm font-medium text-[color:var(--ov-text)]">Your current setting</p>
+      <p className="mt-1 text-sm text-[color:var(--ov-muted)]">{label}</p>
+      <div role="radiogroup" aria-label="Analytics cookie" className="mt-4 flex gap-2">
+        <button
+          type="button"
+          role="radio"
+          aria-checked={state !== "granted"}
           onClick={() => choose(false)}
           disabled={state === "denied"}
+          className={`${option(false)} disabled:opacity-100`}
         >
-          Turn off
-        </Button>
-        <Button
-          variant={state === "granted" ? "default" : "outline"}
-          size="sm"
+          Off
+        </button>
+        <button
+          type="button"
+          role="radio"
+          aria-checked={state === "granted"}
           onClick={() => choose(true)}
           disabled={state === "granted"}
+          className={`${option(true)} disabled:opacity-100`}
         >
-          Turn on
-        </Button>
+          On
+        </button>
       </div>
     </div>
   );

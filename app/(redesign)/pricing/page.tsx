@@ -24,7 +24,7 @@ export default function PricingPage() {
 
       <section className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} grid md:grid-cols-[minmax(0,1fr)_auto]`}>
-          <div className="px-5 py-12 md:px-12 md:py-16">
+          <div className="px-5 py-12 md:px-10 md:py-16">
             <h2 className="font-heading text-[2rem] leading-[1.05] md:text-[2.75rem]">
               Need a custom solution?
             </h2>

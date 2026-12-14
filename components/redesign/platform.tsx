@@ -318,7 +318,7 @@ export function Platform() {
       <Head
         eyebrow="Contact-center work, handled"
         title="Everything an agent needs on a real call."
-        intro="One platform for the whole call: the models, the phone line, your own systems and the hand-off to your team."
+        intro="Give your agents the intelligence, knowledge, connectivity and control to handle real customer interactions from start to finish."
       />
       <ScrollCards
         items={cards.map(({ title, body, Icon, Visual }) => ({
