@@ -42,7 +42,7 @@ export default async function HomePage() {
         <BuildInYourEditor />
         <Trust />
         <PartnersStrip />
-        <Faq stack />
+        <Faq stack items={localize(faqData)} />
         <Evidence />
     </>
   );

@@ -2,7 +2,7 @@
 
 // Client module because the data below lives in the existing (client) section
 // components; a server component importing it would get reference proxies.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { plans } from "@/config/plans";
@@ -47,7 +47,6 @@ const capabilityList = [
   },
 ];
 
-import { faqData } from "./home-faq";
 
 import { frame } from "./frame";
 
@@ -413,14 +412,15 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
 type FaqItem = { id: string; question: string; answer: string };
 
 export function Faq({
-  items: givenItems,
+  items: allItems,
   only,
   title,
   lunaControlled = true,
   stack = false,
 }: {
-  // Already translated, when given (a server page passes localize(data)).
-  items?: FaqItem[];
+  // Already translated: the page passes localize(data), so the questions are
+  // translated on the server and their Finnish is not sent to the browser.
+  items: FaqItem[];
   // Show only these question ids (the homepage leaves out what its sections already answer).
   only?: string[];
   // Already translated, when given.
@@ -430,8 +430,7 @@ export function Faq({
   // A swipeable stack of cards (faq-stack.tsx) instead of the accordion.
   stack?: boolean;
 }) {
-  const { t, href, localize } = useI18n();
-  const allItems = useMemo(() => givenItems ?? localize(faqData), [givenItems, localize]);
+  const { t, href } = useI18n();
   const items = only ? allItems.filter((f) => only.includes(f.id)) : allItems;
   const [openId, setOpenId] = useState<string | null>(null);
   const [card, setCard] = useState(0);
