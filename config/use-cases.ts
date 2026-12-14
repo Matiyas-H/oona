@@ -10,7 +10,7 @@ export type { DetailPage as UseCase, DetailIcon as UseCaseIcon } from "./detail-
 import type { DetailPage } from "./detail-page";
 
 const phoneSystems =
-  "Yes. Use one of our numbers, or bring your own: Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys.";
+  "Yes. Keep the numbers you have, on Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys. Omnia does not sell numbers: if you need one, get it from your carrier or from our telephony partner Setera.";
 
 export const useCases: DetailPage[] = [
   {
@@ -56,7 +56,7 @@ export const useCases: DetailPage[] = [
       },
       {
         title: "Put it on your number",
-        body: "One of our numbers, or your own line. Every call leaves a transcript and, if you turn it on, a summary.",
+        body: "Your own number, on the carrier you already use. Every call leaves a transcript and, if you turn it on, a summary.",
       },
     ],
     docs: [

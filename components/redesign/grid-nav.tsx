@@ -74,14 +74,19 @@ export function GridNav() {
     current: inSection(item.href),
   }));
 
-  // Close on navigation.
-  useEffect(() => {
+  // Close on navigation: adjusted while rendering, not in an effect, so the
+  // new page never renders with the old menu open.
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
     setMenuOpen(false);
     setPanel(null);
-  }, [pathname]);
-  useEffect(() => {
-    if (menuOpen) setMobileOpen(currentMenu);
-  }, [menuOpen, currentMenu]);
+  }
+  // Opening the phone menu unfolds the group the visitor is in.
+  const toggleMenu = () => {
+    if (!menuOpen) setMobileOpen(currentMenu);
+    setMenuOpen(!menuOpen);
+  };
   // A desktop panel also closes on Escape and on a click outside the nav.
   useEffect(() => {
     if (!panel) return;
@@ -226,7 +231,7 @@ export function GridNav() {
           </Link>
           <button
             type="button"
-            onClick={() => setMenuOpen((o) => !o)}
+            onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="ov-mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { btnPrimary, btnSecondary } from "@/components/redesign/buttons";
 import { ConsentState, effectiveConsent, setConsent } from "@/lib/consent";
 import { deleteAttribution, flushPendingAttribution } from "@/lib/attribution";
+import { useClientValue } from "@/lib/use-client-value";
 
 /**
  * Live consent control, embedded in the cookie policy.
@@ -15,23 +16,19 @@ import { deleteAttribution, flushPendingAttribution } from "@/lib/attribution";
  * and either answer can be changed on the spot.
  */
 export function CookieSettings() {
-  const [state, setState] = useState<ConsentState | null>(null);
-  const [mounted, setMounted] = useState(false);
+  // The server cannot know this visitor's answer, so it renders nothing; the
+  // client reads the cookie as it hydrates.
+  const stored = useClientValue<ConsentState | null>(effectiveConsent, null);
+  const [chosen, setChosen] = useState<ConsentState | null>(null);
+  const state = chosen ?? stored;
 
-  useEffect(() => {
-    setState(effectiveConsent());
-    setMounted(true);
-  }, []);
-
-  // The server cannot know this visitor's answer, so render nothing until the
-  // client has read the cookie.
-  if (!mounted) return null;
+  if (state === null) return null;
 
   const choose = (granted: boolean) => {
     setConsent(granted ? "granted" : "denied");
     if (granted) flushPendingAttribution();
     else deleteAttribution();
-    setState(granted ? "granted" : "denied");
+    setChosen(granted ? "granted" : "denied");
   };
 
   // effectiveConsent() always resolves, so this reflects what is actually

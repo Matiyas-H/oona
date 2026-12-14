@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { useMediaQuery } from "@/lib/use-client-value";
+
 // The capability cards. On a desktop, one row that moves with the page: the
 // row stays pinned while scrolling down slides it sideways, so every card
 // passes through view before the page moves on. On a phone, a compact list
@@ -26,18 +28,9 @@ export function ScrollCards({ items }: { items: ScrollCard[] }) {
   const [rowH, setRowH] = useState(0);
   const [pinTop, setPinTop] = useState(NAV);
   const [progress, setProgress] = useState(0);
-  const [still, setStill] = useState(false);
-  const [desktop, setDesktop] = useState(false);
+  const still = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const desktop = useMediaQuery("(min-width: 768px)");
   const pin = desktop && !still;
-
-  useEffect(() => {
-    setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => setDesktop(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
 
   // How far the row has to travel (its full width less what is visible),
   // how tall it is, and where it sticks.

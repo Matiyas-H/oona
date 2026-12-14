@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import { plans } from "@/components/sections/pricing-section";
+import { plans } from "@/config/plans";
 
 import { FaqStack } from "./faq-stack";
 

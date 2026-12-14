@@ -37,7 +37,7 @@ talk time, and a free plan with 15 minutes.
 - [Tools](https://guide.omnia-voice.com/tools/overview): Call your APIs and control the call
 - [Call transfers](https://guide.omnia-voice.com/telephony/transfers): Hand a live call to a person, cold or warm
 - [Campaigns](https://guide.omnia-voice.com/voice-api/campaigns): Call a list with retries and a calling window
-- [Phone numbers and carriers](https://guide.omnia-voice.com/voice-api/phone-numbers): Our numbers or bring your own carrier
+- [Phone numbers and carriers](https://guide.omnia-voice.com/voice-api/phone-numbers): Keep your numbers and your carrier; Omnia does not sell numbers
 - [Webhooks](https://guide.omnia-voice.com/voice-api/webhooks): Every call event, signed and retried
 - [Corpora](https://guide.omnia-voice.com/concepts/corpora): Answer from your own documents
 - [JavaScript SDK](https://guide.omnia-voice.com/voice-sdk/overview): Browser and React, or raw WebSocket

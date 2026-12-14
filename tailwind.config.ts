@@ -63,9 +63,8 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-heading)", ...fontFamily.sans],
-        urban: ["var(--font-urban)", ...fontFamily.sans],
-        heading: ["var(--font-heading)", ...fontFamily.sans],
+        sans: ["var(--font-ov-sans)", ...fontFamily.sans],
+        heading: ["var(--font-ov-display)", ...fontFamily.sans],
       },
       keyframes: {
         "accordion-down": {

@@ -52,8 +52,8 @@ pushed with the CLI: https://guide.omnia-voice.com/voice-api/build-in-code
 - Answer inbound calls and place outbound calls; run campaigns that call a list
   from one number, a few at a time, with retries and a calling window.
 - Get through phone menus and recognise voicemail.
-- Work on Omnia's numbers or the user's own: Twilio, Telnyx, Plivo, any SIP
-  trunk or PBX, Amazon Connect or Genesys.
+- Work on the user's own numbers: Twilio, Telnyx, Plivo, any SIP trunk or PBX,
+  Amazon Connect or Genesys. Omnia does not sell numbers.
 - Transfer a caller cold, or warm with a briefing to the colleague first.
 - Call the user's APIs mid-call, capture details, and drive a web app.
 - Answer from the user's documents (corpora).

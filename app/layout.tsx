@@ -1,10 +1,8 @@
 import "@/styles/globals.css";
 
-import { fontHeading, fontSans, fontUrban } from "@/assets/fonts";
 import { ThemeProvider } from "next-themes";
 
 import { siteConfig } from "@/config/site";
-import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { Analytics } from "@/components/analytics";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
@@ -52,13 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <head />
       <body
-        // eslint-disable-next-line tailwindcss/classnames-order
-        className={cn(
-          "min-h-screen overflow-x-hidden bg-background font-sans antialiased",
-          fontSans.variable,
-          fontUrban.variable,
-          fontHeading.variable,
-        )}
+        // The fonts are loaded by the (redesign) layout, which every page uses.
+        className="min-h-screen overflow-x-hidden bg-background font-sans antialiased"
       >
         <ThemeProvider
           attribute="class"
