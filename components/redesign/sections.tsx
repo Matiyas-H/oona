@@ -2,10 +2,12 @@
 
 // Client module because the data below lives in the existing (client) section
 // components; a server component importing it would get reference proxies.
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { plans } from "@/config/plans";
+import { msg, rich } from "@/lib/i18n/core";
+import { useI18n } from "@/lib/i18n/client";
 
 import { FaqStack } from "./faq-stack";
 
@@ -85,15 +87,16 @@ export function SectionHead({
 
 // id="features" is one of Luna's navigation targets.
 export function Capabilities() {
+  const { t, localize } = useI18n();
   return (
     <section id="features" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title="Built for real customer calls."
-          intro="Callers interrupt, change language and ask for a person. Omnia Voice is built for that, on every plan."
+          title={t("Built for real customer calls.")}
+          intro={t("Callers interrupt, change language and ask for a person. Omnia Voice is built for that, on every plan.")}
         />
         <ul className="grid gap-px bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-3">
-          {capabilityList.map((c) => (
+          {localize(capabilityList).map((c) => (
             <li
               key={c.title}
               className="flex min-h-[220px] flex-col bg-[color:var(--ov-ground)] px-5 py-8 md:px-10"
@@ -133,15 +136,16 @@ const steps = [
 ];
 
 export function HowItWorks() {
+  const { t, localize } = useI18n();
   return (
     <section id="how-it-works" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title="Live on your phone line in four steps."
-          intro="Your team sets it up. Developers only step in to connect your own systems."
+          title={t("Live on your phone line in four steps.")}
+          intro={t("Your team sets it up. Developers only step in to connect your own systems.")}
         />
         <ol className="grid gap-px bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((step, i) => (
+          {localize(steps).map((step, i) => (
             <li key={step.title} className="flex flex-col bg-[color:var(--ov-ground)] px-5 py-8 md:px-10">
               <span className="font-heading text-4xl tabular-nums text-[color:var(--ov-accent)]">
                 {i + 1}
@@ -180,15 +184,16 @@ const dataControls = [
 ];
 
 export function Deployment() {
+  const { t, localize } = useI18n();
   return (
     <section id="deployment" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title="Your call data, on your terms."
-          intro="What is kept, for how long, and where recordings go is your decision."
+          title={t("Your call data, on your terms.")}
+          intro={t("What is kept, for how long, and where recordings go is your decision.")}
         />
         <ul className="grid gap-px bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-4">
-          {dataControls.map((c) => (
+          {localize(dataControls).map((c) => (
             <li key={c.title} className="flex flex-col bg-[color:var(--ov-ground)] px-5 py-8 md:px-10">
               <h3 className="font-heading text-2xl">{c.title}</h3>
               <p className="mt-3 leading-relaxed text-[color:var(--ov-muted)]">{c.description}</p>
@@ -203,13 +208,15 @@ export function Deployment() {
 /* ------------------------------------------------------------ pricing ---- */
 
 type Period = "monthly" | "yearly";
-const fmt = (v: number | string | null) =>
+// Numbers in the page's own format (10 000 in Finnish); words go through t()
+// where they are shown.
+const fmt = (v: number | string | null, locale: string) =>
   v === null
     ? "—"
     : typeof v === "number"
-      ? v.toLocaleString("en-US")
+      ? v.toLocaleString(locale)
       : v === "unlimited"
-        ? "Unlimited"
+        ? msg("Unlimited")
         : v;
 
 const planColumns = [
@@ -223,14 +230,16 @@ const planColumns = [
 
 // Same plan data as /pricing and Luna's script, so the three can't disagree.
 export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
+  const { t, href, lang } = useI18n();
+  const locale = lang === "fi" ? "fi-FI" : "en-US";
   const [period, setPeriod] = useState<Period>("monthly");
 
   const price = (p: (typeof plans)[number]) => {
     const v = period === "monthly" ? p.monthly : p.yearly;
-    if (typeof v !== "number") return { amount: "Custom", unit: "" };
+    if (typeof v !== "number") return { amount: t("Custom"), unit: "" };
     return {
-      amount: `$${v.toLocaleString("en-US")}`,
-      unit: period === "monthly" ? "/mo" : "/yr",
+      amount: `$${v.toLocaleString(locale)}`,
+      unit: period === "monthly" ? t("/mo") : t("/yr"),
     };
   };
 
@@ -238,13 +247,13 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
     <section id="pricing" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title="Simple, transparent pricing."
-          intro="Start free, scale as you grow. All plans include the same API and features."
+          title={t("Simple, transparent pricing.")}
+          intro={t("Start free, scale as you grow. All plans include the same API and features.")}
           as={as}
         >
           <div
             role="group"
-            aria-label="Billing period"
+            aria-label={t("Billing period")}
             className="flex shrink-0 border border-[color:var(--ov-line-strong)]"
           >
             {(["monthly", "yearly"] as const).map((p) => (
@@ -258,7 +267,7 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                     : "text-[color:var(--ov-muted)] hover:text-[color:var(--ov-text)]"
                 }`}
               >
-                {p === "monthly" ? "Monthly" : "Yearly, save 17%"}
+                {p === "monthly" ? t("Monthly") : t("Yearly, save 17%")}
               </button>
             ))}
           </div>
@@ -269,11 +278,11 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[color:var(--ov-line)] text-[13px] text-[color:var(--ov-muted)]">
-                <th className="py-4 pl-12 pr-4 font-normal">Plan</th>
-                <th className="p-4 font-normal">Price</th>
+                <th className="py-4 pl-12 pr-4 font-normal">{t("Plan")}</th>
+                <th className="p-4 font-normal">{t("Price")}</th>
                 {planColumns.map((c) => (
                   <th key={c.key} className="p-4 font-normal">
-                    {c.label}
+                    {t(c.label)}
                   </th>
                 ))}
                 <th className="pr-12" />
@@ -292,12 +301,12 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                         {p.name}
                         {p.highlighted && (
                           <span className="rounded border border-[color:var(--ov-line-strong)] px-1.5 py-0.5 text-[11px] text-[color:var(--ov-muted)] [font-family:var(--font-sans)]">
-                            Popular
+                            {t("Popular")}
                           </span>
                         )}
                       </div>
                       <div className="text-[13px] text-[color:var(--ov-muted)]">
-                        {p.description}
+                        {t(p.description)}
                       </div>
                     </td>
                     <td className="px-4 py-5">
@@ -311,19 +320,19 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                         key={c.key}
                         className="px-4 py-5 tabular-nums text-[color:var(--ov-text-soft)]"
                       >
-                        {fmt(p[c.key])}
+                        {t(fmt(p[c.key], locale))}
                       </td>
                     ))}
                     <td className="py-5 pl-4 pr-12 text-right">
                       <Link
-                        href={p.href}
+                        href={href(p.href)}
                         className={`inline-flex h-10 items-center whitespace-nowrap px-4 text-sm transition-colors ${focusRing} ${
                           p.highlighted
                             ? "bg-[color:var(--ov-btn)] font-medium text-[color:var(--ov-btn-text)] hover:bg-[color:var(--ov-btn-hover)]"
                             : "border border-[color:var(--ov-line-strong)] hover:border-[color:var(--ov-line-stronger)]"
                         }`}
                       >
-                        {p.cta}
+                        {t(p.cta)}
                       </Link>
                     </td>
                   </tr>
@@ -346,7 +355,7 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                   <div>
                     <div className="font-heading text-xl">{p.name}</div>
                     <div className="text-[13px] text-[color:var(--ov-muted)]">
-                      {p.description}
+                      {t(p.description)}
                     </div>
                   </div>
                   <div className="text-right">
@@ -359,20 +368,20 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                 <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
                   {planColumns.map((c) => (
                     <div key={c.key} className="flex justify-between gap-2">
-                      <dt className="text-[color:var(--ov-muted)]">{c.label}</dt>
-                      <dd className="tabular-nums">{fmt(p[c.key])}</dd>
+                      <dt className="text-[color:var(--ov-muted)]">{t(c.label)}</dt>
+                      <dd className="tabular-nums">{t(fmt(p[c.key], locale))}</dd>
                     </div>
                   ))}
                 </dl>
                 <Link
-                  href={p.href}
+                  href={href(p.href)}
                   className={`mt-5 flex h-10 items-center justify-center text-sm ${focusRing} ${
                     p.highlighted
                       ? "bg-[color:var(--ov-btn)] font-medium text-[color:var(--ov-btn-text)]"
                       : "border border-[color:var(--ov-line-strong)]"
                   }`}
                 >
-                  {p.cta}
+                  {t(p.cta)}
                 </Link>
               </li>
             );
@@ -380,14 +389,19 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
         </ul>
 
         <p className="border-t border-[color:var(--ov-line)] p-5 text-sm text-[color:var(--ov-muted)] md:px-10">
-          All plans include EU data residency, API access, and documentation.{" "}
-          <Link
-            href="/contact"
-            className={`text-[color:var(--ov-accent)] underline underline-offset-4 ${focusRing}`}
-          >
-            Contact us
-          </Link>{" "}
-          for volume discounts.
+          {rich(
+            t("All plans include EU data residency, API access, and documentation. <link>Contact us</link> for volume discounts."),
+            {
+              link: (chunk) => (
+                <Link
+                  href={href("/contact")}
+                  className={`text-[color:var(--ov-accent)] underline underline-offset-4 ${focusRing}`}
+                >
+                  {chunk}
+                </Link>
+              ),
+            },
+          )}
         </p>
       </div>
     </section>
@@ -399,21 +413,25 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
 type FaqItem = { id: string; question: string; answer: string };
 
 export function Faq({
-  items: allItems = faqData,
+  items: givenItems,
   only,
-  title = "AI voice agent FAQs",
+  title,
   lunaControlled = true,
   stack = false,
 }: {
+  // Already translated, when given (a server page passes localize(data)).
   items?: FaqItem[];
   // Show only these question ids (the homepage leaves out what its sections already answer).
   only?: string[];
+  // Already translated, when given.
   title?: string;
   // The homepage FAQ is the one Luna opens answers in (see landing-voice-control).
   lunaControlled?: boolean;
   // A swipeable stack of cards (faq-stack.tsx) instead of the accordion.
   stack?: boolean;
 }) {
+  const { t, href, localize } = useI18n();
+  const allItems = useMemo(() => givenItems ?? localize(faqData), [givenItems, localize]);
   const items = only ? allItems.filter((f) => only.includes(f.id)) : allItems;
   const [openId, setOpenId] = useState<string | null>(null);
   const [card, setCard] = useState(0);
@@ -441,17 +459,19 @@ export function Faq({
       >
         <div className="border-[color:var(--ov-line)] px-5 py-16 max-lg:border-b md:px-10 lg:border-r lg:py-20">
           <h2 className="font-heading text-[2.25rem] leading-[1.05] md:text-[3.5rem]">
-            {title}
+            {title ?? t("AI voice agent FAQs")}
           </h2>
           <p className="mt-5 max-w-[34ch] text-lg leading-relaxed text-[color:var(--ov-muted)]">
-            Something else on your mind?{" "}
-            <Link
-              href="/contact"
-              className={`text-[color:var(--ov-accent)] underline underline-offset-4 ${focusRing}`}
-            >
-              Ask us directly
-            </Link>
-            , or ask Luna at the bottom of the page.
+            {rich(t("Something else on your mind? <link>Ask us directly</link>, or ask Luna at the bottom of the page."), {
+              link: (chunk) => (
+                <Link
+                  href={href("/contact")}
+                  className={`text-[color:var(--ov-accent)] underline underline-offset-4 ${focusRing}`}
+                >
+                  {chunk}
+                </Link>
+              ),
+            })}
           </p>
         </div>
         {stack ? (

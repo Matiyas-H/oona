@@ -6,6 +6,9 @@
  * Adding a marketing page therefore means adding it here too — that is
  * deliberate, so nothing reaches the public web by accident.
  *
+ * Each path is also served in Finnish under /fi (/fi/pricing): list the
+ * English path only. Pages live in app/[lang]/; see lib/i18n/paths.ts.
+ *
  * Two entries were removed once we found them serving starter-kit boilerplate
  * to crawlers under our own brand:
  *

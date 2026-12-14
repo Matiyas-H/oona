@@ -2,61 +2,71 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 
-import { marketingConfig } from "@/config/marketing";
-import { productMenu } from "@/config/product";
-import { useCases } from "@/config/use-cases";
+import { useI18n, useSitePath } from "@/lib/i18n/client";
+
+import { LanguageSwitch } from "./language-switch";
 
 const LOGIN_URL = "https://dashboard.omnia-voice.com/login";
 const REGISTER_URL = "https://dashboard.omnia-voice.com/register";
 
 type MenuItem = { name: string; tagline: string; href: string };
+type MenuColumn = { heading?: string; items: MenuItem[] };
 type Menu = {
   id: string;
   label: string;
   /** The section the menu covers, for "current" and the overview link. */
   base: string;
   overview: string;
-  columns: { heading?: string; items: MenuItem[] }[];
+  columns: MenuColumn[];
   /** Width of the desktop panel. */
   width: string;
 };
 
-// Product (Build / Deploy / Monitor) and Use cases: each a nav cell that opens
-// a panel of pages with a one-liner each. config/product.ts and
-// config/use-cases.ts hold the entries.
-const menus: Menu[] = [
-  {
-    id: "product",
-    label: "Product",
-    base: "/product",
-    overview: "All of the platform",
-    columns: productMenu().map(({ group, items }) => ({ heading: group, items })),
-    width: "w-[820px]",
-  },
-  {
-    id: "use-cases",
-    label: "Use cases",
-    base: "/use-cases",
-    overview: "All use cases",
-    columns: [
-      { items: useCases.slice(0, 3).map((u) => ({ name: u.name, tagline: u.tagline, href: `/use-cases/${u.slug}` })) },
-      { items: useCases.slice(3).map((u) => ({ name: u.name, tagline: u.tagline, href: `/use-cases/${u.slug}` })) },
-    ],
-    width: "w-[560px]",
-  },
-];
+// What the menus list, built by the root layout from config/product.ts,
+// config/use-cases.ts and config/marketing.ts and already in the page's
+// language (hrefs included), so those files stay out of the browser.
+export type NavData = {
+  product: MenuColumn[];
+  useCases: MenuColumn[];
+  links: { title: string; href: string }[];
+};
 
 const external = (href: string) => href.startsWith("http");
 
 // Every nav item is its own bordered cell, so the header reads as the top row
 // of the page grid rather than a bar floating over it. Below md the links fold
 // into a menu that opens as the next rows of the same grid.
-export function GridNav() {
-  const pathname = usePathname();
+export function GridNav({ menus: nav }: { menus: NavData }) {
+  const { t, href, lang } = useI18n();
+  // The full row of links needs about 990px in English and 1,140px in Finnish,
+  // whose words are longer; below that the menu button takes over. Written out
+  // whole so Tailwind generates both.
+  const wide = lang === "fi" ? { show: "xl:flex", hide: "xl:hidden" } : { show: "lg:flex", hide: "lg:hidden" };
+  // The current page's URL in this language, like the hrefs in `menus`.
+  const pathname = href(useSitePath());
+  // Product (Build / Deploy / Monitor) and Use cases: each a nav cell that
+  // opens a panel of pages with a one-liner each.
+  const menus: Menu[] = [
+    {
+      id: "product",
+      label: t("Product"),
+      base: href("/product"),
+      overview: t("All of the platform"),
+      columns: nav.product,
+      width: "w-[820px]",
+    },
+    {
+      id: "use-cases",
+      label: t("Use cases"),
+      base: href("/use-cases"),
+      overview: t("All use cases"),
+      columns: nav.useCases,
+      width: "w-[560px]",
+    },
+  ];
   const [menuOpen, setMenuOpen] = useState(false);
   // The desktop panel that is open, by menu id.
   const [panel, setPanel] = useState<string | null>(null);
@@ -68,7 +78,7 @@ export function GridNav() {
   const inSection = (base: string) => pathname === base || pathname.startsWith(`${base}/`);
   const currentMenu = menus.find((m) => inSection(m.base))?.id ?? null;
 
-  const links = marketingConfig.mainNav.map((item) => ({
+  const links = nav.links.map((item) => ({
     title: item.title,
     href: item.href,
     current: inSection(item.href),
@@ -111,17 +121,17 @@ export function GridNav() {
   return (
     <header className="sticky top-0 z-40 border-b border-[color:var(--ov-line)] bg-[color:var(--ov-ground-glass)] backdrop-blur">
       <nav
-        aria-label="Main"
+        aria-label={t("Main")}
         className="mx-auto flex h-14 max-w-screen-xl border-x border-[color:var(--ov-line)]"
       >
         <Link
-          href="/"
-          className="flex items-center border-r border-[color:var(--ov-line)] px-5 font-heading text-lg"
+          href={href("/")}
+          className="flex items-center whitespace-nowrap border-r border-[color:var(--ov-line)] px-5 font-heading text-lg"
         >
           Omnia Voice
         </Link>
 
-        <ul ref={panelRef} className="hidden md:flex">
+        <ul ref={panelRef} className={`hidden whitespace-nowrap ${wide.show}`}>
           {/* The menus open on hover with a mouse, and on click or Enter for
               everyone. */}
           {menus.map((m) => {
@@ -219,23 +229,27 @@ export function GridNav() {
         <div className="ml-auto flex">
           <Link
             href={LOGIN_URL}
-            className="hidden items-center border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)] md:flex"
+            className={`hidden items-center whitespace-nowrap border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)] ${wide.show}`}
           >
-            Log in
+            {t("Log in")}
           </Link>
+          <LanguageSwitch
+            compact
+            className={`hidden items-center border-l border-[color:var(--ov-line)] px-4 font-mono text-[13px] uppercase tracking-[0.08em] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)] ${wide.show}`}
+          />
           <Link
             href={REGISTER_URL}
-            className="flex items-center border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-line-stronger)]"
+            className="flex items-center whitespace-nowrap border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-line-stronger)]"
           >
-            Start building
+            {t("Start building")}
           </Link>
           <button
             type="button"
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="ov-mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="grid w-14 place-items-center border-l border-[color:var(--ov-line)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] md:hidden"
+            aria-label={menuOpen ? t("Close menu") : t("Open menu")}
+            className={`grid w-14 place-items-center border-l border-[color:var(--ov-line)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] ${wide.hide}`}
           >
             {/* Three bars that fold into a cross. */}
             <span aria-hidden className="relative block h-3 w-5">
@@ -262,7 +276,7 @@ export function GridNav() {
       <div
         id="ov-mobile-menu"
         hidden={!menuOpen}
-        className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-[color:var(--ov-line)] bg-[color:var(--ov-ground)] md:hidden"
+        className={`max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain border-t border-[color:var(--ov-line)] bg-[color:var(--ov-ground)] ${wide.hide}`}
       >
         <ul className="divide-y divide-[color:var(--ov-line)] border-x border-[color:var(--ov-line)]">
           {/* Product and Use cases: rows like the others that open their list
@@ -344,7 +358,7 @@ export function GridNav() {
               </li>
             );
           })}
-          {[...links, { title: "Log in", href: LOGIN_URL, current: false }].map((link) => (
+          {[...links, { title: t("Log in"), href: LOGIN_URL, current: false }].map((link) => (
             <li key={link.title}>
               <Link
                 href={link.href}
@@ -359,6 +373,9 @@ export function GridNav() {
               </Link>
             </li>
           ))}
+          <li>
+            <LanguageSwitch className="flex items-center justify-between px-5 py-4 text-lg text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)]" />
+          </li>
         </ul>
       </div>
     </header>

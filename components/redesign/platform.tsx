@@ -15,6 +15,9 @@ import {
   UserRound,
 } from "lucide-react";
 
+import { rich } from "@/lib/i18n/core";
+import { getI18n } from "@/lib/i18n/server";
+
 import { ScrollCards } from "./scroll-cards";
 import { Head, Section } from "./home";
 
@@ -32,17 +35,18 @@ const chip =
 
 /* ------------------------------------------------------------- visuals ---- */
 
-function TransferVisual() {
+async function TransferVisual() {
+  const { t } = await getI18n();
   return (
     <div className="w-full max-w-xs space-y-2.5 text-[12.5px]">
-      <p className={`text-[11px] ${muted}`}>Caller on hold · agent briefing Maria, support</p>
+      <p className={`text-[11px] ${muted}`}>{t("Caller on hold · agent briefing Maria, support")}</p>
       <p className="rounded-xl rounded-bl-sm bg-[color:var(--ov-ground)] px-3.5 py-2.5 leading-relaxed ring-1 ring-[color:var(--ov-line-strong)]">
-        “Ada, order NW-10482. She wants delivery moved to Friday, and the slot is full.”
+        {t("“Ada, order NW-10482. She wants delivery moved to Friday, and the slot is full.”")}
       </p>
       <div className="flex items-center gap-2">
         <span className="h-px flex-1 bg-[color:var(--ov-line-strong)]" />
         <span className="rounded-full bg-[color:var(--ov-btn)] px-3 py-1 text-[11.5px] text-[color:var(--ov-btn-text)]">
-          Connected to Maria
+          {t("Connected to Maria")}
         </span>
         <span className="h-px flex-1 bg-[color:var(--ov-line-strong)]" />
       </div>
@@ -50,12 +54,13 @@ function TransferVisual() {
   );
 }
 
-function CallsVisual() {
+async function CallsVisual() {
+  const { t } = await getI18n();
   const rows: [LucideIcon, string, string, string][] = [
-    [PhoneIncoming, "Inbound", "Order status", "Answered, resolved"],
-    [PhoneIncoming, "Inbound", "New booking", "Booked for Thursday"],
-    [PhoneOutgoing, "Outbound", "Renewal reminder", "Phone menu, extension 214"],
-    [PhoneOutgoing, "Outbound", "Renewal reminder", "Voicemail, retry at 14:10"],
+    [PhoneIncoming, t("Inbound"), t("Order status"), t("Answered, resolved")],
+    [PhoneIncoming, t("Inbound"), t("New booking"), t("Booked for Thursday")],
+    [PhoneOutgoing, t("Outbound"), t("Renewal reminder"), t("Phone menu, extension 214")],
+    [PhoneOutgoing, t("Outbound"), t("Renewal reminder"), t("Voicemail, retry at 14:10")],
   ];
   return (
     <ul className="w-full max-w-xs divide-y divide-[color:var(--ov-line)] overflow-hidden rounded-xl border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-ground)]">
@@ -73,11 +78,12 @@ function CallsVisual() {
   );
 }
 
-function ActionsVisual() {
+async function ActionsVisual() {
+  const { t } = await getI18n();
   const rows: [LucideIcon, string, string][] = [
-    [Package, "Order system", "NW-10482 found · ships Thursday"],
-    [CalendarCheck, "Calendar", "Thu 14:30 booked"],
-    [UserRound, "CRM", "Contact updated"],
+    [Package, t("Order system"), t("NW-10482 found · ships Thursday")],
+    [CalendarCheck, t("Calendar"), t("Thu 14:30 booked")],
+    [UserRound, "CRM", t("Contact updated")],
   ];
   return (
     <ul className="w-full max-w-xs space-y-2">
@@ -100,10 +106,11 @@ function ActionsVisual() {
   );
 }
 
-function PhoneSystemsVisual() {
+async function PhoneSystemsVisual() {
+  const { t } = await getI18n();
   const rows = [
     ["Twilio", "Telnyx", "Plivo"],
-    ["Any SIP trunk", "Your PBX"],
+    [t("Any SIP trunk"), t("Your PBX")],
     ["Amazon Connect", "Genesys"],
   ];
   return (
@@ -125,10 +132,11 @@ function PhoneSystemsVisual() {
 // 14 Dec 2026): realtime speech-to-speech models, or a cascade of
 // speech-to-text, language model and voice. Cascade counts come from the
 // guide's supported-models page, rounded down.
-function ModelsVisual() {
+async function ModelsVisual() {
+  const { t } = await getI18n();
   const modes: { mode: string; how: string; chips: string[] }[] = [
-    { mode: "Realtime", how: "Speech-to-speech", chips: ["Omnia's own", "Gemini Live", "GPT-Live", "GPT Realtime"] },
-    { mode: "Cascade", how: "STT → LLM → Voice", chips: ["25+ STT", "50+ LLM", "25+ voices", "Your own key"] },
+    { mode: t("Realtime"), how: t("Speech-to-speech"), chips: [t("Omnia's own"), "Gemini Live", "GPT-Live", "GPT Realtime"] },
+    { mode: t("Cascade"), how: t("STT → LLM → Voice"), chips: ["25+ STT", "50+ LLM", t("25+ voices"), t("Your own key")] },
   ];
   return (
     <div className="w-full max-w-xs space-y-2">
@@ -159,19 +167,20 @@ function ModelsVisual() {
           </div>
         </div>
       ))}
-      <p className={`pt-1 text-center text-[11.5px] ${muted}`}>EU-hosted options · switch any time</p>
+      <p className={`pt-1 text-center text-[11.5px] ${muted}`}>{t("EU-hosted options · switch any time")}</p>
     </div>
   );
 }
 
-function MoreVisual() {
+async function MoreVisual() {
+  const { t } = await getI18n();
   const items = [
-    "Natural turn-taking",
-    "Outbound campaigns",
-    "Call analysis",
-    "Live listen and instruct",
-    "Website widget",
-    "Speech-to-text",
+    t("Natural turn-taking"),
+    t("Outbound campaigns"),
+    t("Call analysis"),
+    t("Live listen and instruct"),
+    t("Website widget"),
+    t("Speech-to-text"),
   ];
   return (
     <div className="flex flex-wrap gap-2">
@@ -185,15 +194,16 @@ function MoreVisual() {
   );
 }
 
-function PrivacyVisual() {
+async function PrivacyVisual() {
+  const { t } = await getI18n();
   return (
     <div className="w-full max-w-xs space-y-2.5 text-[12.5px]">
       <p className="ml-auto w-fit max-w-[85%] rounded-xl rounded-br-sm bg-[color:var(--ov-ground)] px-3.5 py-2.5 ring-1 ring-[color:var(--ov-line-strong)]">
-        It&apos;s ada@<span className={muted}>••••••</span>.com
+        {rich(t("It's ada@<mask>••••••</mask>.com"), { mask: (chunk) => <span className={muted}>{chunk}</span> })}
       </p>
       <p className={`flex w-fit items-center gap-2 rounded-xl rounded-bl-sm border border-dashed border-[color:var(--ov-line-strong)] px-3.5 py-2.5 ${muted}`}>
         <Lock className="size-3.5" />
-        Email collected · encrypted · not in the transcript
+        {t("Email collected · encrypted · not in the transcript")}
       </p>
     </div>
   );
@@ -201,7 +211,7 @@ function PrivacyVisual() {
 
 /* --------------------------------------------------------------- cards ---- */
 
-const cards: { title: string; body: string; Icon: LucideIcon; Visual: () => React.JSX.Element }[] = [
+const cards: { title: string; body: string; Icon: LucideIcon; Visual: () => Promise<React.JSX.Element> }[] = [
   {
     title: "Every model, never locked in",
     body: "Realtime speech-to-speech from Omnia, Google or OpenAI, or your own mix of speech-to-text, LLM and voice. Switch any time.",
@@ -285,43 +295,46 @@ function ProviderRow({ label, names, reverse }: { label: string; names: string[]
   );
 }
 
-function ModelProviders() {
+async function ModelProviders() {
+  const { t } = await getI18n();
   return (
     <div className="border-t border-[color:var(--ov-line)] py-10 md:px-10 md:py-14">
       <div className="mb-8 flex flex-col gap-3 px-5 md:mb-10 md:flex-row md:items-end md:justify-between md:px-0">
         <div>
-          <h3 className="text-xl md:text-2xl">100+ models, from the companies that make them.</h3>
+          <h3 className="text-xl md:text-2xl">{t("100+ models, from the companies that make them.")}</h3>
           <p className={`mt-2 max-w-[52ch] text-[15px] leading-relaxed ${muted}`}>
-            Included in the price, or bring your own key for that provider. Pick per agent, add up
-            to three backups, switch any time.
+            {t(
+              "Included in the price, or bring your own key for that provider. Pick per agent, add up to three backups, switch any time.",
+            )}
           </p>
         </div>
         <a
           href={MODELS_PAGE}
           className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.08em] underline-offset-4 hover:underline"
         >
-          See every model
+          {t("See every model")}
           <ArrowUpRight aria-hidden className="size-3.5" />
         </a>
       </div>
       <div className="space-y-6">
-        <ProviderRow label="Included" names={readyProviders} />
-        <ProviderRow label="Bring your own key" names={ownAccountProviders} reverse />
+        <ProviderRow label={t("Included")} names={readyProviders} />
+        <ProviderRow label={t("Bring your own key")} names={ownAccountProviders} reverse />
       </div>
     </div>
   );
 }
 
-export function Platform() {
+export async function Platform() {
+  const { t, localize } = await getI18n();
   return (
     <Section id="features">
       <Head
-        eyebrow="Contact-center work, handled"
-        title="Everything an agent needs on a real call."
-        intro="Give your agents the intelligence, knowledge, connectivity and control to handle real customer interactions from start to finish."
+        eyebrow={t("Contact-center work, handled")}
+        title={t("Everything an agent needs on a real call.")}
+        intro={t("Give your agents the intelligence, knowledge, connectivity and control to handle real customer interactions from start to finish.")}
       />
       <ScrollCards
-        items={cards.map(({ title, body, Icon, Visual }) => ({
+        items={localize(cards).map(({ title, body, Icon, Visual }) => ({
           title,
           body,
           icon: <Icon aria-hidden className="size-[18px]" strokeWidth={1.5} />,
@@ -330,7 +343,7 @@ export function Platform() {
       />
       <ModelProviders />
       <div className="flex flex-col gap-5 border-t border-[color:var(--ov-line)] px-6 py-8 md:flex-row md:items-center md:px-10">
-        <h3 className="shrink-0 text-[17px]">And more</h3>
+        <h3 className="shrink-0 text-[17px]">{t("And more")}</h3>
         <MoreVisual />
       </div>
     </Section>

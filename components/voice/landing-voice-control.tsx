@@ -3,6 +3,8 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, AudioLines, Loader2, Mic, MicOff, Send, X } from "lucide-react";
+import { msg } from "@/lib/i18n/core";
+import { useI18n } from "@/lib/i18n/client";
 import { trackFunnel } from "@/lib/track";
 
 type Status = "idle" | "connecting" | "listening" | "speaking" | "error";
@@ -47,6 +49,7 @@ export function LandingVoiceControl({
   sectionPages?: Record<string, string>;
 } = {}) {
   const router = useRouter();
+  const { t } = useI18n();
   // A ref because the tool handler is bound once, when the session starts.
   const sectionPagesRef = useRef(sectionPages);
   useEffect(() => {
@@ -587,30 +590,30 @@ export function LandingVoiceControl({
           type="button"
           onClick={open}
           className="fixed bottom-4 right-4 z-50 flex h-11 items-center gap-2.5 rounded-[2px] border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-btn)] px-4 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-btn-text)] transition-colors hover:bg-[color:var(--ov-btn-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ov-line-stronger)] md:bottom-6 md:right-6"
-          aria-label="Talk to Luna, our voice guide"
+          aria-label={t("Talk to Luna, our voice guide")}
         >
           <AudioLines aria-hidden className="size-4" />
-          Talk to Luna
+          {t("Talk to Luna")}
         </button>
       );
     }
 
     const label =
       status === "connecting"
-        ? "Connecting"
+        ? t("Connecting")
         : status === "listening"
-          ? "Listening"
+          ? t("Listening")
           : status === "speaking"
-            ? "Speaking"
+            ? t("Speaking")
             : status === "error"
-              ? "Could not connect"
-              : "Voice guide";
+              ? t("Could not connect")
+              : t("Voice guide");
     const muted = "text-[color:var(--ov-muted)]";
 
     return (
       <div
         role="dialog"
-        aria-label="Luna, voice guide"
+        aria-label={t("Luna, voice guide")}
         className="fixed bottom-4 right-4 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-[2px] border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-ground)] text-[color:var(--ov-text)] md:bottom-6 md:right-6"
       >
         <div className="flex items-center justify-between border-b border-[color:var(--ov-line)] px-4 py-3">
@@ -633,7 +636,7 @@ export function LandingVoiceControl({
           <button
             type="button"
             onClick={closePanel}
-            aria-label="Close"
+            aria-label={t("Close")}
             className={`rounded-[2px] p-1 ${muted} hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)]`}
           >
             <X className="size-4" />
@@ -646,8 +649,7 @@ export function LandingVoiceControl({
           ) : (
             status === "idle" && (
               <p className={`text-[14px] leading-relaxed ${muted}`}>
-                Luna is a voice agent running on Omnia. Ask about the platform, or tell her where to take
-                you.
+                {t("Luna is a voice agent running on Omnia. Ask about the platform, or tell her where to take you.")}
               </p>
             )
           )}
@@ -669,7 +671,13 @@ export function LandingVoiceControl({
             ) : (
               <Mic aria-hidden className="size-4" />
             )}
-            {status === "connecting" ? "Connecting" : connected ? "End conversation" : status === "error" ? "Try again" : "Start talking"}
+            {status === "connecting"
+              ? t("Connecting")
+              : connected
+                ? t("End conversation")
+                : status === "error"
+                  ? t("Try again")
+                  : t("Start talking")}
           </button>
 
           {connected && (
@@ -679,15 +687,15 @@ export function LandingVoiceControl({
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && sendTextMessage()}
-                placeholder="Or type a message"
-                aria-label="Message to Luna"
+                placeholder={t("Or type a message")}
+                aria-label={t("Message to Luna")}
                 className="min-w-0 flex-1 rounded-[2px] border border-[color:var(--ov-line)] bg-[color:var(--ov-field)] px-3 py-2 text-[14px] placeholder:text-[color:var(--ov-muted)] focus:border-[color:var(--ov-line-stronger)] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={sendTextMessage}
                 disabled={!textInput.trim()}
-                aria-label="Send"
+                aria-label={t("Send")}
                 className="grid size-10 shrink-0 place-items-center rounded-[2px] bg-[color:var(--ov-btn)] text-[color:var(--ov-btn-text)] disabled:opacity-40"
               >
                 <Send className="size-4" />
@@ -702,11 +710,11 @@ export function LandingVoiceControl({
                 onClick={() => sendSuggestion("Give me a tour of the page.")}
                 className="flex h-10 w-full items-center justify-between rounded-[2px] border border-[color:var(--ov-line-strong)] px-3 text-[14px] transition-colors hover:border-[color:var(--ov-line-stronger)]"
               >
-                Give me a tour
+                {t("Give me a tour")}
                 <ArrowRight aria-hidden className="size-4" />
               </button>
               <div>
-                <p className={`mb-1.5 font-mono text-[11px] uppercase tracking-[0.08em] ${muted}`}>Jump to</p>
+                <p className={`mb-1.5 font-mono text-[11px] uppercase tracking-[0.08em] ${muted}`}>{t("Jump to")}</p>
                 <ol className="grid grid-cols-2 gap-x-3">
                   {pageGuide.map((g, i) => (
                     <li key={g.id}>
@@ -716,7 +724,7 @@ export function LandingVoiceControl({
                         className="flex w-full items-baseline gap-2 rounded-[2px] py-1.5 text-left text-[13px] transition-colors hover:text-[color:var(--ov-text)]"
                       >
                         <span className={`font-mono text-[11px] ${muted}`}>{String(i + 1).padStart(2, "0")}</span>
-                        <span className={muted}>{g.label}</span>
+                        <span className={muted}>{t(g.label)}</span>
                       </button>
                     </li>
                   ))}
@@ -724,7 +732,7 @@ export function LandingVoiceControl({
               </div>
             </div>
           )}
-          {status === "idle" && <p className={`text-[12px] ${muted}`}>Uses your microphone while you talk.</p>}
+          {status === "idle" && <p className={`text-[12px] ${muted}`}>{t("Uses your microphone while you talk.")}</p>}
         </div>
       </div>
     );
@@ -739,10 +747,10 @@ export function LandingVoiceControl({
           setIsOpen(true);
         }}
         className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#2D5A27] py-3 pl-4 pr-5 text-white shadow-lg transition-all hover:scale-105 hover:bg-[#2D5A27]/90"
-        aria-label="Voice control"
+        aria-label={t("Voice control")}
       >
         <Mic className="size-5" />
-        <span className="text-sm font-medium">Ask Luna to show you around</span>
+        <span className="text-sm font-medium">{t("Ask Luna to show you around")}</span>
       </button>
     );
   }
@@ -762,10 +770,10 @@ export function LandingVoiceControl({
           }`} />
           <span className="text-sm font-medium text-[#1a1a1a]/70">
             {status === "idle" && "Luna"}
-            {status === "connecting" && "Connecting..."}
-            {status === "listening" && "Luna is listening..."}
+            {status === "connecting" && t("Connecting...")}
+            {status === "listening" && t("Luna is listening...")}
             {status === "speaking" && "Luna"}
-            {status === "error" && "Connection error"}
+            {status === "error" && t("Connection error")}
           </span>
         </div>
         <button
@@ -814,7 +822,7 @@ export function LandingVoiceControl({
             value={textInput}
             onChange={(e) => setTextInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && sendTextMessage()}
-            placeholder="Or type a message..."
+            placeholder={t("Or type a message...")}
             className="flex-1 rounded-lg border border-[#1a1a1a]/10 bg-[#1a1a1a]/5 px-3 py-2 text-sm text-[#1a1a1a] placeholder:text-[#1a1a1a]/40 focus:border-[#2D5A27] focus:outline-none"
           />
           <button
@@ -829,9 +837,9 @@ export function LandingVoiceControl({
 
       {/* Helper text */}
       <p className="mt-4 text-center text-xs text-[#1a1a1a]/40">
-        {status === "idle" && "Ask questions or navigate by voice"}
-        {status === "connecting" && "Setting up..."}
-        {status === "listening" && "Try: \"Show me pricing\""}
+        {status === "idle" && t("Ask questions or navigate by voice")}
+        {status === "connecting" && t("Setting up...")}
+        {status === "listening" && t('Try: "Show me pricing"')}
         {status === "speaking" && ""}
         {status === "error" && "Click to try again"}
       </p>
@@ -839,11 +847,11 @@ export function LandingVoiceControl({
       {/* Example commands */}
       {status === "idle" && (
         <div className="mt-4 space-y-1">
-          <p className="text-[10px] font-medium uppercase tracking-wide text-[#1a1a1a]/30">Try saying</p>
+          <p className="text-[10px] font-medium uppercase tracking-wide text-[#1a1a1a]/30">{t("Try saying")}</p>
           <div className="flex flex-wrap gap-1">
-            {["What's the latency?", "Go to pricing", "Show me features"].map((cmd) => (
+            {[msg("What's the latency?"), msg("Go to pricing"), msg("Show me features")].map((cmd) => (
               <span key={cmd} className="rounded-full bg-[#1a1a1a]/5 px-2 py-0.5 text-[10px] text-[#1a1a1a]/50">
-                {cmd}
+                {t(cmd)}
               </span>
             ))}
           </div>

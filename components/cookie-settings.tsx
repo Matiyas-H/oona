@@ -5,6 +5,7 @@ import { useState } from "react";
 import { btnPrimary, btnSecondary } from "@/components/redesign/buttons";
 import { ConsentState, effectiveConsent, setConsent } from "@/lib/consent";
 import { deleteAttribution, flushPendingAttribution } from "@/lib/attribution";
+import { useI18n } from "@/lib/i18n/client";
 import { useClientValue } from "@/lib/use-client-value";
 
 /**
@@ -20,6 +21,7 @@ export function CookieSettings() {
   // client reads the cookie as it hydrates.
   const stored = useClientValue<ConsentState | null>(effectiveConsent, null);
   const [chosen, setChosen] = useState<ConsentState | null>(null);
+  const { t } = useI18n();
   const state = chosen ?? stored;
 
   if (state === null) return null;
@@ -36,8 +38,8 @@ export function CookieSettings() {
   // outside the EEA, where the cookie is on unless someone turns it off here.
   const label =
     state === "granted"
-      ? "Analytics cookie: on. We can see which campaign brought you here."
-      : "Analytics cookie: off. Nothing but sign-in and security cookies are stored.";
+      ? t("Analytics cookie: on. We can see which campaign brought you here.")
+      : t("Analytics cookie: off. Nothing but sign-in and security cookies are stored.");
 
   // Drawn in the site's colours (theme.ts): it sits on /cookies, which follows
   // the visitor's Dark or Light choice. The current setting is the filled one.
@@ -48,9 +50,9 @@ export function CookieSettings() {
 
   return (
     <div className="not-prose my-6 rounded-[2px] border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-field)] p-5">
-      <p className="text-sm font-medium text-[color:var(--ov-text)]">Your current setting</p>
+      <p className="text-sm font-medium text-[color:var(--ov-text)]">{t("Your current setting")}</p>
       <p className="mt-1 text-sm text-[color:var(--ov-muted)]">{label}</p>
-      <div role="radiogroup" aria-label="Analytics cookie" className="mt-4 flex gap-2">
+      <div role="radiogroup" aria-label={t("Analytics cookie")} className="mt-4 flex gap-2">
         <button
           type="button"
           role="radio"
@@ -59,7 +61,7 @@ export function CookieSettings() {
           disabled={state === "denied"}
           className={`${option(false)} disabled:opacity-100`}
         >
-          Off
+          {t("Off")}
         </button>
         <button
           type="button"
@@ -69,7 +71,7 @@ export function CookieSettings() {
           disabled={state === "granted"}
           className={`${option(true)} disabled:opacity-100`}
         >
-          On
+          {t("On")}
         </button>
       </div>
     </div>

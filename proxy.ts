@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+import { splitLang } from "@/lib/i18n/paths";
 import { publicApiRoutes, publicRoutes } from "@/routes";
 
 /**
@@ -40,9 +41,7 @@ const REGION_COOKIE = "ov_region";
  * Written once per browser, not per request, so a cached page is not re-cookied
  * on every hit.
  */
-function withRegionCookie(req: NextRequest): NextResponse {
-  const res = NextResponse.next();
-
+function withRegionCookie(req: NextRequest, res: NextResponse): NextResponse {
   if (req.cookies.get(REGION_COOKIE)) return res;
 
   const country = req.headers.get("x-vercel-ip-country") || null;
@@ -148,12 +147,20 @@ export default function proxy(req: NextRequest): Response | void {
     return;
   }
   
+  // Languages. Every page lives under app/[lang]/. Finnish is served at its
+  // own URL (/fi/pricing); English keeps its unprefixed URL (/pricing) and is
+  // rewritten here to the page that renders it (/en/pricing). The /en/ form
+  // is never a public URL: it redirects to the unprefixed one, so each page has
+  // exactly one address.
+  const { lang, path } = splitLang(nextUrl.pathname);
+  const prefixed = path !== nextUrl.pathname;
+
   // Deny by default. A path is served only if `publicRoutes` lists it, either
   // exactly or as the parent of a `/prefix/...` child. Everything else is
   // refused — stale routes, half-finished pages, anything we never meant to
   // publish. Publishing a new page means adding it to publicRoutes on purpose.
-  const isPublicRoute = publicRoutes.some(route =>
-    nextUrl.pathname === route || nextUrl.pathname.startsWith(route + '/')
+  const isPublicRoute = publicRoutes.some(
+    (route) => path === route || path.startsWith(route + '/'),
   );
 
   if (!isPublicRoute) {
@@ -177,7 +184,19 @@ export default function proxy(req: NextRequest): Response | void {
     });
   }
 
-  return withRegionCookie(req);
+  if (lang === 'en' && prefixed) {
+    const url = nextUrl.clone();
+    url.pathname = path;
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (lang === 'en') {
+    const url = nextUrl.clone();
+    url.pathname = nextUrl.pathname === '/' ? '/en' : `/en${nextUrl.pathname}`;
+    return withRegionCookie(req, NextResponse.rewrite(url));
+  }
+
+  return withRegionCookie(req, NextResponse.next());
 }
 
 // Paths the proxy skips

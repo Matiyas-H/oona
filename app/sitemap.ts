@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next";
-import { allPosts, allPages } from "contentlayer/generated";
+import { allPosts } from "contentlayer/generated";
 
 import { comparisons as comparisonPages } from "@/config/comparisons";
 import { productPages } from "@/config/product";
 import { useCases } from "@/config/use-cases";
+import { localizeHref, locales } from "@/lib/i18n/paths";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // www, matching the canonical. The apex 301s here, so declaring the apex
@@ -62,8 +63,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Blog posts
-  const blogPosts = allPosts.map((post) => ({
+  // Blog posts (each English post once; its translation is listed below with
+  // the other Finnish pages)
+  const blogPosts = allPosts.filter((post) => post.lang === "en").map((post) => ({
     url: `${baseUrl}${post.slug}`,
     lastModified: post.date ? new Date(post.date) : new Date(),
     changeFrequency: "monthly" as const,
@@ -101,5 +103,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The real documentation is a separate Mintlify site with its own sitemap at
   // https://guide.omnia-voice.com/sitemap.xml.
 
-  return [...staticPages, ...useCasePages, ...comparisons, ...blogPosts];
+  // Every page is in English and Finnish: list both URLs, each naming the
+  // other as its alternate (hreflang), with English as the default.
+  const english = [...staticPages, ...useCasePages, ...comparisons, ...blogPosts];
+  return english.flatMap((entry) => {
+    const path = entry.url.slice(baseUrl.length) || "/";
+    const urlIn = (lang: (typeof locales)[number]) => {
+      const localized = localizeHref(lang, path);
+      return localized === "/" ? `${baseUrl}/` : `${baseUrl}${localized}`;
+    };
+    const alternates = {
+      languages: {
+        ...Object.fromEntries(locales.map((l) => [l, urlIn(l)])),
+        "x-default": urlIn("en"),
+      },
+    };
+    return locales.map((lang) => ({ ...entry, url: lang === "en" ? entry.url : urlIn(lang), alternates }));
+  });
 }

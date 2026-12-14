@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { getI18n } from "@/lib/i18n/server";
 
 import { HeaderSection } from "./shared/header-section";
 
@@ -46,19 +47,20 @@ export const pricingFaqData = [
   },
 ];
 
-export function PricingFaq() {
+export async function PricingFaq() {
+  const { t, localize } = await getI18n();
   return (
     <section className="container max-w-4xl py-16">
       <HeaderSection
-        label="FAQ"
-        title="Frequently Asked Questions"
-        subtitle="Explore our comprehensive FAQ to find quick answers to common
-          inquiries. If you need further assistance, don't hesitate to
-          contact us for personalized help."
+        label={t("FAQ")}
+        title={t("Frequently Asked Questions")}
+        subtitle={t(
+          "Explore our comprehensive FAQ to find quick answers to common inquiries. If you need further assistance, don't hesitate to contact us for personalized help.",
+        )}
       />
 
       <Accordion type="single" collapsible className="my-12 w-full">
-        {pricingFaqData.map((faqItem) => (
+        {localize(pricingFaqData).map((faqItem) => (
           <AccordionItem key={faqItem.id} value={faqItem.id}>
             <AccordionTrigger>{faqItem.question}</AccordionTrigger>
             {/* forceMount keeps closed answers in the HTML (hidden), so search

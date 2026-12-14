@@ -5,6 +5,8 @@
 // and the guide disagree on it, and that is not for markup to settle.
 import { plans } from "@/config/plans";
 import { canonicalOrigin, canonicalUrl, ogImageUrl, siteConfig } from "@/config/site";
+import { isLang, localizeHref } from "@/lib/i18n/paths";
+
 
 type Thing = Record<string, unknown>;
 
@@ -111,6 +113,8 @@ export function blogPosting(post: {
   date: string;
   slug: string;
   image?: string;
+  // "fi" for the translation in content/fi/ (contentlayer's computed field).
+  lang: string;
 }): Thing {
   return {
     "@context": "https://schema.org",
@@ -119,8 +123,8 @@ export function blogPosting(post: {
     description: post.metaDescription ?? post.description,
     image: post.image ? `${canonicalOrigin}${post.image}` : ogImageUrl(post.title),
     datePublished: post.date.slice(0, 10),
-    inLanguage: "en",
-    mainEntityOfPage: canonicalUrl(post.slug),
+    inLanguage: post.lang,
+    mainEntityOfPage: canonicalUrl(isLang(post.lang) ? localizeHref(post.lang, post.slug) : post.slug),
     author: { "@id": organizationId },
     publisher: { "@id": organizationId },
   };

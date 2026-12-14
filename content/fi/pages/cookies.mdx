@@ -1,0 +1,54 @@
+---
+title: Evästekäytäntö
+description: Kaikki omnia-voice.com-sivuston asettamat evästeet, mihin niitä käytetään ja miten valinnainen eväste poistetaan käytöstä.
+---
+
+**Päivitetty viimeksi:** 23. elokuuta 2026
+
+Tämä sivusto asettaa viisi evästettä. Yksi niistä on valinnainen. Emme käytä kolmannen osapuolen seurantatyökaluja, mainospikseleitä tai datavälittäjiä — kaikki alla mainittu on meidän asettamaamme, meidän tallentamaamme ja vain meidän käyttämäämme.
+
+<CookieSettings />
+
+## Mitä asetamme
+
+| Eväste | Tarkoitus | Vanhenee | Valinnainen? |
+| --- | --- | --- | --- |
+| `ov_attr` | Tallentaa, mikä soittokampanja, haku tai linkki toi sinut tänne, jotta voimme arvioida, mihin markkinointiin kannattaa panostaa. Kirjoitetaan kerran, ensimmäisellä käynnilläsi. | 90 päivän kuluttua | **Kyllä** — pois käytöstä, ellet hyväksy sitä |
+| `ov_consent` | Muistaa, minkä vastauksen annoit evästebanneriin. | 1 vuoden kuluttua, jos hyväksyt; 6 kuukauden kuluttua, jos kieltäydyt | Ei |
+| `ov_region` | Tallentaa, oletko alueella, jolla meidän on pyydettävä suostumus ennen `ov_attr`-evästeen asettamista. Sisältää arvon `eu` tai `row` — ei maatasi eikä IP-osoitettasi. | 30 päivän kuluttua | Ei |
+| `__Host-authjs.csrf-token` | Suojaa kirjautumislomakkeita sivustojen väliseltä pyyntöväärennökseltä. | Istunnon ajan | Ei |
+| `__Secure-authjs.callback-url` | Palauttaa sinut oikealle sivulle kirjautumisen jälkeen. | Istunnon ajan | Ei |
+
+Kirjautuminen asettaa lisäksi istuntoevästeen, joka säilyy niin kauan kuin olet kirjautuneena.
+
+## Milloin pyydämme suostumuksen
+
+ETA-alueella, Isossa-Britanniassa ja Sveitsissä `ov_attr` tallennetaan vain, jos hyväksyt sen. Muualla se on oletuksena käytössä, koska vastaavaa ennakkosuostumusta koskevaa sääntöä ei sovelleta ensimmäisen osapuolen evästeeseen, jota käytetään yksinomaan omaan mittaukseemme — mutta yllä olevalla asetuksella voit poistaa sen käytöstä missä tahansa, ja käytöstä poistaminen poistaa evästeen.
+
+Jos emme pysty päättelemään, missä olet, pyydämme suostumuksen. Turha kysyminen maksaa meille hieman mittausdataa; kysymättä jättäminen silloin, kun suostumus olisi pitänyt pyytää, on virhe, jonka haluamme välttää.
+
+## Miksi muut evästeet eivät ole valinnaisia
+
+Eurooppalaisessa sääntelyssä ratkaisee, mihin evästettä käytetään, ei se, kuka omistaa verkkotunnuksen. Eväste on vapautettu suostumuksesta vain silloin, kun se on ehdottoman välttämätön pyytämäsi palvelun toteuttamiseksi. Kirjautumislomakkeen suojaaminen ja sen muistaminen, minne sinut ohjataan kirjautumisen jälkeen, täyttävät tämän ehdon. Sama koskee sen muistamista, että sanoit ei — kieltäytymisesi tallentaminen on juuri se, mikä tekee kieltäytymisestä pysyvän, ja luvan pyytäminen sen tallentamiseen olisi kehämäistä. Sama pätee `ov_region`-evästeeseen: tieto siitä, pitääkö sinulta kysyä suostumus, mahdollistaa suostumuksen kysymisen.
+
+Markkinoinnin mittaaminen ei kuitenkaan täytä tätä ehtoa, vaikka se tehtäisiin ensimmäisen osapuolen evästeellä. Siksi `ov_attr` odottaa suostumustasi.
+
+## Mitä `ov_attr` sisältää
+
+Kampanjatunnisteet, jotka olivat linkissä, jolla saavuit sivustolle — `gclid` ja mahdolliset `utm_*`-parametrit — sekä sivu, jolle saavuit, sinut ohjannut sivusto ja aikaleima. Jos saavut ilman näitä tietoja eikä ulkoista viittaajaa ole, mitään ei kirjoiteta.
+
+Eväste tallentaa **ensimmäisen** käyntisi, ei viimeisintä. Jos joku löytää meidät mainoksen kautta, poistuu ja palaa viikkoa myöhemmin haun kautta, mainos toi hänet alun perin tänne. Tiedon ylikirjoittaminen antaisi arvon väärälle asialle.
+
+Jos luot tilin, nämä arvot kopioidaan käyttäjätietoihisi, jotta voimme yhdistää soittokampanjan asiakkaaseen. Jos et koskaan rekisteröidy, eväste vanhenee 90 päivän kuluttua, ja asia päättyy siihen.
+
+## Mitä se ei ole
+
+`ov_attr` ei voi seurata sinua muille verkkosivustoille. Sitä voi lukea vain `omnia-voice.com`-sivustolla ja sen aliverkkotunnuksissa, minkä ansiosta markkinointisivusto ja hallintapaneeli voivat jakaa tiedon ilman verkkotunnusten välistä seurantaskriptiä. Emme myy sitä, jaa sitä mainosverkostoille tai käytä sitä profiilin rakentamiseen sinusta.
+
+## Jos muutat mielesi
+
+Käytä yllä olevaa asetusta — muutos tulee voimaan heti, ja evästeen poistaminen käytöstä poistaa sen. Voit myös tyhjentää tämän sivuston evästeet selaimestasi. Se nollaa kaiken, myös tallennetun vastauksesi, joten sinulta kysytään uudelleen seuraavalla käynnilläsi.
+
+## Kysymykset
+
+Kirjoita osoitteeseen [privacy@omnia-voice.com](mailto:privacy@omnia-voice.com). [Tietosuojakäytäntömme](/fi/privacy) kattaa kaiken muun, mitä käsittelemme, ja miksi.

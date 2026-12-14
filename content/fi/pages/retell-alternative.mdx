@@ -1,0 +1,143 @@
+---
+title: "Omnia Voice vs Retell"
+metaTitle: "Retell AI -vaihtoehto: Omnia Voice vs Retell"
+description: "Retell on rakennettu contact centereille. Omnia on alusta, jonka päälle rakennat. Oikea valinta riippuu siitä, ostatko tuotetta vai perustaa."
+---
+
+Retell asemoituu selvästi puheagenttialustaksi **puhelinpalveluiden contact
+centereille**, ja se tekee sen hyvin. Jos sinulla on contact center ja haluat
+automatisoida osia siitä, fokus on vahvuus, ei rajoite.
+
+Omnia on alusta, jonka päälle rakennat. Ero ei ole niinkään kyvykkyyksissä vaan
+siinä, kenen oletetaan kokoavan kokonaisuus.
+
+## Valitse Retell, jos
+
+- Automatisoit nykyistä contact centeriä ja haluat siihen muotoillun ratkaisun
+- Haluat työnkulut, koontinäkymät ja agenttien hallinnan valmiina
+- Toimintasi tapahtuu englanniksi
+- Ostat mieluummin valmiin tuotteen kuin rakennat perustan päälle
+
+## Valitse Omnia, jos
+
+- **Rakennat tuotetta**, et automatisoi contact centeriä
+- **Haluat yhden järjestelmän ja ennakoitavat kustannukset**, et
+  komponenttikohtaista laskua
+- Tarvitset agentin *omaan* sovellukseesi — verkkosovellukseen,
+  mobiilisovellukseen tai omaan puhelinliikenteeseesi — et alustan
+  hallintakonsoliin
+- Haluat ajaa sitä omassa infrastruktuurissasi
+
+---
+
+## Tuote vai alusta
+
+Tässä on todellinen valinta.
+
+Retell antaa sinulle contact centeriksi muotoillun tuotteen. Se on aidosti
+nopeampi, jos ongelmasi on contact center -muotoinen.
+
+Omnia antaa API:n, SDK:n, työkalut, jotka kutsuvat järjestelmiäsi, ja WebSocketin,
+jonka voit yhdistää mihin tahansa. Se odottaa, että rakennat tuotteen itse. Se on
+hitaampi ensimmäisenä päivänä ja parempi 90. päivänä, jos et ole rakentamassa
+contact centeriä.
+
+Jos olet toimisto, joka ottaa puheagentteja käyttöön asiakkaille — kuten moni
+asiakkaistamme — tällä on väliä. Rakennat jotain luovutettavaksi, et ota käyttöön
+jotain, jota itse operoit.
+
+## Yksi järjestelmä, ei koottu kokonaisuus
+
+Omnia yhdistää äänen suoraan päättelykerrokseen. Välissä ei ole
+puheentunnistusvaihetta, jossa kiertoviive syntyy ja vivahteet katoavat. Yksi
+arkkitehtuuripäätös, kaksi hyödyllistä seurausta:
+
+**Nopeus.** Noin 250 millisekuntia ensimmäiseen vastaukseen, koska käsittely alkaa
+jo soittajan puhuessa eikä vasta, kun litterointi on valmis.
+
+**Toimintavarmuus.** Aksentit, erisnimet ja soittajat, jotka vaihtavat kieltä
+kesken lauseen, säilyvät mukana, koska niitä ei ensin litistetä litteroinniksi.
+Tätä 50+ kieltä tarkoittaa käytännössä — ei listaa hinnoittelusivulla, vaan
+ymmärrystä kapeakaistaisella puhelulinjalla keskustelun tahdissa.
+
+## Agentit, jotka toimivat
+
+Agentti, joka puhuu hyvin mutta ei voi tehdä mitään, on vastaaja. Meidän
+agenttimme kutsuvat järjestelmiäsi kesken keskustelun: tunnistetiedot ovat
+salattuna levossa eikä API koskaan palauta niitä, malli ei koskaan näe staattisia
+parametreja, read-only-haut suoritetaan ennakoivasti, jotta niistä ei synny
+hiljaisuutta linjalle, ja pidempää työtä varten on viivästetty toimintamalli,
+joka ei jätä soittajaa jumiin aikakatkaisun takia.
+
+## Kielituki syntyy rakenteesta
+
+Retell toimii ensisijaisesti englanniksi. Heidän oma vertailusisältönsä on
+käännetty tusinaan kieleen; agentit ovat eri asia.
+
+Omnia käy keskustelua 50+ kielellä, ja sen osaaminen on erityisen vahvaa
+pohjoismaisissa kielissä ja espanjassa. Kieli tunnistetaan, ei määritellä
+etukäteen, ja agentti vaihtaa kieltä kesken puhelun siksi, että soittaja vaihtoi
+— ei siksi, että se olisi konfiguroitu niin.
+
+<Callout type="info">
+  Älä usko tätä suoraan, vaan testaa. Avaa demo ja puhu sille kieltä, jota
+  soittajasi käyttävät.
+</Callout>
+
+## Kustannus
+
+**Omnia** veloittaa AI:sta yhden hinnan:
+
+| | |
+| --- | --- |
+| Puheagentit | **0,08 $/min** |
+| Vain litterointi | **0,04 $/min** |
+| Suuret volyymit | **alkaen 0,04 $/min** — sovitaan tiimimme kanssa |
+
+Puheentunnistus, päättely ja puhesynteesi yhdessä hinnassa.
+
+Ensimmäiset kaksi hintaa ovat itsepalveluhintoja: rekisteröidy ja aloita.
+Volyymihinta neuvotellaan erikseen eikä avaudu automaattisesti, joten [ota meihin
+yhteyttä](/fi/contact), jos toimit suuressa mittakaavassa.
+
+**Puhelinliikenne on omaasi.** Käytä Twilioa, Telnyxiä, Seteraa tai nykyistä SIP
+trunkia ja maksa niille suoraan. Emme jälleenmyy puhelinlaskuasi emmekä lisää
+siihen katetta.
+
+## Missä se toimii
+
+Pilvessä, dedikoidulla GPU-kapasiteetilla tai kokonaan omassa
+infrastruktuurissasi — sama API kaikissa kolmessa, joten siirtyminen ei muuta
+integraatiokoodiasi. Datan sijainti EU:ssa on oletus, ei erillinen asetus.
+
+Ajo omassa ympäristössä on myös poistumisreitti, ei vain käyttöympäristövalinta.
+Jos meidät ostettaisiin, muuttaisimme suuntaa tai ajaisimme palvelun alas,
+omassa ympäristössään ajava asiakas jatkaa toimintaa. **Et voi jäädä meidän
+takiamme ilman alustaa.**
+
+## Rinnakkain
+
+| | Omnia Voice | Retell |
+| --- | --- | --- |
+| Suunniteltu | Tuotteen rakentamiseen | Contact centerin automatisointiin |
+| Hinnoittelumalli | Yksi hinta AI:lle | Komponenttikohtainen |
+| Julkaistu hinta | 0,08 $/min kiinteä | ~0,07–0,31 $/min koottuna |
+| Puhelinliikenne | Oma valinta, ei katetta | Oma valinta |
+| Keskustelukielet | 50+, vahva pohjoismaisissa kielissä ja espanjassa | Ensisijaisesti englanti |
+| Kielen vaihto kesken puhelun | Kyllä | — |
+| Ajo omassa ympäristössä | Kyllä | — |
+| Datan sijainti EU:ssa | Kyllä | — |
+| Upotus omaan sovellukseen | SDK, WebSocket, REST | Alustakeskeinen |
+| Contact center -työkalut valmiina | — | Kyllä |
+
+<Callout type="info">
+  Tarkistettu heidän julkaistusta hinnoittelustaan elokuussa 2026. Tarkista
+  oikeanpuoleinen sarake Retellin nykyisestä dokumentaatiosta ennen päätöstä.
+</Callout>
+
+## Rehellinen yhteenveto
+
+Jos pyörität contact centeriä, Retell on muotoiltu sinulle ja Omnia tuntuu
+rakentamiselta. Jos rakennat jotain — tuotetta, asiakaskäyttöönottoa tai agenttia
+oman sovelluksesi sisään — ja etenkin jos kaikki soittajasi eivät puhu englantia,
+se puhuu Omnian puolesta.

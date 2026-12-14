@@ -4,6 +4,8 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Send } from "lucide-react";
 
 import { useToast } from "@/components/ui/use-toast";
+import { msg, rich } from "@/lib/i18n/core";
+import { useI18n } from "@/lib/i18n/client";
 
 import { btnPrimary, btnSecondary } from "./buttons";
 
@@ -12,34 +14,35 @@ import { btnPrimary, btnSecondary } from "./buttons";
 // as the form it replaced.
 
 const countries = [
-  "United States",
-  "United Kingdom",
-  "Germany",
-  "France",
-  "Finland",
-  "Sweden",
-  "Norway",
-  "Denmark",
-  "Netherlands",
-  "Belgium",
-  "Spain",
-  "Italy",
-  "Canada",
-  "Australia",
-  "Other",
+  msg("United States"),
+  msg("United Kingdom"),
+  msg("Germany"),
+  msg("France"),
+  msg("Finland"),
+  msg("Sweden"),
+  msg("Norway"),
+  msg("Denmark"),
+  msg("Netherlands"),
+  msg("Belgium"),
+  msg("Spain"),
+  msg("Italy"),
+  msg("Canada"),
+  msg("Australia"),
+  msg("Other"),
 ];
 
 const hearAboutUs = [
-  "Google Search",
-  "LinkedIn",
-  "Twitter/X",
-  "Referral",
-  "Blog/Article",
-  "Conference/Event",
-  "Other",
+  msg("Google Search"),
+  msg("LinkedIn"),
+  msg("Twitter/X"),
+  msg("Referral"),
+  msg("Blog/Article"),
+  msg("Conference/Event"),
+  msg("Other"),
 ];
 
-const steps = ["Company", "Contact", "Details"];
+// The options are sent in English; only what is shown is translated.
+const steps = [msg("Company"), msg("Contact"), msg("Details")];
 
 const label = "mb-2 block text-[14px] font-medium";
 const field =
@@ -60,6 +63,7 @@ export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
+  const { t } = useI18n();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -98,13 +102,13 @@ export function ContactForm() {
         send_to: "AW-18627625486/q08dCKyixskdEI6ErLJF",
       });
       toast({
-        title: "Message sent",
-        description: "We'll get back to you within 24 hours.",
+        title: t("Message sent"),
+        description: t("We'll get back to you within 24 hours."),
       });
     } catch {
       toast({
-        title: "Something went wrong",
-        description: "Please try again or email us directly.",
+        title: t("Something went wrong"),
+        description: t("Please try again or email us directly."),
         variant: "destructive",
       });
     } finally {
@@ -118,8 +122,8 @@ export function ContactForm() {
         <span className="grid size-10 place-items-center rounded-[2px] border border-[color:var(--ov-line)] bg-[color:var(--ov-field)]">
           <Check aria-hidden className="size-5" />
         </span>
-        <h2 className="mt-6 font-heading text-2xl">Thanks for reaching out.</h2>
-        <p className="mt-2 text-[color:var(--ov-muted)]">We&apos;ll get back to you within 24 hours.</p>
+        <h2 className="mt-6 font-heading text-2xl">{t("Thanks for reaching out.")}</h2>
+        <p className="mt-2 text-[color:var(--ov-muted)]">{t("We'll get back to you within 24 hours.")}</p>
       </div>
     );
   }
@@ -139,7 +143,7 @@ export function ContactForm() {
               } ${state === "next" ? "text-[color:var(--ov-muted)]" : ""}`}
             >
               <span className="font-mono text-[11px]">{String(n).padStart(2, "0")}</span>
-              <span className="text-[13px] md:text-[14px]">{title}</span>
+              <span className="text-[13px] md:text-[14px]">{t(title)}</span>
               {state === "done" && <Check aria-hidden className="ml-auto size-3.5" />}
             </li>
           );
@@ -151,7 +155,7 @@ export function ContactForm() {
           <>
             <div>
               <label htmlFor="email" className={label}>
-                Company email
+                {t("Company email")}
                 <Required />
               </label>
               <input
@@ -161,12 +165,12 @@ export function ContactForm() {
                 value={formData.email}
                 onChange={(e) => update("email", e.target.value)}
                 className={field}
-                placeholder="you@company.com"
+                placeholder={t("you@company.com")}
               />
             </div>
             <div>
               <label htmlFor="website" className={label}>
-                Company website
+                {t("Company website")}
                 <Required />
               </label>
               <input
@@ -176,7 +180,7 @@ export function ContactForm() {
                 value={formData.website}
                 onChange={(e) => update("website", e.target.value)}
                 className={field}
-                placeholder="https://company.com"
+                placeholder={t("https://company.com")}
               />
             </div>
             <button
@@ -185,7 +189,7 @@ export function ContactForm() {
               disabled={!canProceed1}
               className={`${btnPrimary} w-full`}
             >
-              Continue
+              {t("Continue")}
               <ArrowRight aria-hidden className="size-4" />
             </button>
           </>
@@ -196,7 +200,7 @@ export function ContactForm() {
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="firstName" className={label}>
-                  First name
+                  {t("First name")}
                   <Required />
                 </label>
                 <input
@@ -210,7 +214,7 @@ export function ContactForm() {
               </div>
               <div>
                 <label htmlFor="lastName" className={label}>
-                  Last name
+                  {t("Last name")}
                   <Required />
                 </label>
                 <input
@@ -225,7 +229,7 @@ export function ContactForm() {
             </div>
             <div>
               <label htmlFor="country" className={label}>
-                Country
+                {t("Country")}
                 <Required />
               </label>
               <select
@@ -234,17 +238,19 @@ export function ContactForm() {
                 onChange={(e) => update("country", e.target.value)}
                 className={field}
               >
-                <option value="">Select country</option>
+                <option value="">{t("Select country")}</option>
                 {countries.map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {t(c)}
                   </option>
                 ))}
               </select>
             </div>
             <div>
               <label htmlFor="phone" className={label}>
-                Phone number <span className={optional}>(optional)</span>
+                {rich(t("Phone number <optional>(optional)</optional>"), {
+                  optional: (chunk) => <span className={optional}>{chunk}</span>,
+                })}
               </label>
               <input
                 type="tel"
@@ -259,7 +265,7 @@ export function ContactForm() {
             <div className="flex gap-3">
               <button type="button" onClick={() => setStep(1)} className={`${btnSecondary} flex-1`}>
                 <ArrowLeft aria-hidden className="size-4" />
-                Back
+                {t("Back")}
               </button>
               <button
                 type="button"
@@ -267,7 +273,7 @@ export function ContactForm() {
                 disabled={!canProceed2}
                 className={`${btnPrimary} flex-1`}
               >
-                Continue
+                {t("Continue")}
                 <ArrowRight aria-hidden className="size-4" />
               </button>
             </div>
@@ -278,7 +284,7 @@ export function ContactForm() {
           <>
             <div>
               <label htmlFor="useCase" className={label}>
-                Use case
+                {t("Use case")}
                 <Required />
               </label>
               <input
@@ -287,12 +293,12 @@ export function ContactForm() {
                 value={formData.useCase}
                 onChange={(e) => update("useCase", e.target.value)}
                 className={field}
-                placeholder="Customer service, appointment booking…"
+                placeholder={t("Customer service, appointment booking…")}
               />
             </div>
             <div>
               <label htmlFor="message" className={label}>
-                How can we help?
+                {t("How can we help?")}
                 <Required />
               </label>
               <textarea
@@ -301,12 +307,12 @@ export function ContactForm() {
                 value={formData.message}
                 onChange={(e) => update("message", e.target.value)}
                 className={`${field} h-auto resize-none py-3`}
-                placeholder="Your project, expected call volume, or any questions"
+                placeholder={t("Your project, expected call volume, or any questions")}
               />
             </div>
             <div>
               <label htmlFor="hearAboutUs" className={label}>
-                How did you hear about us?
+                {t("How did you hear about us?")}
                 <Required />
               </label>
               <select
@@ -315,10 +321,10 @@ export function ContactForm() {
                 onChange={(e) => update("hearAboutUs", e.target.value)}
                 className={field}
               >
-                <option value="">Select an option</option>
+                <option value="">{t("Select an option")}</option>
                 {hearAboutUs.map((o) => (
                   <option key={o} value={o}>
-                    {o}
+                    {t(o)}
                   </option>
                 ))}
               </select>
@@ -326,7 +332,7 @@ export function ContactForm() {
             <div className="flex gap-3">
               <button type="button" onClick={() => setStep(2)} className={`${btnSecondary} flex-1`}>
                 <ArrowLeft aria-hidden className="size-4" />
-                Back
+                {t("Back")}
               </button>
               <button
                 type="button"
@@ -337,11 +343,11 @@ export function ContactForm() {
                 {isSubmitting ? (
                   <>
                     <Loader2 aria-hidden className="size-4 animate-spin" />
-                    Sending
+                    {t("Sending")}
                   </>
                 ) : (
                   <>
-                    Send
+                    {t("Send")}
                     <Send aria-hidden className="size-4" />
                   </>
                 )}
