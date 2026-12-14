@@ -35,7 +35,6 @@ import {
 import { frame } from "./frame";
 import { clientLogos } from "./logos";
 import { CodeTabs, McpConnect } from "./mcp-connect";
-import { toPreview } from "./preview-links";
 import { SwipeRow } from "./swipe-row";
 
 /* ------------------------------------------------------------ shared ---- */
@@ -329,7 +328,7 @@ export function Trust() {
         title="Voice AI that meets your business requirements."
         intro="Control over your infrastructure, customer data and access, from one agent to a full operation."
       >
-        <Link href={toPreview("/pricing")} className={btnSecondary}>
+        <Link href="/pricing" className={btnSecondary}>
           See pricing
         </Link>
         <Link href="/contact" className={btnSecondary}>

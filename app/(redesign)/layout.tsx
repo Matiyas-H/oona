@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import localFont from "next/font/local";
 
@@ -6,19 +5,14 @@ import { AttributionCapture } from "@/components/attribution-capture";
 import { CookieBanner } from "@/components/cookie-banner";
 import { GoogleTag } from "@/components/google-tag";
 import { GridNav } from "@/components/redesign/grid-nav";
-import { lunaSectionPages } from "@/components/redesign/preview-links";
-import { PreviewStrip } from "@/components/redesign/preview-strip";
+import { lunaSectionPages } from "@/components/redesign/luna-pages";
 import { themeCss } from "@/components/redesign/theme";
 import { themeBootScript } from "@/components/redesign/theme-switcher";
 import { WordmarkFooter } from "@/components/redesign/wordmark-footer";
 import { LandingVoiceControl } from "@/components/voice/landing-voice-control";
 
-// Preview of the redesigned site, served under /redesign. Kept out of search
-// so it never competes with the live pages it duplicates.
-export const metadata: Metadata = {
-  title: "Omnia Voice — new design preview",
-  robots: { index: false, follow: false },
-};
+// The site's homepage, pricing, partners and blog. Each page states its own
+// metadata (lib/metadata.ts); the root layout supplies the rest.
 
 // The dashboard's faces (o-d): Geist for text and Geist Mono for labels and
 // controls (vendored, like it does), Bricolage Grotesque for headlines. All
@@ -56,8 +50,6 @@ export default function RedesignLayout({
         }}
       />
       <AttributionCapture />
-
-      <PreviewStrip />
 
       <GridNav />
       <main>{children}</main>

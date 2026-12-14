@@ -3,16 +3,20 @@ import Link from "next/link";
 
 import { partners } from "@/config/partners";
 import { frame } from "@/components/redesign/frame";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = {
-  title: "Partners — redesign preview",
-};
+export const metadata = pageMetadata({
+  path: "/partners",
+  title: "Voice AI Implementation Partners",
+  description:
+    "Our partners bring the integrations, infrastructure, implementation expertise, and ongoing care that makes voice AI work in production.",
+});
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 const textLink =
   "self-start border-b border-[color:var(--ov-accent-line)] pb-0.5 text-[15px] text-[color:var(--ov-accent)] transition-colors hover:border-[color:var(--ov-accent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--ov-accent)]";
 
-export default function RedesignPartnersPage() {
+export default function PartnersPage() {
   return (
     <>
       {/* id="partners" is Luna's navigation target. */}

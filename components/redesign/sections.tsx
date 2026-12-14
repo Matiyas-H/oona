@@ -46,7 +46,9 @@ const capabilityList = [
   },
 ];
 
-const faqData = [
+// The homepage questions. Exported for the page's FAQPage structured data,
+// which must match what the page shows.
+export const faqData = [
   {
     id: "1",
     question: "Can Omnia Voice handle both inbound and outbound calls?",

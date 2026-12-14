@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { footerLinks } from "@/config/site";
 
-import { toPreview } from "./preview-links";
 import { ThemeSwitcher } from "./theme-switcher";
 
 // Omnia Meet, our meeting assistant, joins the company links. footerLinks
@@ -30,7 +29,7 @@ export function WordmarkFooter() {
             <ul className="mt-4 space-y-2.5">
               {col.items.map((item) => (
                 <li key={item.href}>
-                  <Link href={toPreview(item.href)} className={linkClass}>
+                  <Link href={item.href} className={linkClass}>
                     {item.title}
                   </Link>
                 </li>

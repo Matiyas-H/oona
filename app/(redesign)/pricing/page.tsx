@@ -1,16 +1,25 @@
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
 import { pricingFaqData } from "@/components/pricing-faq";
 import { frame } from "@/components/redesign/frame";
 import { Faq, Pricing } from "@/components/redesign/sections";
+import { pageMetadata } from "@/lib/metadata";
+import { faqPage, softwareApplication } from "@/lib/structured-data";
 
-export const metadata = {
-  title: "Pricing — redesign preview",
-};
+// The per-minute rate stays out of the description, as it does out of the
+// hero: the plans are what this page sells.
+export const metadata = pageMetadata({
+  path: "/pricing",
+  title: "Voice AI Pricing: Plans from $0/month",
+  description:
+    "Start free, then from $9/month. Every plan includes the same API, EU data residency and documentation, with 17% off yearly billing. Enterprise on request.",
+});
 
-export default function RedesignPricingPage() {
+export default function PricingPage() {
   return (
     <>
+      <JsonLd data={[softwareApplication(), faqPage(pricingFaqData)]} />
       <Pricing as="h1" />
 
       <section className="border-b border-[color:var(--ov-line)]">

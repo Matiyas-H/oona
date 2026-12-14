@@ -1,7 +1,10 @@
+import { JsonLd } from "@/components/json-ld";
 import { PartnersStrip } from "@/components/redesign/partners-strip";
 import { Platform } from "@/components/redesign/platform";
 import { Hero } from "@/components/redesign/hero";
-import { Faq } from "@/components/redesign/sections";
+import { Faq, faqData } from "@/components/redesign/sections";
+import { pageMetadata } from "@/lib/metadata";
+import { faqPage, organization, softwareApplication, website } from "@/lib/structured-data";
 import {
   BuildInYourEditor,
   Evidence,
@@ -15,11 +18,18 @@ import {
 // customer evidence with the final call to action, then the FAQ.
 // Section ids hero, playground, features, deployment, faq and contact are
 // load-bearing: Luna navigates by them. Pricing and partners have their own
-// pages (see preview-links.ts).
+// pages (see components/redesign/luna-pages.ts).
 
-export default function RedesignPreviewPage() {
+export const metadata = pageMetadata({
+  path: "/",
+  title: { absolute: "AI Voice Agents That Answer the Phone | Omnia Voice" },
+  ogHeading: "Voice AI agents that answer the phone",
+});
+
+export default function HomePage() {
   return (
     <>
+        <JsonLd data={[organization(), website(), softwareApplication(), faqPage(faqData)]} />
         <Hero />
 
         <Platform />

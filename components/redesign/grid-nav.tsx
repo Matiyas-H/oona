@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 
 import { marketingConfig } from "@/config/marketing";
 
-import { toPreview } from "./preview-links";
 
 const LOGIN_URL = "https://dashboard.omnia-voice.com/login";
 const REGISTER_URL = "https://dashboard.omnia-voice.com/register";
@@ -19,7 +18,7 @@ export function GridNav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links = marketingConfig.mainNav.map((item) => {
-    const href = toPreview(item.href);
+    const href = item.href;
     return {
       title: item.title,
       href,
@@ -43,7 +42,7 @@ export function GridNav() {
         className="mx-auto flex h-14 max-w-screen-xl border-x border-[color:var(--ov-line)]"
       >
         <Link
-          href="/redesign"
+          href="/"
           className="flex items-center border-r border-[color:var(--ov-line)] px-5 font-heading text-lg"
         >
           Omnia Voice

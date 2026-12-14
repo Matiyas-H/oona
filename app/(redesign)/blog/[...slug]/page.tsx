@@ -3,8 +3,13 @@ import { notFound } from "next/navigation";
 import { allPosts } from "contentlayer/generated";
 import { format } from "date-fns";
 
+import type { Metadata } from "next";
+
+import { JsonLd } from "@/components/json-ld";
 import { frame } from "@/components/redesign/frame";
 import { RedesignMdx } from "@/components/redesign/mdx";
+import { pageMetadata } from "@/lib/metadata";
+import { blogPosting } from "@/lib/structured-data";
 
 interface PostPageProps {
   params: { slug: string[] };
@@ -15,9 +20,19 @@ function getPost(params: PostPageProps["params"]) {
   return allPosts.find((post) => post.slugAsParams === slug) ?? null;
 }
 
-export function generateMetadata({ params }: PostPageProps) {
+export function generateMetadata({ params }: PostPageProps): Metadata {
   const post = getPost(params);
-  return post ? { title: `${post.title} — redesign preview` } : {};
+  if (!post) return {};
+  return {
+    ...pageMetadata({
+      path: post.slug,
+      title: post.metaTitle ? { absolute: post.metaTitle } : post.title,
+      description: post.metaDescription ?? post.description,
+      ogHeading: post.title,
+      type: "article",
+    }),
+    authors: post.authors.map((author) => ({ name: author })),
+  };
 }
 
 export function generateStaticParams(): PostPageProps["params"][] {
@@ -27,7 +42,7 @@ export function generateStaticParams(): PostPageProps["params"][] {
 const textLink =
   "border-b border-[color:var(--ov-accent-line)] pb-0.5 text-[15px] text-[color:var(--ov-accent)] transition-colors hover:border-[color:var(--ov-accent)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--ov-accent)]";
 
-export default function RedesignPostPage({ params }: PostPageProps) {
+export default function PostPage({ params }: PostPageProps) {
   const post = getPost(params);
   if (!post) notFound();
 
@@ -35,9 +50,10 @@ export default function RedesignPostPage({ params }: PostPageProps) {
 
   return (
     <article>
+      <JsonLd data={blogPosting(post)} />
       <header className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} px-5 pb-14 pt-10 md:px-12 md:pb-20 md:pt-14`}>
-          <Link href="/redesign/blog" className={textLink}>
+          <Link href="/blog" className={textLink}>
             All posts
           </Link>
           <h1 className="mt-10 max-w-[22ch] font-heading text-[2.5rem] leading-[1.02] tracking-[-0.02em] md:text-[4rem]">
@@ -70,7 +86,7 @@ export default function RedesignPostPage({ params }: PostPageProps) {
 
       <div className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} flex flex-wrap items-center justify-between gap-6 px-5 py-10 md:px-12`}>
-          <Link href="/redesign/blog" className={textLink}>
+          <Link href="/blog" className={textLink}>
             All posts
           </Link>
           <Link

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { partners } from "@/config/partners";
 
 import { btnPrimary, btnSecondary, Head, Section } from "./home";
-import { toPreview } from "./preview-links";
 import { SwipeRow } from "./swipe-row";
 
 // What each partner is for, condensed from config/partners.ts.
@@ -44,7 +43,7 @@ export function PartnersStrip() {
           <Link href="/contact" className={btnPrimary}>
             Become a partner
           </Link>
-          <Link href={toPreview("/partners")} className={btnSecondary}>
+          <Link href="/partners" className={btnSecondary}>
             Meet our partners
           </Link>
         </div>
