@@ -1,11 +1,11 @@
 // The OpenAI call the translation scripts share. Needs OPENAI_API_KEY in the
-// environment; I18N_MODEL picks the model (default gpt-5.5).
+// environment; I18N_MODEL picks the model (default gpt-6.2-sol).
 
 import fs from "node:fs";
 import path from "node:path";
 
 export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
-export const MODEL = process.env.I18N_MODEL || "gpt-5.5";
+export const MODEL = process.env.I18N_MODEL || "gpt-6.2-sol";
 
 export const readJson = (rel, fallback) =>
   fs.existsSync(path.join(root, rel)) ? JSON.parse(fs.readFileSync(path.join(root, rel), "utf8")) : fallback;

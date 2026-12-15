@@ -1,148 +1,103 @@
 ---
 title: "Omnia Voice vs Vapi"
 metaTitle: "Vapi-vaihtoehto: Omnia Voice vs Vapi"
-description: "Rehellinen vertailu: milloin Vapi on parempi valinta, milloin Omnia on parempi valinta ja mitä puhelu kummassakin oikeasti maksaa."
+description: "Rehellinen vertailu: milloin kannattaa valita Vapi, milloin Omnia ja mitä puhelu kummallakin alustalla oikeasti maksaa."
 ---
 
-Vapi on kehittäjäalusta puheagenttien rakentamiseen — ja hyvä sellainen. Se on
-API-vetoinen, dokumentaatio on vahva, yhteisö suuri ja kolmannen osapuolen
-esimerkkejä on paljon. Jos haluat valita jokaisen komponentin itse ja kytkeä ne
-yhteen, Vapi on tehty juuri siihen.
+Vapi on hyvä kehittäjäalusta puheagenttien rakentamiseen. API on alustan ytimessä, dokumentaatio on laadukas ja yhteisö suuri. Myös muiden tekemiä esimerkkejä on paljon. Jos haluat valita jokaisen komponentin itse ja liittää ne toisiinsa, Vapi on tehty juuri siihen.
 
-Omnia on rakennettu päinvastaisella logiikalla. Tämä sivu kertoo, mitä ero
-käytännössä tarkoittaa.
+Omnian lähtökohta on päinvastainen. Katso, mitä ero tarkoittaa käytännössä.
 
 ## Valitse Vapi, jos
 
-- Haluat valita jokaisen osan itse — tietyn puheentunnistusmallin, tietyn
-  LLM:n, tietyn äänipalveluntarjoajan — ja vastata itse siitä, miten ne sopivat
-  yhteen
-- Haluat suurimman ekosysteemin ja eniten yhteisön esimerkkejä
-- Sinulle sopii, että kustannus määräytyy tämän kokonaisuuden mukaan
-- Pelkkä pilvipalvelu sopii sinulle
+- Haluat valita itse puheentunnistusmallin, LLM:n ja äänipalvelun tarjoajan sekä vastata siitä, että osat toimivat yhdessä
+- Haluat suurimman ekosysteemin ja mahdollisimman paljon yhteisön tekemiä esimerkkejä
+- Sinulle sopii, että kustannukset riippuvat valitsemistasi komponenteista
+- Sinulle sopii, että alusta on saatavilla vain palveluntarjoajan ylläpitämänä
 
-Nämä ovat todellisia etuja. Jos kuvaus sopii sinuun, Vapi on oikea työkalu.
+Nämä ovat aitoja etuja. Jos ne vastaavat tarpeitasi, Vapi on sinulle oikea työkalu.
 
 ## Valitse Omnia, jos
 
-- **Haluat kustannuksen, jonka voit ennustaa ennen kuin ohjaat puheluita järjestelmään**
+- **Haluat ennakoida kustannukset ennen kuin ohjaat puheluita järjestelmään**
 - **Haluat yhden järjestelmän viiden itse koottavan sijaan**
-- **Sinun täytyy ajaa järjestelmää omassa infrastruktuurissasi** tai pitää ääni EU:ssa
+- **Sinun on voitava ajaa järjestelmää omassa infrastruktuurissasi** tai pitää puheluiden ääni EU:ssa
 
 ---
 
 ## Mitä puhelu maksaa
 
-Ero on rakenteellinen, ei kysymys siitä, kumpi on halvempi.
+Ero on hinnoittelun rakenteessa, ei siinä, kumpi on halvempi.
 
-**Vapi** veloittaa alustamaksun, ja sen päälle kokoamasi osat hinnoitellaan
-erikseen — puheentunnistus, kielimalli, puhesynteesi ja puhelinliikenne, kukin
-omalta palveluntarjoajaltaan ja omalla hinnallaan. Hinnoittelusivulla näkyvä
-luku on alusta. Lasku on alusta plus neljä muuta asiaa.
+**Vapi** veloittaa alustamaksun. Sen lisäksi maksat käytön mukaan puheentunnistuksesta, kielimallista, puhesynteesistä ja puhelinliikenteestä, kustakin oman palveluntarjoajansa hinnaston mukaan. Hinnoittelusivulla näkyy vain alustamaksu. Laskuun tulee sen lisäksi neljä muuta kuluerää.
 
-Tämä on modulaarisen rakenteen rehellinen seuraus, ja modulaarisuus on Vapin
-ydin. Se tarkoittaa myös, ettet voi laittaa ennusteeseen luotettavaa lukua ennen
-kuin olet käsitellyt oikeita puheluita — ja että yksikkökannattavuus muuttuu aina, kun
-yksi palveluntarjoajista muuttaa hintojaan.
+Tämä on suora seuraus modulaarisuudesta, joka on koko Vapin idea. Luotettavaa lukua et saa ennusteeseen ennen kuin olet käsitellyt oikeita puheluita. Puhelukohtainen kannattavuus muuttuu aina, kun jokin palveluntarjoajista muuttaa hintojaan.
 
-**Omnia** veloittaa AI:sta yhden hinnan:
+**Omnialla** tekoälyn käytöstä maksetaan yksi minuuttihinta:
 
 | | |
 | --- | --- |
 | Puheagentit | **0,08 $ / minuutti** |
 | Vain litterointi | **0,04 $ / minuutti** |
-| Suuret volyymit | **alkaen 0,04 $ / minuutti** — sovitaan tiimimme kanssa |
+| Suuret puhelumäärät | **alimmillaan 0,04 $ / minuutti**, sovitaan tiimimme kanssa |
 
-Yksi hinta kattaa puheentunnistuksen, päättelyn ja puhesynteesin, koska ne eivät
-ole erillisiä ostoja.
+Samaan hintaan sisältyvät puheentunnistus, päättely ja puhesynteesi. Niitä ei tarvitse ostaa erikseen.
 
-Kaksi ensimmäistä hintaa ovat itsepalveluun: rekisteröidy ja aloita. Volyymihinta
-sovitaan erikseen, eikä se avaudu automaattisesti, joten [ota yhteyttä](/fi/contact),
-jos puhelumääräsi ovat suuria.
+Kaksi ensimmäistä hintaa saat käyttöösi rekisteröitymällä, ja voit aloittaa heti. Suurten puhelumäärien hinta ei tule käyttöön automaattisesti, vaan siitä sovitaan erikseen. Jos käsittelet paljon puheluita, [ota yhteyttä](/fi/contact).
 
-**Puhelinliikenne ei sisälly hintaan, emmekä jälleenmyy sitä.** Käytä omaa Twilioa,
-Telnyxiä, Seteraa tai jo käytössä olevaa SIP trunkia ja maksa niiden hinnat suoraan
-niille. Puhelinlaskusi pysyy omana puhelinlaskunasi sillä hinnalla, jonka olet
-jo neuvotellut.
+**Puhelinliikenne ei sisälly hintaan, emmekä jälleenmyy sitä.** Käytä Twiliota, Telnyxiä, Seteraa tai nykyistä SIP-runkoyhteyttäsi. Maksat puhelinliikenteestä edelleen suoraan palveluntarjoajallesi jo sovituilla hinnoilla.
 
-Sanomme tämän mieluummin suoraan kuin väitämme hintaa "kaiken kattavaksi" ja
-annamme sinun löytää tähtimerkin myöhemmin.
+Kerromme mieluummin suoraan, mitä hintaan sisältyy, kuin väitämme hintaa ”kaiken kattavaksi” ja jätämme poikkeukset pikkupränttiin.
 
 ## Yksi järjestelmä, ei viisi
 
-Vapin joustavuus syntyy siitä, että voit koota pinon itse. Kokoamisen hinta on,
-että vastaat myös liitoskohdista — viiveestä kohdissa, joissa osat kohtaavat, vikatiloista kun
-yksi osa hidastuu, ja debuggauksesta silloin, kun soittaja kuullaan väärin ja sinun
-pitää selvittää, missä vaiheessa merkitys katosi.
+Vapi on joustava, koska voit koota järjestelmän itse. Samalla vastaat siitä, mitä osien rajapinnoissa tapahtuu: viiveistä, yhden osan hidastumisen aiheuttamista häiriöistä ja vian selvittämisestä, kun järjestelmä ymmärtää soittajan väärin ja sinun pitää jäljittää, missä vaiheessa viesti muuttui.
 
-Omnia yhdistää äänen suoraan päättelykerrokseen. Välissä ei ole
-puheentunnistusvaihetta, johon edestakainen viive syntyy ja jossa vivahteet
-helposti katoavat. Tästä yhdestä arkkitehtuuripäätöksestä seuraa kaksi tärkeää
-asiaa:
+Omniassa ääni menee suoraan päättelykerrokseen. Välissä ei ole puheentunnistusvaihetta, joka pidentäisi vasteaikaa ja jossa puheen vivahteet katoaisivat. Tällä ratkaisulla on kaksi etua:
 
-**Nopeus.** Noin 250 millisekuntia ensimmäiseen vastaukseen, koska käsittely alkaa
-jo silloin, kun soittaja vielä puhuu — ei vasta valmiin litteroinnin jälkeen.
+**Nopeus.** Ensimmäiseen vastaukseen kuluu noin 250 millisekuntia. Agentti alkaa käsitellä puhetta jo soittajan puhuessa eikä vasta, kun litterointi on valmis.
 
-**Luotettavuus.** Aksentit, erisnimet ja soittajat, jotka vaihtavat kieltä kesken
-lauseen, säilyvät, koska mikään litterointivaihe ei litistä niitä ensin.
-Käytännössä tätä tarkoittaa 50+ kieltä: ei listaa hinnoittelusivulla, vaan
-ymmärrystä kapeakaistaisella puhelinlinjalla, suomeksi tai espanjaksi,
-keskustelun tahdissa.
+**Puheen ymmärtäminen.** Agentti ymmärtää aksentteja, erisnimiä ja kesken lauseen kieltä vaihtavia soittajia, sillä puheen vivahteet eivät katoa litteroinnissa. Yli 50 kielen tuki ei tarkoita vain listaa hinnoittelusivulla. Käytännössä agentti ymmärtää puhetta kapeakaistaisella puhelinlinjalla tavallisessa keskustelutahdissa, puhuitpa suomea tai espanjaa.
 
 <Callout type="info">
-  Tämän sivun väitteen voit tarkistaa 30 sekunnissa. Avaa demo ja puhu sille
-  sillä kielellä, jota omat soittajasi oikeasti käyttävät. Haluamme mieluummin,
-  että kokeilet itse kuin uskot meitä.
+  Tämän voit testata 30 sekunnissa. Avaa demo ja puhu sillä kielellä, jota soittajasi käyttävät. Kokeile mieluummin itse kuin luotat pelkästään meidän sanaamme.
 </Callout>
 
-## Agentit, jotka toimivat
+## Mitä agentti voi tehdä työkaluilla?
 
-Molemmat alustat tukevat työkaluja. Meidän toteutuksestamme kannattaa tietää:
+Molemmat alustat tukevat työkaluja. Omniassa ne toimivat näin:
 
-- **Tunnukset salataan tallennettuina** ja salaus puretaan vain yksittäisen puhelun payloadia
-  koottaessa; API ei koskaan palauta niitä
-- **Staattiset parametrit**, joita malli ei koskaan näe — tenant ID:t ja
-  tilirajaukset, joita soittaja ei voi saada agenttia ohittamaan
-- **Pelkästään lukevat työkalut ajetaan ennakoivasti** agentin vielä puhuessa, jotta haku
-  ei muutu hiljaisuudeksi
-- **Viivästetty toimintamalli** työlle, joka ei ehdi valmistua aikakatkaisun sisällä,
-  ilman että soittaja jää odottamaan hiljaisuuteen
+- **Tunnukset ovat tallennettuina salattuja.** Salaus puretaan vain siksi aikaa, kun yksittäisen puhelun hyötykuormaa kootaan. API ei koskaan palauta tunnuksia.
+- **Malli ei koskaan näe staattisia parametreja**, kuten asiakasympäristön tunnisteita ja tilikohtaisia rajauksia. Soittaja ei saa agenttia ohittamaan niitä.
+- **Vain tietoja lukevat työkalut käynnistyvät jo agentin puhuessa**, joten tietojen haku ei aiheuta hiljaista taukoa.
+- **Toiminto voidaan siirtää myöhemmin suoritettavaksi**, jos se ei ehdi valmistua ennen aikakatkaisua. Soittaja ei jää odottamaan hiljaisuudessa.
 
-Perustason toimintokutsut ovat vasta lähtötaso. Yllä olevat yksityiskohdat
-ratkaisevat, onko agentti käyttökelpoinen oikealla puhelinlinjalla.
+Toimintokutsujen tuki on perusvaatimus. Nämä yksityiskohdat ratkaisevat, toimiiko agentti käytännössä oikealla puhelinlinjalla.
 
-## Missä se ajetaan
+## Missä alusta toimii?
 
-Vapi toimii pilvipalveluna. Se on tuote, ja useimmille tiimeille se on oikea vastaus.
+Vapi on saatavilla vain palveluntarjoajan ylläpitämänä. Useimmille tiimeille se on sopiva ratkaisu.
 
-Omnia toimii samalla API:lla kolmella tavalla: pilvessämme, dedikoidulla
-GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi, pilvessä tai
-omassa konesalissa. Näiden välillä siirtyminen ei muuta integraatiokoodiasi.
-Datan sijainti EU:ssa on oletus, ei erillinen asetus.
+Voit käyttää Omniaa pilvessämme, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi, joko pilvessä tai omissa tiloissasi. API on sama kaikissa kolmessa vaihtoehdossa, joten voit vaihtaa käyttöympäristöä muuttamatta integraatiokoodia. Datan sijainti on oletuksena EU:ssa ilman erillisiä asetuksia.
 
-Ajo omassa ympäristössä on myös poistumistie, ei vain käyttöönottovalinta. Jos
-meidät ostettaisiin, muuttaisimme suuntaa tai lopettaisimme palvelun, omassa
-ympäristössä ajava asiakas jatkaa toimintaansa. **Emme voi jättää sinua tyhjän päälle.** Pelkkänä pilvipalveluna toimiva alusta ei voi rakenteensa vuoksi luvata tätä.
+Ajo omassa ympäristössä ei ole vain käyttöönottovalinta: se antaa mahdollisuuden jatkaa palvelun käyttöä meistä riippumatta. Jos meidät ostettaisiin, vaihtaisimme suuntaa tai lopettaisimme palvelun, voisit silti jatkaa sen käyttöä omassa ympäristössäsi. **Emme voi jättää sinua tyhjän päälle.** Alusta, joka on saatavilla vain palveluntarjoajan ylläpitämänä, ei voi tarjota tätä mahdollisuutta.
 
 
 ## Kuka tätä käyttää
 
-Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa tuotannossa, ja
-kumppanimme toimittavat sitä omille asiakkailleen — Nitor Finnairille, Postille
-ja OP Financial Groupille; Houston Inc. Telialle ja Wärtsilälle. Setera tarjoaa
-taustalla olevan puhelinliikennekerroksen yli viidessäkymmenessä maassa.
+Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa tuotannossa. Kumppaneistamme Nitor toimittaa Omniaa Finnairille, Postille ja OP Financial Groupille, Houston Inc. puolestaan Telialle ja Wärtsilälle. Setera tarjoaa puhelinliikenteen palvelut yli 50 maassa.
 
-## Rinnakkain
+## Omnia Voice ja Vapi rinnakkain
 
 | | Omnia Voice | Vapi |
 | --- | --- | --- |
-| Arkkitehtuuri | Ääni suoraan päättelyyn | Koottu putki |
-| Ensimmäinen vastaus | ~250 ms | Riippuu pinostasi |
-| Hinnoittelumalli | Yksi hinta AI:lle | Alustamaksu + komponenttikohtaiset maksut |
-| Julkaistu hinta | 0,08 $/min, AI:n osalta kaikki mukana | 0,05 $/min alustasta, lisäksi STT, LLM, TTS |
-| Ennustettava ennen julkaisua | Kyllä | Riippuu kokoamastasi kokonaisuudesta |
-| Puhelinliikenne | Tuo oma, emme jälleenmyy | Tuo oma |
-| Keskustelukielet | 50+, vahva osaaminen pohjoismaisissa kielissä ja espanjassa | Ensisijaisesti englanti |
+| Arkkitehtuuri | Ääni suoraan päättelykerrokseen | Itse koottava käsittelyketju |
+| Ensimmäinen vastaus | Noin 250 ms | Riippuu valitsemistasi komponenteista |
+| Hinnoittelumalli | Yksi hinta tekoälyn käytöstä | Alustamaksu + komponenttikohtaiset maksut |
+| Julkaistu hinta | 0,08 $/min, tekoälyn osalta kaikki mukana | 0,05 $/min alustasta, lisäksi STT-, LLM- ja TTS-maksut |
+| Kustannukset ennakoitavissa ennen käyttöönottoa | Kyllä | Riippuu valitsemistasi komponenteista |
+| Puhelinliikenne | Käytä omaa puhelinratkaisuasi, emme jälleenmyy puhelinliikennettä | Käytä omaa puhelinratkaisuasi |
+| Tuetut keskustelukielet | Yli 50, erityisen hyvä tuki pohjoismaisille kielille ja espanjalle | Pääasiassa englanti |
 | Kielen vaihtaminen kesken puhelun | Kyllä | — |
 | Ajo omassa ympäristössä | Kyllä | — |
 | Datan sijainti EU:ssa | Oletus | — |
@@ -151,26 +106,17 @@ taustalla olevan puhelinliikennekerroksen yli viidessäkymmenessä maassa.
 | Ekosysteemin koko | Pienempi | Suurempi |
 
 <Callout type="info">
-  Tarkistettu heidän julkaistusta hinnoittelustaan elokuussa 2026. Vapi kehittyy
-  nopeasti, joten tarkista oikeanpuoleinen sarake heidän ajantasaisesta
-  dokumentaatiostaan ennen päätöstä — haluamme mieluummin, että tarkistat, kuin että
-  luotat oman verkkosivumme taulukkoon.
+  Vertailu tarkistettiin Vapin julkaiseman hinnaston perusteella elokuussa 2026. Vapi julkaisee päivityksiä nopeasti, joten tarkista oikeanpuoleisen sarakkeen tiedot Vapin ajantasaisesta dokumentaatiosta ennen päätöstä. Älä luota pelkästään meidän taulukkoomme.
 </Callout>
 
 ## Siirtyminen
 
-Molemmat mallintavat samat perusasiat: agentin, jolla on prompti, ääni, työkalut
-ja tapa tavoittaa se. Siirtyminen tarkoittaa yleensä agentin määrityksen
-luomista uudelleen, työkalujen webhookien osoittamista uudelleen — muodot eroavat,
-käsitteet eivät — ja olemassa olevan operaattorin ohjaamista uuteen WebSocket-URL:ään.
+Molemmilla alustoilla agentin perusosat ovat samat: ohjeet, ääni, työkalut ja tapa tavoittaa agentti. Kun vaihdat alustaa, luot yleensä agenttimäärityksen uudelleen, määrität työkalujen webhookeille uudet osoitteet ja ohjaat nykyisen operaattorisi puhelinliikenteen uuteen WebSocket-URL:ään. Webhookien rakenne eroaa, mutta periaate on sama.
 
-Puhelinnumeroitasi ei tarvitse siirtää, koska ne eivät koskaan olleet meidän hallussamme.
+Puhelinnumeroitasi ei tarvitse siirtää, koska ne eivät missään vaiheessa ole Omnian hallussa.
 
 ## Rehellinen yhteenveto
 
-Jos haluat valita jokaisen komponentin ja vastata itse kokoamastasi pinosta, Vapi
-antaa sen — ja suuremman yhteisön tueksi.
+Jos haluat valita jokaisen komponentin ja vastata itse kokoamastasi järjestelmästä, Vapi antaa siihen mahdollisuuden. Saat myös suuremman yhteisön tueksesi.
 
-Jos haluat mieluummin yhden järjestelmän, jonka kustannuksen voit laittaa
-ennusteeseen, joka toimii siellä missä tarvitset ja joka pärjää soittajille, jotka
-eivät kaikki kuulosta samalta — se on valinta, jonka me teimme.
+Omniassa valitsimme toisin. Saat yhden järjestelmän, jonka kustannukset voit ennakoida. Se toimii siellä, missä sitä tarvitset, ja ymmärtää erilaisia tapoja puhua.

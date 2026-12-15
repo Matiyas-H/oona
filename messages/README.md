@@ -19,6 +19,7 @@ node scripts/i18n/extract.mjs --check        # updates en.json; lists any visibl
 OPENAI_API_KEY=… node scripts/i18n/translate.mjs           # translates new strings into fi.json
 OPENAI_API_KEY=… node scripts/i18n/translate-content.mjs   # translates new or changed content/ pages
 OPENAI_API_KEY=… node scripts/i18n/review.mjs              # an editor pass: proposes fixes in messages/review.json
+OPENAI_API_KEY=… node scripts/i18n/review.mjs --verify     # a second call checks each fix against the English and notes any problem as "check"
 node scripts/i18n/review.mjs --apply                       # after you've read them and deleted the ones you don't want
 ```
 
@@ -37,7 +38,12 @@ Strings are keyed by their English text.
 
 ## Reviewing
 
-The Finnish was written by gpt-5.5 following `glossary.md`, then put through `review.mjs`: gpt-5.5 as a Finnish editor proposed 465 fixes. Claude Code read each one, rejected or rewrote about 30, and applied the rest. No native speaker has checked them yet. That pass removed the first draft's calques (“salattu levossa”, “suuressa mittakaavassa”), its slang (“briiffata”, “hostata”, “mockata”) and some wrong words, such as “vastaanottaja” for receptionist. The glossary's “Ei …” notes record them.
+The scripts use gpt-6.2-sol (set `I18N_MODEL` to use another model). The Finnish was first written by gpt-5.5 following `glossary.md` and then went through two editor passes with `review.mjs`:
+
+1. gpt-5.5 proposed 465 fixes. That pass removed calques, slang and wrong words such as “vastaanottaja” for receptionist.
+2. gpt-6.2-sol first revised the glossary. It found some of the first pass's bans too strict and preferred everyday terms (“siirto välipuhelulla”, “soittokampanja”, “puhetekoäly”). It then proposed 984 rewrites aimed at Finnish that reads as if it were written in Finnish. `--verify` flagged 381 of them. Most flags were the checker being very literal. About 60 were real: wrong words (“tilinumero” for account number), claims made stronger or weaker than the English, and the legal pages drifting from the English meaning.
+
+Claude Code read the proposals in both passes, rejected or rewrote the bad ones and applied the rest. No native speaker has checked them yet.
 
 A native speaker should still read the glossary first, then the pages. To change a term everywhere, fix it in the glossary and run `review.mjs`: it proposes the change wherever the old wording appears. Don't use `--all` for that: it translates everything again from scratch, which throws away the reviewed fixes.
 
