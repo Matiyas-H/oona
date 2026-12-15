@@ -1,6 +1,6 @@
 # Finnish glossary
 
-The terms and style every Finnish translation on the site follows (scripts/i18n/translate.mjs and translate-content.mjs send this file with every request). Change a term here, then run the scripts with --all to apply it everywhere. Proposed by gpt-5.5; to be reviewed by a native speaker.
+The terms and style every Finnish translation on the site follows (scripts/i18n/translate.mjs and translate-content.mjs send this file with every request). Change a term here, then run the scripts with --all to apply it everywhere. Proposed by gpt-5.5 and corrected after a review of the first translation (the “Ei …” notes name the wordings that review removed); to be reviewed by a native speaker.
 
 ## Terms
 
@@ -9,7 +9,8 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 | voice agent | puheagentti | Päätermi. Älä käytä “botti”. |
 | AI voice agent | AI-puheagentti | Käytä, kun AI on olennainen myyntiviestissä tai otsikossa. |
 | agent | agentti | Lyhyt muoto, kun asiayhteys on selvä. |
-| AI receptionist | AI-vastaanottaja | Vastaa puheluihin, varaa aikoja ja ohjaa eteenpäin. |
+| receptionist | vastaanottovirkailija | Ihminen vastaanotossa. Ei “vastaanottaja”: se on kirjeen, viestin tai siirretyn puhelun vastaanottaja. |
+| AI receptionist | AI-vastaanottovirkailija | Vastaa puheluihin, varaa aikoja ja ohjaa eteenpäin. Ei “AI-vastaanottaja”. |
 | answering service | vastauspalvelu | Luonteva termi ylivuoto- ja päivystyskäyttöön. |
 | call | puhelu | Perustermi. |
 | inbound call | saapuva puhelu | Vastakohta lähtevälle puhelulle. |
@@ -21,9 +22,10 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 | call transfer | puhelun siirto | Yleistermi. |
 | transfer | siirto | Kun “puhelun” on jo selvää. |
 | cold transfer | suora siirto | Luontevampi kuin “kylmä siirto”. |
-| warm transfer | lämmin siirto | Käytä, kun agentti briiffaa henkilön ennen yhdistämistä. |
+| warm transfer | lämmin siirto | Agentti kertoo kollegalle tilanteen ennen kuin yhdistää puhelun. |
 | hand-off | siirto toiselle agentille | Kun keskustelu siirtyy AI-agentilta toiselle. |
-| briefing | briiffaus | Vakiintunut B2B-sana; “yhteenveto” jos kyse on sisällöstä eikä toiminnosta. |
+| briefing (in a warm transfer) | taustatiedot; verbinä “kertoa tilanne” | Esim. “agentti kertoo kollegallesi tilanteen”, “taustatietojen kanssa”. Ei “briiffaus” eikä “briiffata”. |
+| briefing instructions | ohjeet taustatiedoista | Mitä agentti kertoo kollegalle ennen yhdistämistä. |
 | hold music | odotusmusiikki | Puhelunsiirron yhteydessä. |
 | phone menu | puhelinvalikko | Käyttäjälle ymmärrettävä termi. |
 | IVR | IVR | Säilytä lyhenne teknisissä otsikoissa; selitä tarvittaessa puhelinvalikkona. |
@@ -84,7 +86,7 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 | instruct live | ohjaa livenä | Kun agentille annetaan ohjeita kesken puhelun. |
 | simulated caller | simuloitu soittaja | Testauksessa AI esittää soittajaa. |
 | scripted test | käsikirjoitettu testi | Ennalta määritetty keskustelutesti. |
-| mocked tool | mockattu työkalu | Kehittäjäkontekstissa luonteva; markkinointitekstissä tarvittaessa “jäljitelty”. |
+| mocked tool | simuloitu työkalu | Testissä työkalu ei kutsu oikeaa järjestelmää vaan palauttaa annetun vastauksen. Esim. “työkalujen vastaukset simuloidaan”. Ei “mockattu”. |
 | test conversation | testikeskustelu | Testit ajetaan tekstikeskusteluina. |
 | lead | liidi | Vakiintunut B2B-myyntitermi. |
 | lead qualification | liidien kvalifiointi | Suomen SaaS- ja myyntikielessä yleinen. |
@@ -100,7 +102,8 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 | telephony | puhelinliikenne | Kun puhutaan operaattoreista, numeroista ja reitityksestä. |
 | self-hosting | ajo omassa ympäristössä | Selkeä B2B-muoto; otsikoissa myös “oma ympäristö”. |
 | data residency | datan sijainti | Missä maassa/alueella data säilytetään. |
-| EU-hosted | EU:ssa hostattu | SaaS-kielessä luonteva; vaihtoehto “EU:ssa ylläpidetty”. |
+| EU-hosted | EU:ssa sijaitseva; “data pysyy EU:ssa” | Esim. “mallit, joiden data pysyy EU:ssa”. Ei “hostattu”. |
+| hosted (Omnia runs it) | Omnian ylläpitämä; pilvipalveluna | “Omnian ylläpitämä MCP-palvelin”, “pelkkä pilvipalvelu” (fully hosted). Ei “hostattu” eikä “hostata”. |
 | dedicated deployment | dedikoitu ympäristö | Enterprise-käyttöönotto. |
 | deployment | käyttöönotto | Jos kyse on ympäristöstä, käytä “käyttöympäristö”. |
 | data processing agreement / DPA | tietojenkäsittelysopimus | GDPR-termi. |
@@ -112,7 +115,12 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 | audit log | auditointiloki | Enterprise- ja tietoturvatermi. |
 | secure capture | suojattu tietojen keruu | Kortti-, PIN- ja henkilötunnusten käsittelyyn. |
 | masked | maskattu | Näytetään vain osittain. |
-| encrypted | salattu | Esim. “salattuna levossa ja siirrossa”. |
+| encrypted at rest and in transit | salattu tallennettuna ja siirron aikana | Ei “levossa”: se on sanatarkka käännös englannista. |
+| voice AI | puhe-AI | Ei “voice AI” suomenkielisessä tekstissä. |
+| at scale | isoilla volyymeilla; kun puheluita on paljon | Muotoile asiayhteyden mukaan. Ei “suuressa mittakaavassa”. |
+| vendor scale | toimittajan koko | Ei “toimittajan mittakaava”. |
+| practice (a consultancy's business line) | liiketoiminta; palvelu | Esim. “AI-asiakaspalveluliiketoiminta”. Ei “käytäntö”: se tarkoittaa tapaa tai sääntöä. |
+| voice guide (Luna on this site) | puheavustaja | “Luna, puheavustajamme”. Ei “puheopas”. |
 | use case | käyttötapaus | Sivut ja navigaatio: “Käyttötapaukset”. |
 | pricing | hinnoittelu | Navigaatiossa ja CTA:ssa. |
 | plan | paketti | Hinnoittelupaketit. |
@@ -130,6 +138,7 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 
 - Kirjoita sujuvaa suomalaista SaaS-kieltä, älä käännä sanajärjestystä englannista. Tiivistä, yhdistä ja rytmitä lauseita tarvittaessa.
 - Puhuttele lukijaa sinä-muodossa: “valitset”, “voit”, “saat”. Vältä passiivista korporaatiokieltä, ellei kyse ole lakitekstistä.
+- Vältä sanatarkkoja käännöksiä ja anglismeja, joita suomalainen ei kirjoittaisi (esim. “levossa”, “suuressa mittakaavassa”, “briiffata”, “hostata”, “mockata”). Kirjoita, miten asia sanotaan suomeksi.
 - Älä käytä sanaa “botti”. Käytä “puheagentti”, “AI-puheagentti” tai “agentti”.
 - Otsikoissa käytä lauseenomaista kirjainkokoa: “Puheagentit, jotka vastaavat puhelimeen”, ei englannin Title Casea.
 - Säilytä tuote- ja yritysnimet ennallaan: Omnia Voice, Luna, Omnia Meet, Twilio, Telnyx, Plivo, Amazon Connect, Genesys, Gemini Live, GPT Realtime, Vapi, Retell.

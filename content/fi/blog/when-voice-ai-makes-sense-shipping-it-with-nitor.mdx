@@ -11,9 +11,9 @@ authors:
 
 Kumppanimme [Nitor](https://www.nitor.com) julkaisi hiljattain selkeän ja hypevapaan kirjoituksen kysymyksestä, johon jokainen teknologiajohtaja lopulta törmää: **[Milloin puhe-AI:ssa on oikeasti järkeä?](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)**
 
-Artikkeli kannattaa lukea kokonaan. Lyhyesti: puhe ei ole aina oikea käyttöliittymä. Mutta kun vaihtoehtona on jono, puhelinvalikko tai lomake, jota kukaan ei täytä, hyvin rakennettu puhekerros muuttaa koko vuorovaikutuksen talouden.
+Artikkeli kannattaa lukea kokonaan. Lyhyesti: puhe ei ole aina oikea käyttöliittymä. Mutta kun vaihtoehtona on jono, puhelinvalikko tai lomake, jota kukaan ei täytä, hyvin rakennettu puhekerros muuttaa koko vuorovaikutuksen kustannusrakenteen.
 
-Olemme samaa mieltä. Ja koska Nitor rakentaa Omnia Voicen päälle oikeita tuotantojärjestelmiä asiakkaille kuten Finnair, DNA, OP Financial Group ja Kesko, näemme myös päätöksen toisen puolen: mitä vaatii viedä ratkaisu tuotantoon, kun strategia on selvä.
+Olemme samaa mieltä. Ja koska Nitor rakentaa Omnia Voicen päälle oikeita tuotantojärjestelmiä asiakkaille, kuten Finnairille, DNA:lle, OP Financial Groupille ja Keskolle, näemme myös päätöksen toisen puolen: mitä ratkaisun vieminen tuotantoon vaatii, kun strategia on selvä.
 
 Tämä kirjoitus on rinnakkaisnäkökulma. Nitor vastaa kysymykseen _milloin_. Me vastaamme kysymykseen _miten_.
 
@@ -21,7 +21,7 @@ Tämä kirjoitus on rinnakkaisnäkökulma. Nitor vastaa kysymykseen _milloin_. M
 
 Lue koko perustelu Nitorin artikkelista. Kolme kohtaa nousee silti erityisesti esiin.
 
-**Puhe-AI ei ole käyttöliittymän uudistus. Se on toiminnan uudistus.** ROI syntyy puheluiden ohjaamisesta pois jonosta, 24/7-kattavuudesta, kielikattavuudesta ja muutoksesta, jossa "jonkun pitää vastata" vaihtuu siihen, että "jokaiseen puheluun vastataan heti". Se ei ole UX-viilausta. Se on kapasiteettia.
+**Puhe-AI ei ole käyttöliittymän uudistus. Se on toiminnan uudistus.** ROI syntyy siitä, että puheluita ohjautuu pois ihmisten työjonosta, palvelu kattaa vuorokauden ympäri, kielivalikoima laajenee ja "jonkun pitää vastata" muuttuu muotoon "jokaiseen puheluun vastataan heti". Se ei ole UX-viilausta. Se on kapasiteettia.
 
 **Sen pitää ratkaista oikea ongelma.** Puhe vain puheen vuoksi tuottaa demoja, ei tuloksia. Hyvät käyttötapaukset löytyvät asiakaspalvelusta, IT-tuesta, ajanvarauksesta ja säännellyistä prosesseista, joissa puhe on oletuskanava, pidit siitä tai et.
 
@@ -29,7 +29,7 @@ Lue koko perustelu Nitorin artikkelista. Kolme kohtaa nousee silti erityisesti e
 
 Tämä kehystys on oikea. Se on myös hyödyllinen tapa katsoa alla olevaa arkkitehtuuria.
 
-## Infrakerros: mikä muuttuu, kun pino on rakennettu äänelle natiiviksi
+## Infrakerros: mikä muuttuu, kun pino on ääninatiivi
 
 Suurin osa nykyisestä puhe-AI:sta kootaan kolmesta erillisestä järjestelmästä: puheentunnistusmallista, kielimallista ja puhesynteesimallista, jotka ketjutetaan peräkkäin. Jokainen siirtymä lisää viivettä ja hukkaa tietoa — sävyä, epäröintiä, päällekkäistä puhetta ja rytmiä — joka kuuluu olennaisesti siihen, miten ihmiset oikeasti puhuvat.
 
@@ -37,20 +37,20 @@ Omnia Voice on rakennettu toisin. Ääni yhdistyy suoraan kielimalliin multimoda
 
 Käytännössä tämä tarkoittaa:
 
-- **~250 ms ensimmäiseen vastaukseen**, verrattuna tyypillisten kaskadiarkkitehtuurien 500–1000 ms viiveeseen. Se on ero keskustelun ja radiopuhelinmaisen vuorottelun välillä.
+- **Ensimmäinen vastaus noin 250 ms:ssa**, kun tyypillisissä kaskadiarkkitehtuureissa viive on 500–1 000 ms. Se on ero keskustelun ja radiopuhelinmaisen vuorottelun välillä.
 - **Käsittely alkaa jo käyttäjän puhuessa** — koska malli lukee ääntä eikä odota valmista litterointia.
-- **Yli 50 kieltä**, vahva suorituskyky englannissa ja pohjoismaisissa kielissä sekä saumaton kielen vaihto kesken keskustelun.
-- **Sama API pilvessä, dedikoiduissa ympäristöissä ja omassa ympäristössä.** Siirtyminen meidän pilvestämme sinun pilveesi tai on-premise-ympäristöön ei vaadi koodimuutoksia.
+- **Yli 50 kieltä**, vahva suorituskyky englannissa ja Pohjoismaiden kielissä sekä saumaton kielen vaihto kesken keskustelun.
+- **Sama API pilvessä, dedikoiduissa ympäristöissä ja omassa ympäristössä.** Siirtyminen meidän pilvestämme sinun pilveesi tai omaan ympäristöösi ei vaadi koodimuutoksia.
 
-Nämä eivät ole markkinointilukuja. Ne ratkaisevat, tuntuuko puheagentti ihmiseltä vai IVR:ltä lisäaskelilla. Nitorin artikkeli on oikeassa siinä, että puhe-AI toimii vain, kun se _tuntuu_ oikealta — ja yleensä juuri viive ratkaisee, syntyykö se tunne vai ei.
+Nämä eivät ole markkinointilukuja. Ne ratkaisevat, tuntuuko puheagentti ihmiseltä vai IVR:ltä, johon on lisätty ylimääräisiä vaiheita. Nitorin artikkeli on oikeassa siinä, että puhe-AI toimii vain, kun se _tuntuu_ oikealta — ja yleensä juuri viive ratkaisee, syntyykö se tunne vai ei.
 
 ## Toimituskerros: mitä Omnian ja Nitorin kumppanuus oikeasti tekee
 
 Tässä nämä kaksi artikkelia liittyvät toisiinsa.
 
-Nitor on Helsingissä ja Tampereella toimiva 300 hengen digitaalisen suunnittelun ja ohjelmistokehityksen yritys. He tekevät arkkitehtuurin, integraatiot ja pitkäjänteisen kehitystuen, joilla teknisestä kyvykkyydestä tulee toimiva palvelu oikeassa enterprise-ympäristössä. He tietävät, miltä pohjoismainen tuotantokäyttöönotto oikeasti näyttää: tietoturva-arvioinnit, datan sijaintia koskevat säännöt, puhelun reitityssäännöt ja siirto ihmisoperaattorille kello 2 aamuyöllä.
+Nitor on Helsingissä ja Tampereella toimiva 300 henkilön digitaalisen suunnittelun ja ohjelmistokehityksen yritys. He tekevät arkkitehtuurin, integraatiot ja pitkäjänteisen kehitystuen, joilla teknisestä kyvykkyydestä tulee toimiva palvelu oikeissa suuryritysympäristöissä. He tietävät, miltä pohjoismainen tuotantokäyttöönotto oikeasti näyttää: tietoturva-arvioinnit, datan sijaintia koskevat säännöt, puheluiden reitityssäännöt ja siirto ihmiselle kello 2 aamuyöllä.
 
-Omnia Voice tarjoaa puhekerroksen: ääninatiivin mallin, striimaavan API:n, puheagentit ja ajo omassa ympäristössä -vaihtoehdon työkuormille, jotka eivät voi poistua säännellystä ympäristöstä. Datan sijainti EU:ssa on oletus. Ajo omassa ympäristössä on aito vaihtoehto, ei myyntikalvon lupaus.
+Omnia Voice tarjoaa puhekerroksen: ääninatiivin mallin, striimaavan API:n, puheagentit ja mahdollisuuden ajaa palvelua omassa ympäristössä työkuormille, jotka eivät voi poistua säännellystä ympäristöstä. Data pysyy oletuksena EU:ssa. Ajo omassa ympäristössä on aito vaihtoehto, ei myyntikalvon lupaus.
 
 Yhdessä tämä kattaa koko pinon:
 
@@ -59,16 +59,16 @@ Yhdessä tämä kattaa koko pinon:
 | Strategia ja kartoitus | Nitor — ongelman kehystäminen ja oikean käyttötapauksen valinta |
 | Integraatio ja arkkitehtuuri | Nitor — CRM, tiketöinti, puhelun reititys, puhelinliikenne, siirtologiikka |
 | Äänimalli ja ajoympäristö | Omnia Voice — ääninatiivi LLM, striimaava API, TTS |
-| Käyttöönotto ja vaatimustenmukaisuus | Omnia Voice — pilvi, dedikoitu ympäristö tai on-premise. Datan sijainti EU:ssa. |
-| Jatkuva kehitystuki | Nitor — epäkiiltävä työ, joka pitää tuotannon käynnissä |
+| Käyttöönotto ja vaatimustenmukaisuus | Omnia Voice — pilvi, dedikoitu ympäristö tai ajo omassa ympäristössä. Data pysyy EU:ssa. |
+| Jatkuva kehitystuki | Nitor — näkymätön perustyö, joka pitää tuotannon käynnissä |
 
-Yhdistelmä toimii, koska kumpikin omistaa aidon kerroksen. Nitor ei jälleenmyy geneerisiä puhe-API:eja, emmekä me teeskentele tekevämme integraatiokehitystä Finnairin mittakaavassa. Jako on rehellinen, ja juuri niin rakennetaan puhe-AI:ta, joka oikeasti toimii tuotannossa.
+Yhdistelmä toimii, koska kummallakin on selkeä oma vastuualue. Nitor ei jälleenmyy yleiskäyttöisiä puhe-API:eja, emmekä me väitä tekevämme integraatiokehitystä Finnairin mittakaavassa. Jako on rehellinen, ja juuri näin rakennetaan puhe-AI:ta, joka oikeasti toimii tuotannossa.
 
 ## Milloin puhe-AI:ssa on siis järkeä sinulle?
 
-Lyhyt vastauksemme Nitorin linjaa mukaillen: **kun nykyinen puhelinkanavasi on kustannuspaikka, jonka toivoisit katoavan, tai kapasiteettikatto, jonka yli et voi palkata itseäsi.** Tämä koskee useimpia tukilinjoja, useimpia ajanvarausprosesseja, useimpia työajan ulkopuolisia IT-palvelupisteitä ja kasvavaa osaa säännellystä asiakaspalvelusta.
+Lyhyt vastauksemme Nitorin linjaa mukaillen: **kun nykyinen puhelinkanavasi on kustannuspaikka, jonka toivoisit katoavan, tai kapasiteettikatto, jota et saa ratkaistua palkkaamalla lisää väkeä.** Tämä koskee useimpia tukilinjoja, useimpia ajanvarausprosesseja, useimpia työajan ulkopuolisia IT-palvelupisteitä ja kasvavaa osaa säännellystä asiakaspalvelusta.
 
-Siinä on _vähemmän_ järkeä, kun vuorovaikutus on luonteeltaan ensisijaisesti tekstipohjaista, puhelumäärä on vähäinen tai yhden puhelun arvo on liian pieni integraatiotyön perustelemiseksi.
+Siinä on _vähemmän_ järkeä, kun vuorovaikutus on luonteeltaan ensisijaisesti tekstipohjaista, puheluiden määrä on vähäinen tai yhden puhelun arvo on liian pieni, jotta integraatiotyö kannattaisi.
 
 Nitorin artikkeli on kattavampi strateginen lukupaketti. Aloita siitä:
 
@@ -79,11 +79,11 @@ Jos vastaus on "kyllä, meille", autamme mielellämme viemään sen tuotantoon.
 ## Ota yhteyttä
 
 - Kokeile puheagenttidemoa [Omnia Voicen etusivulla](https://omnia-voice.com) — se käyttää samaa infraa kuin tuotantoasiakkaamme.
-- Jos haluat integraation omiin järjestelmiisi rajattuna, ota yhteyttä [Nitoriin](https://www.nitor.com).
+- Kun haluat suunnitella integraation omiin järjestelmiisi, ota yhteyttä [Nitoriin](https://www.nitor.com).
 - Tai [ota suoraan yhteyttä meihin](https://omnia-voice.com/contact), niin kokoamme oikeat ihmiset yhteen.
 
 ## Lisää luettavaa
 
 - Nitor, [_Milloin puhe-AI:ssa on oikeasti järkeä?_](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense) — strateginen perustelu.
 - Omnia Voice, [_Miten puhe-AI muutti 24/7-IT-tuen nopeaksi ja kitkattomaksi kokemukseksi_](/fi/blog/ai-voice-automation-it-support-jira-integration) — miltä "miten" näyttää oikeassa pohjoismaisessa käyttöönotossa.
-- Omnia Voice, [hinnoittelu ja paketit](/fi/pricing) — käytännön talous.
+- Omnia Voice, [hinnoittelu ja paketit](/fi/pricing) — käytännön kustannukset.

@@ -1,28 +1,29 @@
 ---
 title: "Omnia Voice vs OpenAI Realtime"
-metaTitle: "Vaihtoehto OpenAI Realtime API:lle: Omnia Voice vs OpenAI"
-description: "Realtime API on erinomainen ja täysin hostattu. Kaikki tällä sivulla seuraa tästä yhdestä faktasta."
+metaTitle: "OpenAI Realtime API:n vaihtoehto: Omnia Voice vs OpenAI"
+description: "Realtime API on erinomainen ja toimii kokonaan pilvipalveluna. Kaikki tällä sivulla seuraa tästä yhdestä tosiasiasta."
 ---
 
 OpenAI:n Realtime API on vahvaa teknologiaa, ja mallien laatu on juuri sitä, mitä
 odottaisit. Jos haluat prototyypata puhekokemuksen nopeasti, sitä on vaikea
 päihittää.
 
-Se on myös täysin hostattu: heidän infrastruktuurissaan, heidän malleillaan ja
-heidän hinnoillaan. Kaikki erot tällä sivulla seuraavat siitä.
+Se toimii myös kokonaan heidän ylläpitämässään pilvipalvelussa: heidän
+infrastruktuurissaan, heidän malleillaan ja heidän hinnoillaan. Kaikki erot tällä
+sivulla johtuvat siitä.
 
 ## Valitse OpenAI Realtime, jos
 
 - Haluat nopeimman mahdollisen tien ideasta puhuvaan prototyyppiin
 - Mallien laatu on tärkein kriteerisi
 - Olet jo syvällä heidän ekosysteemissään
-- Vain hostattu ratkaisu ei ole sinulle rajoite
+- Pelkkä pilvipalvelu ei ole sinulle rajoite
 
 ## Valitse Omnia, jos
 
 - **Et voi lähettää ääntä yhdysvaltalaiselle kolmannen osapuolen API:lle** —
   sääntelyn, tietosuojavastaavan tai asiakassopimuksen vuoksi
-- **Haluat ajaa ratkaisua itse**, omassa infrastruktuurissasi tai on-premise
+- **Haluat ajaa ratkaisua itse**, omassa infrastruktuurissasi tai omassa konesalissasi
 - Haluat puhelinliikenteen omiin käsiisi etkä integraatiota, jonka kokoat itse
 - Haluat minuuttihinnan, joka ei muutu, kun toimittaja muuttaa hinnoitteluaan
 
@@ -37,25 +38,25 @@ Yhdellä suunnittelupäätöksellä on kaksi arvokasta seurausta:
 **Nopeus.** Ensimmäinen vastaus syntyy noin 250 millisekunnissa, koska käsittely
 alkaa jo soittajan puhuessa eikä vasta valmiin litteroinnin jälkeen.
 
-**Luotettavuus.** Aksentit, erisnimet ja kesken lauseen kieltä vaihtavat
-soittajat säilyvät, koska mikään litterointivaihe ei ensin litistä niitä. Tätä
-50+ kieltä tarkoittaa käytännössä: ei listaa hinnoittelusivulla, vaan
+**Luotettavuus.** Aksentit, erisnimet ja soittajan kesken lauseen vaihtama kieli
+ymmärretään, koska mikään litterointivaihe ei ensin litistä niitä. Tätä yli 50
+kielen tuki tarkoittaa käytännössä: ei listaa hinnoittelusivulla, vaan
 ymmärtämistä kapeakaistaisella puhelinlinjalla keskustelun tahdissa.
 
 ## Agentit, jotka toimivat
 
 Agentti, joka puhuu hyvin muttei voi tehdä mitään, on puhelinvastaaja. Meidän
 agenttimme kutsuvat järjestelmiäsi kesken keskustelun: tunnistetiedot ovat
-salattuina levossa eikä API koskaan palauta niitä, malli ei näe staattisia
-parametreja, read-only-haut suoritetaan ennakoivasti, jotta niistä ei synny
+salattuina tallennettuina eikä API koskaan palauta niitä, malli ei näe
+staattisia parametreja, lukukyselyt ajetaan ennakoivasti, jotta niistä ei synny
 hiljaista odottelua, ja viivästetty toimintamalli hoitaa työn, joka ei ehdi
 valmistua aikakatkaisun sisällä jättämättä soittajaa odottamaan.
 
-## Vain hostattu ratkaisu on rajoite
+## Pelkkä pilvipalvelu on rajoite
 
 Et voi ajaa Realtime API:a omassa ympäristössäsi. Et voi käyttää omia mallejasi.
-Et voi pitää ääntä EU:n sisällä takuuna pelkän konfiguraatiovalinnan sijaan.
-Nämä eivät ole tuotteen puutteita, vaan sitä mitä tuote on.
+Et voi pitää ääntä EU:ssa varmuudella pelkän konfiguraatiovalinnan sijaan. Nämä
+eivät ole tuotteen puutteita, vaan sitä, mitä tuote on.
 
 Monelle tiimille se sopii täysin. Suomalaiselle terveydenhuollon toimijalle,
 pankille tai julkisen sektorin organisaatiolle se päättää keskustelun ennen kuin
@@ -67,18 +68,18 @@ välillä ei muuta integraatiokoodiasi.
 
 Ja ajo omassa ympäristössä on myös irtautumistie, ei pelkkä käyttöönottovalinta.
 Jos meidät ostettaisiin tai muuttaisimme suuntaa, omassa ympäristössään ajava
-asiakas jatkaa toimintaa. **Emme voi jättää sinua tyhjän päälle.** Vain hostattu
-API ei rakenteensa vuoksi voi tarjota tätä.
+asiakas jatkaa toimintaa. **Emme voi jättää sinua tyhjän päälle.** Pelkkänä
+pilvipalveluna tarjottava API ei rakenteensa vuoksi voi tarjota tätä.
 
 ## Puhelinliikenne
 
-Realtime antaa sinulle reaaliaikaisen ääni-API:n. Puhelinlinjalle vieminen on
-sinun työtäsi: operaattori, mediasilta ja liima niiden väliin.
+Realtime antaa sinulle reaaliaikaisen ääni-API:n. Sen vieminen puhelinlinjalle
+on sinun tehtäväsi: operaattori, mediasilta ja liima niiden väliin.
 
 Omnia käsittelee puhelinta ensisijaisena käyttötapauksena. Anna numero, ja
 agentti vastaa siihen. Tai tuo oma operaattorisi — Twilio, Telnyx, Plivo tai SIP
-trunk — ja striimaa WebSocketiin, jonka annamme sinulle. **Puhelinlaskusi pysyy
-sinun omissasi**, omilla hinnoillasi, ilman jälleenmyyntiä.
+trunk — ja välitä ääni WebSocketiin, jonka annamme sinulle. **Puhelinlaskusi
+pysyy omissa käsissäsi**, omilla hinnoillasi, ilman jälleenmyyntiä.
 
 ## Kustannus
 
@@ -86,20 +87,21 @@ sinun omissasi**, omilla hinnoillasi, ilman jälleenmyyntiä.
 | --- | --- |
 | Puheagentit | **0,08 $/minuutti** |
 | Vain litterointi | **0,04 $/minuutti** |
-| Suuret volyymit | **jopa 0,04 $/minuutti** — sovitaan tiimimme kanssa |
+| Suuret volyymit | **alimmillaan 0,04 $/minuutti** — sovitaan tiimimme kanssa |
 
-Yksi ennustettava minuuttihinta keskustelulle. Hostattujen mallien hinnoittelun
-määrittää toimittaja, ja se muuttuu, kun toimittaja niin päättää.
+Yksi ennustettava minuuttihinta keskustelulle. Pilvipalveluna tarjottujen
+mallien hinnoittelun määrittää toimittaja, ja se muuttuu, kun toimittaja niin
+päättää.
 
 Kaksi ensimmäistä hintaa ovat itsepalvelua: rekisteröidy ja aloita. Volyymihinta
 neuvotellaan, eikä se avaudu automaattisesti, joten [ota yhteyttä](/fi/contact), jos
-ajat suuria määriä.
+puheluita on paljon.
 
 ## Missä se toimii
 
 Pilvessä, dedikoidulla GPU-kapasiteetilla tai kokonaan omassa
 infrastruktuurissasi — sama API kaikissa kolmessa, joten siirtyminen ei muuta
-integraatiokoodiasi. EU:n datan sijainti on oletus, ei konfiguraatiovalinta.
+integraatiokoodiasi. Data pysyy EU:ssa oletuksena, ei konfiguraatiovalintana.
 
 Ajo omassa ympäristössä on myös irtautumistie, ei vain käyttöönottovalinta. Jos
 meidät ostettaisiin, tekisimme suunnanmuutoksen tai lopettaisimme palvelun,
@@ -112,7 +114,7 @@ tyhjän päälle.**
 Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa tuotannossa, ja
 kumppanimme toimittavat sitä omille asiakkailleen — Nitor Finnairille, Postille
 ja OP Financial Groupille; Houston Inc. Telialle ja Wärtsilälle. Setera tarjoaa
-taustalla toimivan puhelinliikenteen kerroksen yli viidessäkymmenessä maassa.
+taustalla toimivan puhelinliikennekerroksen yli viidessäkymmenessä maassa.
 
 ## Rinnakkain
 
@@ -120,23 +122,22 @@ taustalla toimivan puhelinliikenteen kerroksen yli viidessäkymmenessä maassa.
 | --- | --- | --- |
 | Ajo omassa ympäristössä | Kyllä | — |
 | Käytä omia mallejasi | Omassa ympäristössä | — |
-| EU:n datan sijainti | Kyllä | — |
-| Puhelinliikenne | Ensisijainen käyttötapaus, tuo omasi | Rakenna itse |
+| Data pysyy EU:ssa | Kyllä | — |
+| Puhelinliikenne | Ensisijainen käyttötapaus, tuo oma operaattorisi | Rakenna itse |
 | Hinnoitteluyksikkö | Minuuttikohtainen, ennustettava | Token- ja äänipohjainen |
 | Kielen vaihtaminen kesken puhelun | Kyllä | Kyllä |
 | Mallien laatu | Vahva | Erinomainen |
 | Aika ensimmäiseen prototyyppiin | Nopea | Nopein |
 
 <Callout type="info">
-  Tarkistettu heidän julkaistua hinnoitteluaan vasten elokuussa 2026. Varmista oikeanpuoleinen sarake
+  Tarkistettu heidän julkaistun hinnoittelunsa perusteella elokuussa 2026. Varmista oikeanpuoleinen sarake
   OpenAI:n ajantasaisesta dokumentaatiosta ennen päätöstä.
 </Callout>
 
 ## Rehellinen yhteenveto
 
-Jos prototypoit eikä hostaus ole rajoite, käytä Realtimea — se on nopeampi ja
-mallit ovat erinomaisia.
+Jos prototypoit eikä pilvipalvelu ole rajoite, käytä Realtimea — se on nopeampi
+ja mallit ovat erinomaisia.
 
 Jos julkaiset ratkaisun, jonka täytyy toimia EU:ssa, omalla laitteistollasi,
-puhelinlinjalla tai kustannuksella, jonka voit viedä ennusteeseen, keskustelu on
-toisenlainen.
+puhelinlinjalla tai ennustettavalla kustannuksella, keskustelu on toisenlainen.

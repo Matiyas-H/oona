@@ -18,6 +18,8 @@ Finnish ones are under `/fi` (`/fi/pricing`). Every page exists in both.
 node scripts/i18n/extract.mjs --check        # updates en.json; lists any visible text not marked for translation
 OPENAI_API_KEY=… node scripts/i18n/translate.mjs           # translates new strings into fi.json
 OPENAI_API_KEY=… node scripts/i18n/translate-content.mjs   # translates new or changed content/ pages
+OPENAI_API_KEY=… node scripts/i18n/review.mjs              # an editor pass: proposes fixes in messages/review.json
+node scripts/i18n/review.mjs --apply                       # after you've read them and deleted the ones you don't want
 ```
 
 Commit `messages/` and `content/fi/` with the change, so the Finnish can be read in the pull request.
@@ -35,4 +37,8 @@ Strings are keyed by their English text.
 
 ## Reviewing
 
-The Finnish was written by gpt-5.5 following `glossary.md`. Before relying on it, a native speaker should read the glossary first (fixing a term there and re-running with `--all` fixes it everywhere), then the pages. The Finnish legal pages say that the English version applies.
+The Finnish was written by gpt-5.5 following `glossary.md`, then put through `review.mjs`: gpt-5.5 as a Finnish editor proposed 465 fixes. Claude Code read each one, rejected or rewrote about 30, and applied the rest. No native speaker has checked them yet. That pass removed the first draft's calques (“salattu levossa”, “suuressa mittakaavassa”), its slang (“briiffata”, “hostata”, “mockata”) and some wrong words, such as “vastaanottaja” for receptionist. The glossary's “Ei …” notes record them.
+
+A native speaker should still read the glossary first, then the pages. To change a term everywhere, fix it in the glossary and run `review.mjs`: it proposes the change wherever the old wording appears. Don't use `--all` for that: it translates everything again from scratch, which throws away the reviewed fixes.
+
+The Finnish legal pages say that the English version applies.

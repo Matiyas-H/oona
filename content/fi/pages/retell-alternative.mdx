@@ -1,21 +1,21 @@
 ---
 title: "Omnia Voice vs Retell"
 metaTitle: "Retell AI -vaihtoehto: Omnia Voice vs Retell"
-description: "Retell on rakennettu contact centereille. Omnia on alusta, jonka päälle rakennat. Oikea valinta riippuu siitä, ostatko tuotetta vai perustaa."
+description: "Retell on rakennettu contact centereille. Omnia on alusta, jonka päälle rakennat. Oikea valinta riippuu siitä, ostatko valmiin tuotteen vai pohjan rakentamiselle."
 ---
 
-Retell asemoituu selvästi puheagenttialustaksi **puhelinpalveluiden contact
+Retell asemoituu selvästi puheagenttialustaksi **puheluihin keskittyville contact
 centereille**, ja se tekee sen hyvin. Jos sinulla on contact center ja haluat
-automatisoida osia siitä, fokus on vahvuus, ei rajoite.
+automatisoida osan sen työstä, tarkka rajaus on vahvuus, ei rajoite.
 
 Omnia on alusta, jonka päälle rakennat. Ero ei ole niinkään kyvykkyyksissä vaan
 siinä, kenen oletetaan kokoavan kokonaisuus.
 
 ## Valitse Retell, jos
 
-- Automatisoit nykyistä contact centeriä ja haluat siihen muotoillun ratkaisun
+- Automatisoit nykyistä contact centeriä ja haluat siihen suunnitellun ratkaisun
 - Haluat työnkulut, koontinäkymät ja agenttien hallinnan valmiina
-- Toimintasi tapahtuu englanniksi
+- Toimintasi on englanninkielistä
 - Ostat mieluummin valmiin tuotteen kuin rakennat perustan päälle
 
 ## Valitse Omnia, jos
@@ -34,8 +34,8 @@ siinä, kenen oletetaan kokoavan kokonaisuus.
 
 Tässä on todellinen valinta.
 
-Retell antaa sinulle contact centeriksi muotoillun tuotteen. Se on aidosti
-nopeampi, jos ongelmasi on contact center -muotoinen.
+Retell antaa sinulle contact centerin tarpeisiin muotoillun kokonaisuuden. Se on
+aidosti nopeampi, jos myös ongelmasi on contact centerin ongelma.
 
 Omnia antaa API:n, SDK:n, työkalut, jotka kutsuvat järjestelmiäsi, ja WebSocketin,
 jonka voit yhdistää mihin tahansa. Se odottaa, että rakennat tuotteen itse. Se on
@@ -57,17 +57,17 @@ jo soittajan puhuessa eikä vasta, kun litterointi on valmis.
 
 **Toimintavarmuus.** Aksentit, erisnimet ja soittajat, jotka vaihtavat kieltä
 kesken lauseen, säilyvät mukana, koska niitä ei ensin litistetä litteroinniksi.
-Tätä 50+ kieltä tarkoittaa käytännössä — ei listaa hinnoittelusivulla, vaan
-ymmärrystä kapeakaistaisella puhelulinjalla keskustelun tahdissa.
+Käytännössä 50+ kieltä ei tarkoita listaa hinnoittelusivulla, vaan ymmärrystä
+kapeakaistaisella puhelinlinjalla keskustelun tahdissa.
 
 ## Agentit, jotka toimivat
 
 Agentti, joka puhuu hyvin mutta ei voi tehdä mitään, on vastaaja. Meidän
-agenttimme kutsuvat järjestelmiäsi kesken keskustelun: tunnistetiedot ovat
-salattuna levossa eikä API koskaan palauta niitä, malli ei koskaan näe staattisia
-parametreja, read-only-haut suoritetaan ennakoivasti, jotta niistä ei synny
-hiljaisuutta linjalle, ja pidempää työtä varten on viivästetty toimintamalli,
-joka ei jätä soittajaa jumiin aikakatkaisun takia.
+agenttimme kutsuvat järjestelmiäsi kesken keskustelun: tunnistetiedot
+tallennetaan salattuina eikä API koskaan palauta niitä, malli ei koskaan näe
+staattisia parametreja, pelkät lukuhaut suoritetaan ennakoivasti, jotta linjalle
+ei synny hiljaisuutta, ja pidempään työhön on malli, jossa työ viimeistellään
+myöhemmin ilman että soittaja jää jumiin aikakatkaisun takia.
 
 ## Kielituki syntyy rakenteesta
 
@@ -80,8 +80,8 @@ etukäteen, ja agentti vaihtaa kieltä kesken puhelun siksi, että soittaja vaih
 — ei siksi, että se olisi konfiguroitu niin.
 
 <Callout type="info">
-  Älä usko tätä suoraan, vaan testaa. Avaa demo ja puhu sille kieltä, jota
-  soittajasi käyttävät.
+  Älä usko tätä suoraan, vaan testaa. Avaa demo ja puhu sille sillä kielellä,
+  jota soittajasi käyttävät.
 </Callout>
 
 ## Kustannus
@@ -98,17 +98,18 @@ Puheentunnistus, päättely ja puhesynteesi yhdessä hinnassa.
 
 Ensimmäiset kaksi hintaa ovat itsepalveluhintoja: rekisteröidy ja aloita.
 Volyymihinta neuvotellaan erikseen eikä avaudu automaattisesti, joten [ota meihin
-yhteyttä](/fi/contact), jos toimit suuressa mittakaavassa.
+yhteyttä](/fi/contact), jos puheluita on paljon.
 
-**Puhelinliikenne on omaasi.** Käytä Twilioa, Telnyxiä, Seteraa tai nykyistä SIP
-trunkia ja maksa niille suoraan. Emme jälleenmyy puhelinlaskuasi emmekä lisää
-siihen katetta.
+**Puhelinliikenne on omissa käsissäsi.** Käytä Twilioa, Telnyxiä, Seteraa tai
+nykyistä SIP trunkia ja maksa niille suoraan. Emme jälleenmyy puhelinliikennettäsi
+emmekä lisää siihen katetta.
 
 ## Missä se toimii
 
 Pilvessä, dedikoidulla GPU-kapasiteetilla tai kokonaan omassa
 infrastruktuurissasi — sama API kaikissa kolmessa, joten siirtyminen ei muuta
-integraatiokoodiasi. Datan sijainti EU:ssa on oletus, ei erillinen asetus.
+integraatiokoodiasi. Data pysyy oletuksena EU:ssa; se ei vaadi erillistä
+asetusta.
 
 Ajo omassa ympäristössä on myös poistumisreitti, ei vain käyttöympäristövalinta.
 Jos meidät ostettaisiin, muuttaisimme suuntaa tai ajaisimme palvelun alas,
@@ -121,8 +122,8 @@ takiamme ilman alustaa.**
 | --- | --- | --- |
 | Suunniteltu | Tuotteen rakentamiseen | Contact centerin automatisointiin |
 | Hinnoittelumalli | Yksi hinta AI:lle | Komponenttikohtainen |
-| Julkaistu hinta | 0,08 $/min kiinteä | ~0,07–0,31 $/min koottuna |
-| Puhelinliikenne | Oma valinta, ei katetta | Oma valinta |
+| Julkaistu hinta | Kiinteä 0,08 $/min | ~0,07–0,31 $/min komponenteista koottuna |
+| Puhelinliikenne | Tuo oma, ei katetta | Tuo oma |
 | Keskustelukielet | 50+, vahva pohjoismaisissa kielissä ja espanjassa | Ensisijaisesti englanti |
 | Kielen vaihto kesken puhelun | Kyllä | — |
 | Ajo omassa ympäristössä | Kyllä | — |

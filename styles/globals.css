@@ -74,6 +74,13 @@
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
+  /* Finnish compounds ("vastaanottovirkailija") can be wider than a phone
+     screen at heading sizes: hyphenate them, and break one that still
+     doesn't fit rather than let it run off the edge. */
+  :lang(fi) :is(h1, h2, h3) {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
 }
 
 .text-gradient_indigo-purple {

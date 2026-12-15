@@ -47,3 +47,4 @@ next-env.d.ts
 .env
 # i18n: which file each string comes from (scripts/i18n/extract.mjs), rebuilt on every run
 /messages/.sources.json
+/messages/review.json
