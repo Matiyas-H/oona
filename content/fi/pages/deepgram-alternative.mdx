@@ -1,5 +1,5 @@
 ---
-title: "Omnia Voice vai Deepgram?"
+title: "Omnia Voice vs Deepgram"
 metaTitle: "Vaihtoehto Deepgramille: vertailussa Omnia Voice ja Deepgram"
 description: "Deepgram on vakiintunut puheteknologia-alusta, jolla on omat puheagentit. Omnia eroaa Deepgramista arkkitehtuurin, datan sijainnin ja käyttöympäristövaihtoehtojen osalta."
 ---
@@ -26,7 +26,7 @@ Seuraavaksi vertaamme kaikkea muuta.
 
 ---
 
-## Miten Omnia ja Deepgram eroavat toisistaan?
+## Missä ero oikeasti on
 
 Molempien palvelujen agentit vastaavat puheluihin ja keskustelevat soittajan kanssa. Hankintapäätöksen kannalta olennaisia eroja on vähemmän kuin ominaisuuslistasta voisi päätellä. Kaikki kolme liittyvät palvelujen perusratkaisuihin, eivät yksittäisiin ominaisuusparannuksiin.
 
@@ -44,17 +44,17 @@ Omnia välittää äänen suoraan päättelykerrokseen ilman erillistä puheentu
 
 **Puheen ymmärtäminen.** Agentti ymmärtää eri aksentteja ja tunnistaa erisnimiä. Se pysyy mukana, vaikka soittaja vaihtaisi kieltä kesken lauseen, sillä erillinen puheentunnistusvaihe ei karsi puheesta tietoa. Yli 50 kielen tuki ei siis tarkoita vain listaa hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisellakin puhelinlinjalla normaalissa keskustelutahdissa.
 
-## Agentit hoitavat tehtäviä puhelun aikana
+## Agentit, jotka tekevät muutakin kuin puhuvat
 
 Jos agentti osaa vain puhua, se on käytännössä vastaaja. Omnian agentit käyttävät järjestelmiäsi kesken keskustelun. Niihin kirjautumiseen tarvittavat tunnistetiedot ovat salattuina tallennettuina, eikä API koskaan palauta niitä. Kiinteät parametrit eivät koskaan näy mallille. Haut, jotka vain lukevat tietoja, käynnistetään ennakkoon, jotta puheluun ei tule hiljaisia taukoja. Jos tehtävä ei ehdi valmistua ennen aikakatkaisua, sen käsittelyä voidaan jatkaa myöhemmin jättämättä soittajaa turhaan odottamaan.
 
-## Kielituen laatu
+## Kielituen syvyys
 
 Molemmat palvelut tukevat monia kieliä, mutta kielituen laatu vaihtelee kielen mukaan.
 
 Omnia on kehitetty toimimaan hyvin paitsi englanniksi ja espanjaksi myös suomeksi, ruotsiksi, norjaksi ja tanskaksi. Jos puheaineistosi on suomeksi, testaa sitä suoraan palveluissa. Tuettujen kielten määrä kertoo kattavuudesta, ei laadusta.
 
-## Kustannukset
+## Hinta
 
 | | |
 | --- | --- |
@@ -66,13 +66,13 @@ Laskutamme yhdellä minuuttihinnalla. **Käytät omaa puhelinratkaisuasi.** Emme
 
 Kahdella ensimmäisellä hinnalla pääset alkuun heti, kun rekisteröidyt. Suurten puhelumäärien hinta ei tule käyttöön automaattisesti, vaan siitä sovitaan erikseen. Jos puheluita on paljon, [ota yhteyttä](/fi/contact).
 
-## Missä Omnia toimii?
+## Missä se toimii
 
 Voit käyttää Omniaa pilvessä, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi. Kaikissa kolmessa vaihtoehdossa on sama API, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodia. Data säilytetään oletuksena EU:ssa ilman erillistä aluevalintaa.
 
 Ajo omassa ympäristössä ei ole vain käyttöönottovalinta: sen ansiosta voit jatkaa palvelun käyttöä meistä riippumatta. Vaikka Omnia ostettaisiin, vaihtaisimme suuntaa tai lopettaisimme palvelun, voit jatkaa sen käyttöä omassa ympäristössäsi. **Emme voi jättää sinua ilman toimivaa palvelua.**
 
-## Vertailu yhdellä silmäyksellä
+## Rinnakkain
 
 | | Omnia Voice | Deepgram |
 | --- | --- | --- |
