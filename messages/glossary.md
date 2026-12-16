@@ -114,7 +114,7 @@ The terms and style every Finnish translation on the site follows (scripts/i18n/
 | retention | säilytysaika | Datan säilytys. |
 | audit log | auditointiloki | Enterprise- ja tietoturvatermi. |
 | secure capture | suojattu tiedonkeruu | Leipätekstissä esimerkiksi arkaluonteisten tietojen kerääminen suojatusti puhelun aikana, jos lähde kuvaa tätä toimintoa. |
-| masked | maskattu | Näytetään vain osittain. |
+| masked | peitetty | Näytetään vain osittain, esim. peitetty esikatselu. Ei maskattu. |
 | encrypted at rest and in transit | salattu tallennettuna ja siirron aikana | Ei “levossa”: se on sanatarkka käännös englannista. |
 | voice AI | puhetekoäly | Käytä, kun tarvitaan suomenkielinen kategorianimi. Leipätekstissä kerro mieluummin, mitä tekoäly tekee. Puhe-AI käy lyhyenä teknisenä kategorianimenä, mutta ei ole oletus ostajatekstissä. |
 | at scale | suurilla puhelumäärillä; laajassa käytössä | Käytä suurilla puhelumäärillä, kun puheluita on paljon, tai laajassa käytössä, kun kyse on käytön laajuudesta. Suuressa mittakaavassa käy, kun kyse on toiminnan tai käyttöönoton laajuudesta. |

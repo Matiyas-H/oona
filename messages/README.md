@@ -43,7 +43,9 @@ The scripts use gpt-6.2-sol (set `I18N_MODEL` to use another model). The Finnish
 1. gpt-5.5 proposed 465 fixes. That pass removed calques, slang and wrong words such as “vastaanottaja” for receptionist.
 2. gpt-6.2-sol first revised the glossary. It found some of the first pass's bans too strict and preferred everyday terms (“siirto välipuhelulla”, “soittokampanja”, “puhetekoäly”). It then proposed 984 rewrites aimed at Finnish that reads as if it were written in Finnish. `--verify` flagged 381 of them. Most flags were the checker being very literal. About 60 were real: wrong words (“tilinumero” for account number), claims made stronger or weaker than the English, and the legal pages drifting from the English meaning.
 
-Claude Code read the proposals in both passes, rejected or rewrote the bad ones and applied the rest. No native speaker has checked them yet.
+Claude Code read the proposals in both passes, rejected or rewrote the bad ones and applied the rest.
+
+After that, Claude Code rewrote about 270 strings by hand as Finnish copy rather than translation: the homepage, pricing, contact, and the product and use-case pages. Those strings are shorter and plainer than the model output; when `review.mjs` proposes changes to them, prefer keeping the hand-written version unless the proposal fixes a real error. No native speaker has checked any of it yet.
 
 A native speaker should still read the glossary first, then the pages. To change a term everywhere, fix it in the glossary and run `review.mjs`: it proposes the change wherever the old wording appears. Don't use `--all` for that: it translates everything again from scratch, which throws away the reviewed fixes.
 
