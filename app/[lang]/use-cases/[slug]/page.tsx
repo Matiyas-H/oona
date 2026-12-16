@@ -39,8 +39,8 @@ export default async function UseCasePage({ params }: PageProps) {
       <JsonLd data={[faqPage(u.faq)]} />
       <DetailArticle
         page={u}
-        section={{ href: href("/use-cases"), label: t("Use cases") }}
-        more={<UseCaseLinks current={found.slug} title={t("More use cases")} />}
+        section={{ href: href("/use-cases"), label: t("common.useCases") }}
+        more={<UseCaseLinks current={found.slug} title={t("pages.useCases.detail.moreUseCases")} />}
       />
     </>
   );

@@ -6,19 +6,19 @@ export const marketingConfig: MarketingConfig = {
       // Documentation lives on its own Mintlify-hosted subdomain, so this is an
       // absolute URL rather than a route. next/link handles that fine; the
       // active-segment check in main-nav simply never matches, which is correct.
-      title: "Docs",
+      title: "common.docs",
       href: "https://guide.omnia-voice.com",
     },
     {
-      title: "Pricing",
+      title: "common.pricing",
       href: "/pricing",
     },
     {
-      title: "Partners",
+      title: "common.partners",
       href: "/partners",
     },
     {
-      title: "Blog",
+      title: "common.blog",
       href: "/blog",
     },
   ],

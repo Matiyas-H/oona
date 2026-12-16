@@ -68,14 +68,14 @@ export function softwareApplication(): Thing {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "A platform for building voice AI agents that answer and make phone calls, call your own systems during the conversation, and speak 50+ languages.",
+      "structuredData.aPlatformForBuildingVoice",
     featureList: [
-      "Voice agents for inbound and outbound phone calls and the web",
-      "Calls your APIs and MCP servers during a call",
-      "50+ languages, detected automatically during a call",
-      "Transfers to a person when needed",
-      "Outbound campaigns of up to 1,000 people",
-      "Speech-to-text on its own, streaming or batch",
+      "structuredData.voiceAgentsForInboundAnd",
+      "structuredData.callsYourApisAndMcp",
+      "structuredData.n50LanguagesDetectedAutomaticallyDuring",
+      "structuredData.transfersToAPersonWhen",
+      "structuredData.outboundCampaignsOfUpTo",
+      "structuredData.speechToTextOnIts",
     ],
     publisher: { "@id": organizationId },
     offers: {

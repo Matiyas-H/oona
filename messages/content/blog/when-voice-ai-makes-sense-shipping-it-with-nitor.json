@@ -1,0 +1,154 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "When Voice AI Actually Makes Sense — and How We Ship It With Nitor",
+      "fi": "Milloin puhetekoälyssä on oikeasti järkeä – ja miten viemme sen tuotantoon Nitorin kanssa"
+    },
+    "description": {
+      "en": "Nitor's article on when voice AI makes sense lays out the strategic case. Here's the companion view from the infrastructure side — what we at Omnia Voice are building underneath, and how the Omnia + Nitor partnership turns that decision into production.",
+      "fi": "Nitorin artikkeli kertoo, milloin puhetekoäly kannattaa ottaa käyttöön. Me Omnia Voicessa kerromme, millaista tekniikkaa rakennamme sen taustalle ja miten viemme ratkaisun Nitorin kanssa tuotantoon."
+    },
+    "metaTitle": {
+      "en": "When Voice AI Makes Sense, and How We Ship It with Nitor",
+      "fi": "Milloin puhetekoälyssä on järkeä ja miten viemme sen tuotantoon Nitorin kanssa"
+    },
+    "metaDescription": {
+      "en": "Nitor lays out when voice AI makes sense. Here is the companion view from Omnia Voice: what we build underneath, and how we ship it with Nitor.",
+      "fi": "Nitor kertoo, milloin puhetekoälyssä on järkeä. Me Omnia Voicessa kerromme, mitä rakennamme sen taustalle ja miten viemme ratkaisun Nitorin kanssa tuotantoon."
+    }
+  },
+  "blocks": [
+    {
+      "en": "Our partner [Nitor](https://www.nitor.com) recently published a clear, no-hype piece on a question every technology leader eventually asks: **[When does voice AI actually make sense?](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)**",
+      "fi": "Kumppanimme [Nitor](https://www.nitor.com) julkaisi hiljattain kirjoituksen, joka vastaa selkeästi ja turhia hehkuttamatta kysymykseen, jonka jokainen teknologiajohtaja ennemmin tai myöhemmin esittää: **[Milloin puhetekoälyssä on oikeasti järkeä?](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)**"
+    },
+    {
+      "en": "It's worth reading in full. The short version: voice isn't always the right interface — but when the alternative is a queue, a keypad menu, or a form nobody fills out, a well-built voice layer changes the economics of the interaction.",
+      "fi": "Artikkeli kannattaa lukea kokonaan. Lyhyesti: puhe ei sovi joka tilanteeseen. Kun vaihtoehtona kuitenkin on jonottaminen, näppäinvalikko tai lomake, jota kukaan ei täytä, hyvin toteutettu puheratkaisu muuttaa asioinnin kustannuksia."
+    },
+    {
+      "en": "We agree. And because Nitor builds on Omnia Voice inside real production systems for clients like Finnair, DNA, OP Financial Group, and Kesko, we see the other side of that decision — what it takes to actually ship it once the strategy is clear.",
+      "fi": "Olemme samaa mieltä. Nitor hyödyntää Omnia Voicea muun muassa Finnairin, DNA:n, OP Financial Groupin ja Keskon tuotantojärjestelmissä. Siksi näemme käytännössä, mitä ratkaisun vieminen tuotantoon vaatii, kun strategia on selvä."
+    },
+    {
+      "en": "This post is the companion view. Nitor covers _when_. We'll cover _how_.",
+      "fi": "Nitor kertoo, _milloin_ puhetekoäly kannattaa ottaa käyttöön. Tässä kirjoituksessa kerromme, _miten_ se tehdään."
+    },
+    {
+      "en": "## The strategic layer: what Nitor gets right",
+      "fi": "## Strategia: missä Nitor osuu oikeaan"
+    },
+    {
+      "en": "Read Nitor's article for the full argument, but three points stand out.",
+      "fi": "Nitor perustelee näkemyksensä artikkelissaan. Tässä kolme keskeistä nostoa."
+    },
+    {
+      "en": "**Voice AI is not an interface redesign. It's an operational redesign.** The ROI shows up in call-deflection, 24/7 coverage, language coverage, and the shift from \"someone has to pick up\" to \"every call gets answered, instantly.\" That's not UX polish — it's capacity.",
+      "fi": "**Puhetekoäly ei uudista käyttöliittymää vaan toimintaa.** Investoinnin tuotto näkyy siinä, että henkilöstölle ohjautuu vähemmän puheluja ja palvelua saa ympäri vuorokauden useammalla kielellä. Enää ei tarvitse miettiä, kuka ehtii vastata: jokaiseen puheluun vastataan heti. Kyse ei ole käyttöliittymän hiomisesta vaan palvelukapasiteetista."
+    },
+    {
+      "en": "**It has to solve a real problem.** Voice for the sake of voice produces demos, not outcomes. The good use cases cluster around customer service, IT support, appointment booking, and regulated workflows where voice is the default channel whether you like it or not.",
+      "fi": "**Puhetekoälyn pitää ratkaista aito ongelma.** Jos puhetta käytetään vain puheen vuoksi, tuloksena on demoja, ei hyötyjä. Hyviä käyttötapauksia löytyy asiakaspalvelusta, IT-tuesta, ajanvarauksesta ja säännellyistä prosesseista, joissa asioidaan ensisijaisesti puhumalla, halusit tai et."
+    },
+    {
+      "en": "**Integration is the hard part.** A voice agent that can't read your CRM, create a ticket, or hand off to a human is a gimmick. The work isn't the voice — it's the plumbing behind the voice.",
+      "fi": "**Integraatio on vaikein osa.** Puheagentti jää pelkäksi tempuksi, jos se ei pysty hakemaan tietoja CRM:stä, luomaan tikettiä tai siirtämään puhelua ihmiselle. Varsinainen työ ei ole puheen tuottamisessa vaan siinä, että puheagentti saadaan toimimaan muiden järjestelmien kanssa."
+    },
+    {
+      "en": "That framing is correct. And it's also a useful lens for talking about the architecture underneath.",
+      "fi": "Olemme tästä samaa mieltä. Samat periaatteet auttavat ymmärtämään, miksi olemme rakentaneet alustamme näin."
+    },
+    {
+      "en": "## The infrastructure layer: what changes when the stack is audio-native",
+      "fi": "## Arkkitehtuuri: mikä muuttuu, kun malli käsittelee ääntä suoraan"
+    },
+    {
+      "en": "Most voice AI today is assembled from three separate systems: a speech-to-text model, a language model, and a text-to-speech model, chained together. Each handoff costs latency and loses information — tone, hesitation, overlap, pacing — that is part of how humans actually talk.",
+      "fi": "Useimmissa puhetekoälyratkaisuissa on kolme peräkkäistä vaihetta, joista jokaisella on oma mallinsa: puheentunnistus, kielimalli ja puhesynteesi. Jokainen siirtymä mallista toiseen lisää viivettä. Samalla katoaa keskustelulle olennaista tietoa, kuten tietoa äänensävystä, epäröinnistä, päällekkäisestä puheesta ja puheen rytmistä."
+    },
+    {
+      "en": "Omnia Voice is built differently. Audio connects directly to the language model through a multimodal projection layer, with GPU-optimized TTS integrated into the same stack. No separate transcription step.",
+      "fi": "Omnia Voice toimii toisin. Ääni välitetään multimodaalisen projektiokerroksen kautta suoraan kielimallille, ja GPU-optimoitu TTS toimii osana samaa järjestelmää. Erillistä litterointivaihetta ei tarvita."
+    },
+    {
+      "en": "What that means in practice:",
+      "fi": "Käytännössä tämä tarkoittaa:"
+    },
+    {
+      "en": "- **~250 ms first response**, versus 500–1000 ms for typical cascade architectures. That's the difference between a conversation and a walkie-talkie exchange.\n- **Processing starts while the user is still speaking** — because the model is reading the audio, not waiting for a finished transcript.\n- **50+ languages**, with strong performance across English and Nordic languages, and seamless mid-conversation switching.\n- **Same API across cloud, dedicated, and self-hosted deployments.** No code changes to migrate from our cloud to your cloud to on-premise.",
+      "fi": "- **Ensimmäinen vastaus noin 250 ms:ssa**, kun tyypillisessä kaskadissa siihen kuluu 500–1 000 ms. Ero tuntuu siinä, eteneekö keskustelu luontevasti vai pitääkö omaa vuoroa odottaa kuin radiopuhelimessa.\n- **Käsittely alkaa jo käyttäjän puhuessa**, sillä malli käsittelee ääntä suoraan eikä odota valmista litterointia.\n- **Yli 50 kieltä.** Malli toimii hyvin englanniksi ja Pohjoismaiden kielillä. Kieltä voi vaihtaa kesken keskustelun saumattomasti.\n- **Sama API pilvessä, asiakkaalle varatussa käyttöympäristössä ja omassa ympäristössä.** Kun siirryt Omnian pilvestä omaan pilveesi tai omille palvelimillesi, koodia ei tarvitse muuttaa."
+    },
+    {
+      "en": "Those aren't marketing numbers. They are the numbers that decide whether a voice agent feels human or feels like IVR-with-extra-steps. Nitor's article is right that voice AI only works when it _feels_ right — and latency is usually where that feeling lives or dies.",
+      "fi": "Nämä eivät ole markkinointilukuja. Ne ratkaisevat, tuntuuko puheagentin kanssa juttelu keskustelulta ihmisen kanssa vai entistä mutkikkaammalta puhelinvalikolta. Nitor on oikeassa: puhetekoäly toimii vain, jos keskustelu _tuntuu_ luontevalta. Yleensä juuri viive ratkaisee sen."
+    },
+    {
+      "en": "## The delivery layer: what the Omnia + Nitor partnership actually does",
+      "fi": "## Käyttöönotto: miten Omnia ja Nitor vievät ratkaisun tuotantoon"
+    },
+    {
+      "en": "This is where the two articles fit together.",
+      "fi": "Tässä kohtaa Nitorin kuvaama strategia kohtaa käytännön toteutuksen."
+    },
+    {
+      "en": "Nitor is a 300-person digital engineering company based in Helsinki and Tampere. They do the architecture, integration, and long-term engineering support that turns a capability into a running service inside real enterprise environments. They know what a production Nordic deployment actually looks like — the security review, the data residency rules, the call-routing rules, the handoff to a human operator at 2 AM.",
+      "fi": "Nitor on Helsingissä ja Tampereella toimiva 300 henkilön digitaalisen suunnittelun ja ohjelmistokehityksen yritys. Nitor suunnittelee arkkitehtuurin, toteuttaa integraatiot ja tarjoaa pitkäjänteistä kehitystukea, jotta tekninen ratkaisu toimii palveluna suuryritysten omissa järjestelmissä. Nitor tietää, mitä tuotantokäyttöönotto Pohjoismaissa käytännössä vaatii: tietoturva-arvioinnin, datan sijaintia koskevien sääntöjen noudattamisen, puhelujen reitityssäännöt ja sen, että puhelu voidaan siirtää ihmiselle kello 2 aamuyöllä."
+    },
+    {
+      "en": "Omnia Voice provides the speech layer: the audio-native model, the streaming API, the voice agents, and the self-host option for workloads that can't leave a regulated perimeter. EU data residency is the default. Self-hosting is a real option, not a sales slide.",
+      "fi": "Omnia Voice tarjoaa puheteknologian: suoraan ääntä käsittelevän mallin, suoratoistoa tukevan API:n ja puheagentit. Voit ajaa palvelua omassa ympäristössäsi, jos käsittelyn on tapahduttava säännellyn ympäristön sisällä. Oletuksena datan sijainti on EU:ssa. Ajo omassa ympäristössä on todellinen vaihtoehto, ei vain kohta myyntiesityksessä."
+    },
+    {
+      "en": "Together that covers the full stack:",
+      "fi": "Yhdessä katamme kaikki osa-alueet strategiasta tuotannon ylläpitoon:"
+    },
+    {
+      "en": "| Layer | Responsibility |\n| --- | --- |\n| Strategy and discovery | Nitor — framing the problem, picking the right use case |\n| Integration and architecture | Nitor — CRM, ticketing, call routing, telephony, hand-off logic |\n| Voice model and runtime | Omnia Voice — audio-native LLM, streaming API, TTS |\n| Deployment and compliance | Omnia Voice — cloud, dedicated, or on-premise. EU data residency. |\n| Ongoing engineering support | Nitor — the unglamorous work that keeps production running |",
+      "fi": "| Osa-alue | Vastuu |\n| --- | --- |\n| Strategia ja kartoitus | Nitor – ongelman määrittely ja sopivan käyttötapauksen valinta |\n| Integraatio ja arkkitehtuuri | Nitor – CRM, tiketöinti, puhelujen reititys, puhelinratkaisut ja puhelujen siirtologiikka |\n| Äänimalli ja ajoympäristö | Omnia Voice – suoraan ääntä käsittelevä LLM, suoratoistoa tukeva API ja TTS |\n| Käyttöönotto ja vaatimustenmukaisuus | Omnia Voice – pilvi, asiakkaalle varattu käyttöympäristö tai ajo omilla palvelimilla. Datan sijainti: EU. |\n| Jatkuva kehitystuki | Nitor – näkymätön perustyö, joka pitää tuotannon käynnissä |"
+    },
+    {
+      "en": "The reason this combination works is that each side owns a real layer. Nitor does not resell generic voice APIs, and we don't pretend to do integration engineering at Finnair scale. The split is honest, and it is how you ship voice AI that actually runs.",
+      "fi": "Yhteistyö toimii, koska kumpikin vastaa omasta osa-alueestaan. Nitor ei jälleenmyy yleiskäyttöisiä puherajapintoja, emmekä me väitä toteuttavamme Finnairin kaltaisen yrityksen tarvitsemia integraatioita. Työnjako vastaa kummankin osaamista. Näin puhetekoäly saadaan toimimaan myös tuotannossa."
+    },
+    {
+      "en": "## So: when does voice AI make sense for you?",
+      "fi": "## Milloin sinun kannattaa ottaa puhetekoäly käyttöön?"
+    },
+    {
+      "en": "Our short answer, aligned with Nitor's: **when your current phone channel is a cost center you wish would disappear, or a capacity ceiling you can't hire your way past.** That's most support lines, most booking flows, most after-hours IT desks, and an increasing share of regulated customer service.",
+      "fi": "Olemme Nitorin kanssa samoilla linjoilla: **kun nykyisestä puhelinpalvelustasi syntyy kustannuksia, joista haluaisit eroon, tai kun sen kapasiteetti ei riitä eikä lisäväen palkkaaminen ratkaise ongelmaa.** Näin on useimmissa tukipuhelimissa, ajanvarauksissa ja työajan ulkopuolella toimivissa IT-tukipalveluissa sekä yhä useammin säännellyssä asiakaspalvelussa."
+    },
+    {
+      "en": "It makes _less_ sense when the interaction is naturally text-first, when the caller volume is trivial, or when the value per call is too low to justify the integration work.",
+      "fi": "Puhetekoälystä on _vähemmän_ hyötyä, jos asia hoituu luontevimmin tekstillä, puheluja tulee hyvin vähän tai yksittäisen puhelun arvo ei riitä perustelemaan integraatiotyötä."
+    },
+    {
+      "en": "Nitor's article is the more complete strategic read. Start there:",
+      "fi": "Nitorin artikkeli käsittelee strategiaa kattavammin. Aloita siitä:"
+    },
+    {
+      "en": "[**When does voice AI actually make sense? — Nitor**](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)",
+      "fi": "[**Milloin puhetekoälyssä on oikeasti järkeä? – Nitor**](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)"
+    },
+    {
+      "en": "If the answer is \"yes, for us,\" we'd like to help you ship it.",
+      "fi": "Jos puhetekoäly sopii yrityksellesi, autamme mielellämme viemään ratkaisun tuotantoon."
+    },
+    {
+      "en": "## Talk to us",
+      "fi": "## Ota yhteyttä"
+    },
+    {
+      "en": "- Try the voice agent demo on the [Omnia Voice homepage](https://omnia-voice.com) — it's running the same infrastructure production customers use.\n- For an integration scoped to your systems, talk to [Nitor](https://www.nitor.com).\n- Or [contact us directly](https://omnia-voice.com/contact) and we'll pull the right people in together.",
+      "fi": "- Kokeile puheagenttia [Omnia Voicen etusivulla](https://omnia-voice.com). Demo käyttää samaa infrastruktuuria kuin asiakkaidemme tuotantopalvelut.\n- Jos tarvitset järjestelmiisi sopivan integraation, ota yhteyttä [Nitoriin](https://www.nitor.com).\n- Voit myös [ottaa suoraan yhteyttä meihin](https://omnia-voice.com/contact), niin pyydämme tarvittavat asiantuntijat mukaan."
+    },
+    {
+      "en": "## Further reading",
+      "fi": "## Lisää luettavaa"
+    },
+    {
+      "en": "- Nitor, [_When does voice AI actually make sense?_](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense) — the strategic case.\n- Omnia Voice, [_How Voice AI Transformed 24/7 IT Support Into a Fast, Frictionless Experience_](/blog/ai-voice-automation-it-support-jira-integration) — what the \"how\" looks like in a real Nordic deployment.\n- Omnia Voice, [pricing and plans](/pricing) — the practical economics.",
+      "fi": "- Nitor, [_Milloin puhetekoälyssä on oikeasti järkeä?_](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense) – strateginen perustelu.\n- Omnia Voice, [_Näin puhetekoäly nopeutti ja sujuvoitti ympärivuorokautista IT-tukea_](/fi/blog/ai-voice-automation-it-support-jira-integration) – esimerkki siitä, miten ratkaisu vietiin tuotantoon Pohjoismaissa.\n- Omnia Voice, [hinnoittelu ja paketit](/fi/pricing) – mitä käyttö maksaa."
+    }
+  ]
+}

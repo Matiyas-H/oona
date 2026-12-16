@@ -13,9 +13,9 @@ import { faqPage, softwareApplication } from "@/lib/structured-data";
 export function generateMetadata() {
   return pageMetadata({
     path: "/pricing",
-    title: "Voice AI Pricing: Plans from $0/month",
+    title: "pages.pricing.voiceAiPricingPlansFrom",
     description:
-      "Start free, then from $9/month. Every plan includes the same API, EU data residency and documentation, with 17% off yearly billing. Enterprise on request.",
+      "pages.pricing.startFreeThenFrom9",
   });
 }
 
@@ -31,22 +31,22 @@ export default async function PricingPage() {
         <div className={`${frame} grid md:grid-cols-[minmax(0,1fr)_auto]`}>
           <div className="px-5 py-12 md:px-10 md:py-16">
             <h2 className="font-heading text-[2rem] leading-[1.05] md:text-[2.75rem]">
-              {t("Need a custom solution?")}
+              {t("pages.pricing.needACustomSolution")}
             </h2>
             <p className="mt-4 max-w-[52ch] text-lg text-[color:var(--ov-muted)]">
-              {t("Get in touch for volume discounts, custom integrations, or enterprise requirements.")}
+              {t("pages.pricing.getInTouchForVolume")}
             </p>
           </div>
           <Link
             href={href("/contact")}
             className="flex items-center justify-center border-t border-[color:var(--ov-line)] px-12 py-6 font-medium text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[color:var(--ov-accent)] md:border-l md:border-t-0"
           >
-            {t("Contact sales")}
+            {t("common.contactSales")}
           </Link>
         </div>
       </section>
 
-      <Faq items={faq} title={t("Pricing questions.")} lunaControlled={false} />
+      <Faq items={faq} title={t("pages.pricing.pricingQuestions")} lunaControlled={false} />
     </>
   );
 }

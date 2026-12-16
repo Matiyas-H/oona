@@ -39,8 +39,8 @@ export default async function ProductPage({ params }: PageProps) {
       <JsonLd data={[faqPage(p.faq)]} />
       <DetailArticle
         page={p}
-        section={{ href: href("/product"), label: t("Product / {group}", { group: p.group }) }}
-        more={<ProductLinks current={`/product/${found.slug}`} title={t("More of the platform")} />}
+        section={{ href: href("/product"), label: t("pages.product.detail.product", { group: p.group }) }}
+        more={<ProductLinks current={`/product/${found.slug}`} title={t("pages.product.detail.moreOfThePlatform")} />}
       />
     </>
   );

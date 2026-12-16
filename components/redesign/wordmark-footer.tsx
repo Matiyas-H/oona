@@ -8,12 +8,12 @@ import { ThemeSwitcher } from "./theme-switcher";
 
 // Omnia Meet, our meeting assistant, joins the company links. footerLinks
 // carries the Compare column (config/comparisons.ts).
-const meet = { title: "Omnia Meet", href: "https://meet.omnia-voice.com" };
+const meet = { title: "wordmarkFooter.omniaMeet", href: "https://meet.omnia-voice.com" };
 
 const columns = [
   ...footerLinks.map((s) => ({
     title: s.title,
-    items: s.title === "Company" ? [...(s.items ?? []), meet] : (s.items ?? []),
+    items: s.title === "common.company" ? [...(s.items ?? []), meet] : (s.items ?? []),
   })),
 ];
 
@@ -44,12 +44,12 @@ export async function WordmarkFooter() {
 
       <div className="flex flex-col gap-6 border-y border-[color:var(--ov-line)] px-5 py-10 md:flex-row md:items-end md:justify-between md:px-10">
         <p className="font-heading text-3xl md:text-4xl">
-          {t("Where silence meets speech.")}
+          {t("wordmarkFooter.whereSilenceMeetsSpeech")}
         </p>
         <div className="text-sm leading-relaxed text-[color:var(--ov-muted)] md:text-right">
           <p className="text-[color:var(--ov-text)]">Omnia Voice Oy</p>
-          <p>{t("Business ID 3468022-7")}</p>
-          <p>{t("Helsinki, Finland")}</p>
+          <p>{t("wordmarkFooter.businessId34680227")}</p>
+          <p>{t("wordmarkFooter.helsinkiFinland")}</p>
         </div>
       </div>
 
@@ -59,7 +59,7 @@ export async function WordmarkFooter() {
           <ThemeSwitcher />
           <LanguageSwitch className={linkClass} />
           <Link href={href("/cookies")} className={linkClass}>
-            {t("Cookie settings")}
+            {t("wordmarkFooter.cookieSettings")}
           </Link>
         </div>
       </div>

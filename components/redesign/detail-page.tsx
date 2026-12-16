@@ -55,17 +55,17 @@ export async function DetailArticle({
           <p className={`mt-6 max-w-[60ch] text-lg leading-relaxed md:text-xl ${muted}`}>{u.intro}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href={REGISTER} className={btnPrimary}>
-              {t("Get started for free")}
+              {t("common.getStartedForFree")}
             </Link>
             <Link href={href("/contact")} className={btnSecondary}>
-              {t("Talk to sales")}
+              {t("common.talkToSales")}
             </Link>
           </div>
         </div>
       </header>
 
-      <Band label={t("What it does")}>
-        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>{t("What it does")}</h2>
+      <Band label={t("detailPage.whatItDoes")}>
+        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>{t("detailPage.whatItDoes")}</h2>
         <ul className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] md:grid-cols-2">
           {u.does.map(({ icon, title, body }) => {
             const Icon = detailIcons[icon];
@@ -82,8 +82,8 @@ export async function DetailArticle({
         </ul>
       </Band>
 
-      <Band label={t("How to set it up")}>
-        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>{t("How to set it up")}</h2>
+      <Band label={t("detailPage.howToSetItUp")}>
+        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>{t("detailPage.howToSetItUp")}</h2>
         <ol className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] md:grid-cols-3">
           {u.steps.map((s, i) => (
             <li key={s.title} className={cell}>
@@ -95,10 +95,10 @@ export async function DetailArticle({
         </ol>
       </Band>
 
-      <Band label={t("Questions and documentation")}>
+      <Band label={t("detailPage.questionsAndDocumentation")}>
         <div className="grid gap-px bg-[color:var(--ov-line)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className={cell}>
-            <h2 className={sectionTitle}>{t("Questions")}</h2>
+            <h2 className={sectionTitle}>{t("detailPage.questions")}</h2>
             <div className="mt-8 divide-y divide-[color:var(--ov-line)] border-y border-[color:var(--ov-line)]">
               {u.faq.map((f) => (
                 <details key={f.question} className="group">
@@ -115,7 +115,7 @@ export async function DetailArticle({
             </div>
           </div>
           <div className={cell}>
-            <h2 className="text-lg">{t("In the guide")}</h2>
+            <h2 className="text-lg">{t("detailPage.inTheGuide")}</h2>
             <ul className="mt-6 divide-y divide-[color:var(--ov-line)] border-y border-[color:var(--ov-line)]">
               {u.docs.map((d) => (
                 <li key={d.href}>
@@ -136,18 +136,18 @@ export async function DetailArticle({
         </div>
       </Band>
 
-      <Band label={t("Get started")}>
+      <Band label={t("common.getStarted")}>
         <div className="flex flex-col gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
-            <h2 className={sectionTitle}>{t("Try it on your own calls.")}</h2>
-            <p className={`mt-2 ${muted}`}>{t("Start free with 15 minutes, or talk to us about your setup.")}</p>
+            <h2 className={sectionTitle}>{t("common.tryItOnYourOwn")}</h2>
+            <p className={`mt-2 ${muted}`}>{t("common.startFreeWith15Minutes")}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link href={REGISTER} className={btnPrimary}>
-              {t("Get started for free")}
+              {t("common.getStartedForFree")}
             </Link>
             <Link href={href("/contact")} className={btnSecondary}>
-              {t("Talk to sales")}
+              {t("common.talkToSales")}
             </Link>
           </div>
         </div>

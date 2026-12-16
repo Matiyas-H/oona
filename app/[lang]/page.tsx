@@ -25,8 +25,8 @@ import {
 export function generateMetadata() {
   return pageMetadata({
     path: "/",
-    title: { absolute: "AI Voice Agents That Answer the Phone | Omnia Voice" },
-    ogHeading: "Voice AI agents that answer the phone",
+    title: { absolute: "pages.home.aiVoiceAgentsThatAnswer" },
+    ogHeading: "pages.home.voiceAiAgentsThatAnswer",
   });
 }
 

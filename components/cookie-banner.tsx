@@ -53,14 +53,14 @@ export function CookieBanner() {
 
   return (
     <section
-      aria-label={t("Cookie consent")}
+      aria-label={t("cookieBanner.cookieConsent")}
       className="fixed inset-x-4 bottom-20 z-50 rounded-lg border bg-background/95 p-4 shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/85 sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-md"
     >
       <div className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
           {rich(
             t(
-              "We use one cookie to see which campaigns bring people here. It is our own — no third-party trackers, no advertising networks, and nothing sold on. Sign-in and security cookies are always on. <link>What we store</link>",
+              "cookieBanner.weUseOneCookieTo",
             ),
             {
               link: (chunk) => (
@@ -74,10 +74,10 @@ export function CookieBanner() {
 
         <div className="flex gap-3">
           <Button variant="outline" size="sm" onClick={() => decide(false)} className="flex-1">
-            {t("Decline")}
+            {t("cookieBanner.decline")}
           </Button>
           <Button size="sm" onClick={() => decide(true)} className="flex-1">
-            {t("Accept")}
+            {t("cookieBanner.accept")}
           </Button>
         </div>
       </div>

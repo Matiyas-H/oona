@@ -2,23 +2,34 @@ import { Fragment, createElement, isValidElement, type ReactNode } from "react";
 
 import { localizeHref, type Lang } from "./paths";
 
-// Translations are keyed by the English text itself: t("Talk to sales") is
-// "Talk to sales" on English pages and its entry in messages/fi.json on
-// Finnish ones. The English stays readable in the code, and a string with no
-// translation yet falls back to English instead of breaking the page.
+// Every piece of copy has an ID: t("hero.voiceAiForCustomerExperience").
+// messages/en.json and messages/fi.json hold the text for each ID, in the same
+// order, so the two files line up for comparing. A string that is not an ID
+// (a slug, an icon name) comes back as it is.
 //
-// scripts/i18n/extract.mjs collects every string to translate:
-//   - the first argument of t(), msg() and rich() calls, and
-//   - prose fields (title, body, question, answer…) in data, which localize()
-//     translates (see PROSE_KEYS there).
-// scripts/i18n/translate.mjs then fills in messages/fi.json.
+// scripts/i18n/check.mjs checks that every ID the code uses exists, and lists
+// visible text that is still written into the code instead of en.json.
+// scripts/i18n/translate.mjs fills in fi.json from en.json.
 
 export type Messages = Record<string, string>;
 export type Vars = Record<string, string | number>;
 export type Translate = (source: string, vars?: Vars) => string;
 
-// "{name}" placeholders are filled after translating, so the translation can
-// move them: t("{name} logo", { name }) → "{name}-logo" → "Nitor-logo".
+// The catalogues are nested ({ "hero": { "title": … } }); lookups use the
+// dotted ID ("hero.title").
+type Nested = { [key: string]: string | Nested };
+export function flatten(tree: Nested, prefix = ""): Messages {
+  const out: Messages = {};
+  for (const [key, value] of Object.entries(tree)) {
+    const id = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === "string") out[id] = value;
+    else Object.assign(out, flatten(value, id));
+  }
+  return out;
+}
+
+// "{name}" placeholders are filled after the lookup, so each language can put
+// them where it needs: t("common.logo", { name }) → "Logo: Nitor".
 export function makeT(messages: Messages): Translate {
   return (source, vars) => {
     const text = messages[source] ?? source;
@@ -26,13 +37,13 @@ export function makeT(messages: Messages): Translate {
   };
 }
 
-// Marks a string for translation where it is defined, for data that t() reads
-// later: const topics = [msg("Volume pricing"), …] … t(topic).
+// Marks an ID where it is defined, for data that t() reads later:
+// const topics = [msg("pages.contact.volumePricing"), …] … t(topic).
 export const msg = (source: string) => source;
 
-// Translates the text in a piece of data and returns a copy: every string goes
-// through t() (strings with no entry, such as slugs and icon names, come back
-// unchanged) and every `href` is pointed at the same page in this language.
+// Puts the text into a piece of data and returns a copy: every string goes
+// through t() (strings that are not IDs, such as slugs and icon names, come
+// back unchanged) and every `href` is pointed at the same page in this language.
 // React elements, functions and class instances are left as they are.
 export function localize<T>(value: T, t: Translate, lang: Lang): T {
   const walk = (v: unknown, key?: string): unknown => {
@@ -43,11 +54,11 @@ export function localize<T>(value: T, t: Translate, lang: Lang): T {
     }
     return v;
   };
-  return lang === "en" ? value : (walk(value) as T);
+  return walk(value) as T;
 }
 
-// Text with markup in it, such as a link inside a sentence, translated whole so
-// the translation can move the link: rich(t("Or <link>start free</link>"),
+// Text with markup in it, such as a link inside a sentence, kept whole so each
+// language can move the link: rich(t("pages.contact.ratherBuildItYourselfStart"),
 // { link: (text) => <Link href="/">{text}</Link> }).
 export function rich(text: string, tags: Record<string, (chunk: ReactNode) => ReactNode>): ReactNode {
   const parts: ReactNode[] = [];

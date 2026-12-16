@@ -16,34 +16,34 @@ import { FaqStack } from "./faq-stack";
 // Every line below mirrors the Voice API guide (guide.omnia-voice.com/voice-api).
 const capabilityList = [
   {
-    title: "50+ languages, Finnish and Swedish included",
+    title: "sections.n50LanguagesFinnishAndSwedish",
     description:
-      "Agents understand and speak more than 50 languages, with particular depth in English and the Nordic languages, and can tell which one the caller is using.",
+      "sections.agentsUnderstandAndSpeakMore",
   },
   {
-    title: "Your systems, mid-call",
+    title: "sections.yourSystemsMidCall",
     description:
-      "Agents look up and update orders, bookings and accounts in your own systems during the call.",
+      "sections.agentsLookUpAndUpdate",
   },
   {
-    title: "Natural to talk to",
+    title: "sections.naturalToTalkTo",
     description:
-      "Callers can interrupt at any point. Answers start about a second after they stop speaking, and long silences are handled for you.",
+      "sections.callersCanInterruptAtAny",
   },
   {
-    title: "Sensitive data kept out of transcripts",
+    title: "sections.sensitiveDataKeptOutOf",
     description:
-      "Card and ID numbers are taken by keypad or voice, stored encrypted and hidden everywhere else.",
+      "sections.cardAndIdNumbersAre",
   },
   {
-    title: "Stays on the line",
+    title: "sections.staysOnTheLine",
     description:
-      "If an AI model fails mid-call, a backup takes over and the conversation carries on.",
+      "sections.ifAnAiModelFails",
   },
   {
-    title: "One price per minute",
+    title: "sections.onePricePerMinute",
     description:
-      "Speech recognition, language model and voice included, from $0.08 a minute. Calls nobody answers cost nothing.",
+      "sections.speechRecognitionLanguageModelAnd",
   },
 ];
 
@@ -91,8 +91,8 @@ export function Capabilities() {
     <section id="features" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title={t("Built for real customer calls.")}
-          intro={t("Callers interrupt, change language and ask for a person. Omnia Voice is built for that, on every plan.")}
+          title={t("sections.builtForRealCustomerCalls")}
+          intro={t("sections.callersInterruptChangeLanguageAnd")}
         />
         <ul className="grid gap-px bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-3">
           {localize(capabilityList).map((c) => (
@@ -117,20 +117,20 @@ export function Capabilities() {
 // A real sequence, so the steps are numbered.
 const steps = [
   {
-    title: "Describe the job",
-    body: "Tell the agent what to do in the dashboard and pick its voice.",
+    title: "common.describeTheJob",
+    body: "sections.tellTheAgentWhatTo",
   },
   {
-    title: "Test it",
-    body: "Talk to it in your browser and try the awkward cases before a customer does.",
+    title: "common.testIt",
+    body: "sections.talkToItInYour",
   },
   {
-    title: "Go live on your number",
-    body: "Connect your existing phone number and choose which calls the agent takes.",
+    title: "sections.goLiveOnYourNumber",
+    body: "sections.connectYourExistingPhoneNumber",
   },
   {
-    title: "Review and improve",
-    body: "Read the report of every call and adjust the agent where it falls short. Calls in progress are never affected.",
+    title: "sections.reviewAndImprove",
+    body: "sections.readTheReportOfEvery",
   },
 ];
 
@@ -140,8 +140,8 @@ export function HowItWorks() {
     <section id="how-it-works" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title={t("Live on your phone line in four steps.")}
-          intro={t("Your team sets it up. Developers only step in to connect your own systems.")}
+          title={t("sections.liveOnYourPhoneLine")}
+          intro={t("sections.yourTeamSetsItUp")}
         />
         <ol className="grid gap-px bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-4">
           {localize(steps).map((step, i) => (
@@ -165,20 +165,20 @@ export function HowItWorks() {
 // about data, since that is what this part of the page answers.
 const dataControls = [
   {
-    title: "You set the retention",
-    description: "Keep call data as long as you need, or have each conversation removed as soon as the call ends.",
+    title: "sections.youSetTheRetention",
+    description: "sections.keepCallDataAsLong",
   },
   {
-    title: "Recordings in your storage",
-    description: "Recordings can go straight to your own cloud storage, with a consent message played first.",
+    title: "sections.recordingsInYourStorage",
+    description: "sections.recordingsCanGoStraightTo",
   },
   {
-    title: "Sensitive values encrypted",
-    description: "Card and ID numbers given during a call are stored encrypted and never shown in transcripts.",
+    title: "sections.sensitiveValuesEncrypted",
+    description: "sections.cardAndIdNumbersGiven",
   },
   {
-    title: "A DPA with every account",
-    description: "Omnia-Voice Oy is a Finnish company. Every account gets a data processing agreement listing who processes what.",
+    title: "sections.aDpaWithEveryAccount",
+    description: "sections.omniaVoiceOyIsA",
   },
 ];
 
@@ -188,8 +188,8 @@ export function Deployment() {
     <section id="deployment" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title={t("Your call data, on your terms.")}
-          intro={t("What is kept, for how long, and where recordings go is your decision.")}
+          title={t("sections.yourCallDataOnYour")}
+          intro={t("sections.whatIsKeptForHow")}
         />
         <ul className="grid gap-px bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-4">
           {localize(dataControls).map((c) => (
@@ -215,16 +215,16 @@ const fmt = (v: number | string | null, locale: string) =>
     : typeof v === "number"
       ? v.toLocaleString(locale)
       : v === "unlimited"
-        ? msg("Unlimited")
+        ? msg("sections.unlimited")
         : v;
 
 const planColumns = [
-  { key: "credits", label: "Credits / mo" },
-  { key: "voiceMinutes", label: "Voice min" },
-  { key: "sttMinutes", label: "STT min" },
-  { key: "agents", label: "Agents" },
-  { key: "concurrency", label: "Concurrency" },
-  { key: "rollover", label: "Rollover" },
+  { key: "credits", label: "sections.creditsMo" },
+  { key: "voiceMinutes", label: "sections.voiceMin" },
+  { key: "sttMinutes", label: "sections.sttMin" },
+  { key: "agents", label: "sections.agents" },
+  { key: "concurrency", label: "sections.concurrency" },
+  { key: "rollover", label: "sections.rollover" },
 ] as const;
 
 // Same plan data as /pricing and Luna's script, so the three can't disagree.
@@ -235,10 +235,10 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
 
   const price = (p: (typeof plans)[number]) => {
     const v = period === "monthly" ? p.monthly : p.yearly;
-    if (typeof v !== "number") return { amount: t("Custom"), unit: "" };
+    if (typeof v !== "number") return { amount: t("common.custom"), unit: "" };
     return {
       amount: `$${v.toLocaleString(locale)}`,
-      unit: period === "monthly" ? t("/mo") : t("/yr"),
+      unit: period === "monthly" ? t("sections.mo") : t("sections.yr"),
     };
   };
 
@@ -246,13 +246,13 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
     <section id="pricing" className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <SectionHead
-          title={t("Simple, transparent pricing.")}
-          intro={t("Start free, scale as you grow. All plans include the same API and features.")}
+          title={t("sections.simpleTransparentPricing")}
+          intro={t("sections.startFreeScaleAsYou")}
           as={as}
         >
           <div
             role="group"
-            aria-label={t("Billing period")}
+            aria-label={t("sections.billingPeriod")}
             className="flex shrink-0 border border-[color:var(--ov-line-strong)]"
           >
             {(["monthly", "yearly"] as const).map((p) => (
@@ -266,7 +266,7 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                     : "text-[color:var(--ov-muted)] hover:text-[color:var(--ov-text)]"
                 }`}
               >
-                {p === "monthly" ? t("Monthly") : t("Yearly, save 17%")}
+                {p === "monthly" ? t("sections.monthly") : t("sections.yearlySave17")}
               </button>
             ))}
           </div>
@@ -277,8 +277,8 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[color:var(--ov-line)] text-[13px] text-[color:var(--ov-muted)]">
-                <th className="py-4 pl-12 pr-4 font-normal">{t("Plan")}</th>
-                <th className="p-4 font-normal">{t("Price")}</th>
+                <th className="py-4 pl-12 pr-4 font-normal">{t("sections.plan")}</th>
+                <th className="p-4 font-normal">{t("sections.price")}</th>
                 {planColumns.map((c) => (
                   <th key={c.key} className="p-4 font-normal">
                     {t(c.label)}
@@ -300,7 +300,7 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
                         {p.name}
                         {p.highlighted && (
                           <span className="rounded border border-[color:var(--ov-line-strong)] px-1.5 py-0.5 text-[11px] text-[color:var(--ov-muted)] [font-family:var(--font-sans)]">
-                            {t("Popular")}
+                            {t("sections.popular")}
                           </span>
                         )}
                       </div>
@@ -389,7 +389,7 @@ export function Pricing({ as = "h2" }: { as?: "h1" | "h2" }) {
 
         <p className="border-t border-[color:var(--ov-line)] p-5 text-sm text-[color:var(--ov-muted)] md:px-10">
           {rich(
-            t("All plans include EU data residency, API access, and documentation. <link>Contact us</link> for volume discounts."),
+            t("sections.allPlansIncludeEuData"),
             {
               link: (chunk) => (
                 <Link
@@ -458,10 +458,10 @@ export function Faq({
       >
         <div className="border-[color:var(--ov-line)] px-5 py-16 max-lg:border-b md:px-10 lg:border-r lg:py-20">
           <h2 className="font-heading text-[2.25rem] leading-[1.05] md:text-[3.5rem]">
-            {title ?? t("AI voice agent FAQs")}
+            {title ?? t("sections.aiVoiceAgentFaqs")}
           </h2>
           <p className="mt-5 max-w-[34ch] text-lg leading-relaxed text-[color:var(--ov-muted)]">
-            {rich(t("Something else on your mind? <link>Ask us directly</link>, or ask Luna at the bottom of the page."), {
+            {rich(t("sections.somethingElseOnYourMind"), {
               link: (chunk) => (
                 <Link
                   href={href("/contact")}

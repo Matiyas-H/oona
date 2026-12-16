@@ -1,0 +1,186 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Omnia Voice vs Vapi",
+      "fi": "Omnia Voice vs Vapi"
+    },
+    "description": {
+      "en": "An honest comparison. Where Vapi is the better choice, where Omnia is, and what a call actually costs on each.",
+      "fi": "Rehellinen vertailu: milloin kannattaa valita Vapi, milloin Omnia ja mitä puhelu kummallakin alustalla oikeasti maksaa."
+    },
+    "metaTitle": {
+      "en": "Vapi Alternative: Omnia Voice vs Vapi",
+      "fi": "Vapi-vaihtoehto: Omnia Voice vs Vapi"
+    }
+  },
+  "blocks": [
+    {
+      "en": "Vapi is a developer platform for building voice agents, and a good one. API-first,\nstrong documentation, a large community, and plenty of third-party examples. If\nyou want to choose every component yourself and wire them together, that is\nexactly what it is for.",
+      "fi": "Vapi on hyvä kehittäjäalusta puheagenttien rakentamiseen. API on alustan ytimessä, dokumentaatio on laadukas ja yhteisö suuri. Myös muiden tekemiä esimerkkejä on paljon. Jos haluat valita jokaisen komponentin itse ja liittää ne toisiinsa, Vapi on tehty juuri siihen."
+    },
+    {
+      "en": "Omnia is built the other way round. This page is about what that difference\nactually means.",
+      "fi": "Omnian lähtökohta on päinvastainen. Katso, mitä ero tarkoittaa käytännössä."
+    },
+    {
+      "en": "## Choose Vapi if",
+      "fi": "## Valitse Vapi, jos"
+    },
+    {
+      "en": "- You want to pick each piece yourself — a specific speech-to-text model, a\n  specific LLM, a specific voice vendor — and own how they fit together\n- You want the largest ecosystem and the most community examples\n- You are comfortable with cost being a function of that assembly\n- Hosted-only suits you",
+      "fi": "- Haluat valita itse puheentunnistusmallin, LLM:n ja äänipalvelun tarjoajan sekä vastata siitä, että osat toimivat yhdessä\n- Haluat suurimman ekosysteemin ja mahdollisimman paljon yhteisön tekemiä esimerkkejä\n- Sinulle sopii, että kustannukset riippuvat valitsemistasi komponenteista\n- Sinulle sopii, että alusta on saatavilla vain palveluntarjoajan ylläpitämänä"
+    },
+    {
+      "en": "Those are real advantages. If they describe you, Vapi is the right tool.",
+      "fi": "Nämä ovat aitoja etuja. Jos ne vastaavat tarpeitasi, Vapi on sinulle oikea työkalu."
+    },
+    {
+      "en": "## Choose Omnia if",
+      "fi": "## Valitse Omnia, jos"
+    },
+    {
+      "en": "- **You want a cost you can forecast before you run traffic**\n- **You want one system rather than five you assemble**\n- **You need to run it on your own infrastructure**, or keep audio in the EU",
+      "fi": "- **Haluat ennakoida kustannukset ennen kuin ohjaat puheluita järjestelmään**\n- **Haluat yhden järjestelmän viiden itse koottavan sijaan**\n- **Sinun on voitava ajaa järjestelmää omassa infrastruktuurissasi** tai pitää puheluiden ääni EU:ssa"
+    },
+    {
+      "en": "## What a call costs",
+      "fi": "## Mitä puhelu maksaa"
+    },
+    {
+      "en": "The difference here is structural, not a question of who is cheaper.",
+      "fi": "Ero on hinnoittelun rakenteessa, ei siinä, kumpi on halvempi."
+    },
+    {
+      "en": "**Vapi** charges a platform rate, and then the pieces you assemble on top meter\nseparately — speech-to-text, the language model, text-to-speech, and telephony,\neach from its own vendor at its own price. The figure on the pricing page is the\nplatform. The invoice is the platform plus four other things.",
+      "fi": "**Vapi** veloittaa alustamaksun. Sen lisäksi maksat käytön mukaan puheentunnistuksesta, kielimallista, puhesynteesistä ja puhelinliikenteestä, kustakin oman palveluntarjoajansa hinnaston mukaan. Hinnoittelusivulla näkyy vain alustamaksu. Laskuun tulee sen lisäksi neljä muuta kuluerää."
+    },
+    {
+      "en": "That is the honest consequence of a modular design, and modularity is the point\nof Vapi. It also means you cannot put a number in a forecast until you have run\nreal traffic, and that your unit economics move whenever one of those vendors\nreprices.",
+      "fi": "Tämä on suora seuraus modulaarisuudesta, joka on koko Vapin idea. Luotettavaa lukua et saa ennusteeseen ennen kuin olet käsitellyt oikeita puheluita. Puhelukohtainen kannattavuus muuttuu aina, kun jokin palveluntarjoajista muuttaa hintojaan."
+    },
+    {
+      "en": "**Omnia** charges one rate for the AI:",
+      "fi": "**Omnialla** tekoälyn käytöstä maksetaan yksi minuuttihinta:"
+    },
+    {
+      "en": "| | |\n| --- | --- |\n| Voice agents | **$0.08 / minute** |\n| Transcription only | **$0.04 / minute** |\n| High volume | **as low as $0.04 / minute** — agreed with our team |",
+      "fi": "| | |\n| --- | --- |\n| Puheagentit | **0,08 $ / minuutti** |\n| Vain litterointi | **0,04 $ / minuutti** |\n| Suuret puhelumäärät | **alimmillaan 0,04 $ / minuutti**, sovitaan tiimimme kanssa |"
+    },
+    {
+      "en": "One number covering speech recognition, reasoning and speech synthesis, because\nthey are not separate purchases.",
+      "fi": "Samaan hintaan sisältyvät puheentunnistus, päättely ja puhesynteesi. Niitä ei tarvitse ostaa erikseen."
+    },
+    {
+      "en": "The first two rates are self-serve: sign up and start. The volume rate is\nnegotiated rather than unlocked automatically, so [talk to us](/contact) if you\nare running at scale.",
+      "fi": "Kaksi ensimmäistä hintaa saat käyttöösi rekisteröitymällä, ja voit aloittaa heti. Suurten puhelumäärien hinta ei tule käyttöön automaattisesti, vaan siitä sovitaan erikseen. Jos käsittelet paljon puheluita, [ota yhteyttä](/fi/contact)."
+    },
+    {
+      "en": "**Telephony is not included, and we do not resell it.** Bring Twilio, Telnyx,\nSetera or a SIP trunk you already have, and pay them their rates directly. Your\nphone bill stays your phone bill, at whatever you already negotiated.",
+      "fi": "**Puhelinliikenne ei sisälly hintaan, emmekä jälleenmyy sitä.** Käytä Twiliota, Telnyxiä, Seteraa tai nykyistä SIP-runkoyhteyttäsi. Maksat puhelinliikenteestä edelleen suoraan palveluntarjoajallesi jo sovituilla hinnoilla."
+    },
+    {
+      "en": "We would rather say that plainly than claim \"all-inclusive\" and let you find the\nasterisk later.",
+      "fi": "Kerromme mieluummin suoraan, mitä hintaan sisältyy, kuin väitämme hintaa ”kaiken kattavaksi” ja jätämme poikkeukset pikkupränttiin."
+    },
+    {
+      "en": "## One system, not five",
+      "fi": "## Yksi järjestelmä, ei viisi"
+    },
+    {
+      "en": "Vapi's flexibility comes from letting you assemble the stack. The cost of\nassembly is that you own the seams — the latency where the pieces meet, the\nfailure modes when one is slow, and the debugging when a caller is misheard and\nyou have to work out which stage lost them.",
+      "fi": "Vapi on joustava, koska voit koota järjestelmän itse. Samalla vastaat siitä, mitä osien rajapinnoissa tapahtuu: viiveistä, yhden osan hidastumisen aiheuttamista häiriöistä ja vian selvittämisestä, kun järjestelmä ymmärtää soittajan väärin ja sinun pitää jäljittää, missä vaiheessa viesti muuttui."
+    },
+    {
+      "en": "Omnia connects audio directly to the reasoning layer. There is no\nspeech-to-text stage in the middle, which is where the round-trip time goes and\nwhere nuance gets dropped. That single design decision produces two things worth\nhaving:",
+      "fi": "Omniassa ääni menee suoraan päättelykerrokseen. Välissä ei ole puheentunnistusvaihetta, joka pidentäisi vasteaikaa ja jossa puheen vivahteet katoaisivat. Tällä ratkaisulla on kaksi etua:"
+    },
+    {
+      "en": "**Speed.** About 250 milliseconds to first response, because processing starts\nwhile the caller is still speaking rather than after a transcript is finished.",
+      "fi": "**Nopeus.** Ensimmäiseen vastaukseen kuluu noin 250 millisekuntia. Agentti alkaa käsitellä puhetta jo soittajan puhuessa eikä vasta, kun litterointi on valmis."
+    },
+    {
+      "en": "**Robustness.** Accents, proper nouns, and callers who switch language\nmid-sentence survive, because there is no transcription step to flatten them\nfirst. In practice that is what 50+ languages means — not a list on a pricing\npage, but comprehension over a narrowband phone line, in Finnish or Spanish, at\nconversational pace.",
+      "fi": "**Puheen ymmärtäminen.** Agentti ymmärtää aksentteja, erisnimiä ja kesken lauseen kieltä vaihtavia soittajia, sillä puheen vivahteet eivät katoa litteroinnissa. Yli 50 kielen tuki ei tarkoita vain listaa hinnoittelusivulla. Käytännössä agentti ymmärtää puhetta kapeakaistaisella puhelinlinjalla tavallisessa keskustelutahdissa, puhuitpa suomea tai espanjaa."
+    },
+    {
+      "en": "<Callout type=\"info\">\n  This is the claim on this page you can check in thirty seconds. Open the demo\n  and speak to it in the language your callers actually use. We would rather you\n  did that than take our word.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Tämän voit testata 30 sekunnissa. Avaa demo ja puhu sillä kielellä, jota soittajasi käyttävät. Kokeile mieluummin itse kuin luotat pelkästään meidän sanaamme.\n</Callout>"
+    },
+    {
+      "en": "## Agents that act",
+      "fi": "## Agentit, jotka tekevät muutakin kuin puhuvat"
+    },
+    {
+      "en": "Both platforms support tools. Worth knowing what ours carry:",
+      "fi": "Molemmat alustat tukevat työkaluja. Omniassa ne toimivat näin:"
+    },
+    {
+      "en": "- **Credentials encrypted at rest**, decrypted only while a single call's payload\n  is assembled, never returned by the API\n- **Static parameters** the model never sees — tenant IDs and account scoping a\n  caller cannot talk the agent out of\n- **Read-only tools run eagerly** while the agent is still speaking, so a lookup\n  does not become dead air\n- **A deferred pattern** for work that cannot finish inside the timeout, without\n  stranding the caller in silence",
+      "fi": "- **Tunnukset ovat tallennettuina salattuja.** Salaus puretaan vain siksi aikaa, kun yksittäisen puhelun hyötykuormaa kootaan. API ei koskaan palauta tunnuksia.\n- **Malli ei koskaan näe staattisia parametreja**, kuten asiakasympäristön tunnisteita ja tilikohtaisia rajauksia. Soittaja ei saa agenttia ohittamaan niitä.\n- **Vain tietoja lukevat työkalut käynnistyvät jo agentin puhuessa**, joten tietojen haku ei aiheuta hiljaista taukoa.\n- **Toiminto voidaan siirtää myöhemmin suoritettavaksi**, jos se ei ehdi valmistua ennen aikakatkaisua. Soittaja ei jää odottamaan hiljaisuudessa."
+    },
+    {
+      "en": "Table-stakes function calling is table stakes. The details above are what decides\nwhether an agent is usable on a real phone line.",
+      "fi": "Toimintokutsujen tuki on perusvaatimus. Nämä yksityiskohdat ratkaisevat, toimiiko agentti käytännössä oikealla puhelinlinjalla."
+    },
+    {
+      "en": "## Where it runs",
+      "fi": "## Missä se toimii"
+    },
+    {
+      "en": "Vapi is hosted. That is the product, and for most teams it is the right answer.",
+      "fi": "Vapi on saatavilla vain palveluntarjoajan ylläpitämänä. Useimmille tiimeille se on sopiva ratkaisu."
+    },
+    {
+      "en": "Omnia runs three ways on the same API — our cloud, dedicated GPU capacity, or\nentirely your own infrastructure, cloud or on-premise. Moving between them does\nnot change your integration code. EU data residency is the default rather than a\nconfiguration.",
+      "fi": "Voit käyttää Omniaa pilvessämme, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi, joko pilvessä tai omissa tiloissasi. API on sama kaikissa kolmessa vaihtoehdossa, joten voit vaihtaa käyttöympäristöä muuttamatta integraatiokoodia. Datan sijainti on oletuksena EU:ssa ilman erillisiä asetuksia."
+    },
+    {
+      "en": "Self-hosting is also an exit route, not only a deployment preference. If we were\nacquired, pivoted, or sunset a service, a self-hosted customer keeps running.\n**You cannot be orphaned by us.** A hosted-only platform cannot make that\noffer, by construction.",
+      "fi": "Ajo omassa ympäristössä ei ole vain käyttöönottovalinta: se antaa mahdollisuuden jatkaa palvelun käyttöä meistä riippumatta. Jos meidät ostettaisiin, vaihtaisimme suuntaa tai lopettaisimme palvelun, voisit silti jatkaa sen käyttöä omassa ympäristössäsi. **Emme voi jättää sinua tyhjän päälle.** Alusta, joka on saatavilla vain palveluntarjoajan ylläpitämänä, ei voi tarjota tätä mahdollisuutta."
+    },
+    {
+      "en": "## Who runs this",
+      "fi": "## Kuka Omniaa käyttää"
+    },
+    {
+      "en": "Veikkaus, Elisa, Eltel Networks and MySpeaker run on Omnia in production, and our\npartners deliver it for their own clients — Nitor for Finnair, Posti and OP\nFinancial Group; Houston Inc. for Telia and Wärtsilä. Setera provides the\ntelephony layer beneath, across more than fifty countries.",
+      "fi": "Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa tuotannossa. Kumppaneistamme Nitor toimittaa Omniaa Finnairille, Postille ja OP Financial Groupille, Houston Inc. puolestaan Telialle ja Wärtsilälle. Setera tarjoaa puhelinliikenteen palvelut yli 50 maassa."
+    },
+    {
+      "en": "## Side by side",
+      "fi": "## Rinnakkain"
+    },
+    {
+      "en": "| | Omnia Voice | Vapi |\n| --- | --- | --- |\n| Architecture | Audio direct to reasoning | Assembled pipeline |\n| First response | ~250ms | Depends on your stack |\n| Pricing model | One rate for the AI | Platform fee + per component |\n| Published rate | $0.08 / min all in | $0.05 / min platform, plus STT, LLM, TTS |\n| Forecastable before launch | Yes | Depends on your assembly |\n| Telephony | Bring your own, unresold | Bring your own |\n| Conversational languages | 50+, Nordic and Spanish depth | Primarily English |\n| Mid-call language switching | Yes | — |\n| Self-hosted | Yes | — |\n| EU data residency | Default | — |\n| Bring your own models | Self-hosted | Yes |\n| Component choice | Fewer decisions | Full control |\n| Ecosystem size | Smaller | Larger |",
+      "fi": "| | Omnia Voice | Vapi |\n| --- | --- | --- |\n| Arkkitehtuuri | Ääni suoraan päättelykerrokseen | Itse koottava käsittelyketju |\n| Ensimmäinen vastaus | Noin 250 ms | Riippuu valitsemistasi komponenteista |\n| Hinnoittelumalli | Yksi hinta tekoälyn käytöstä | Alustamaksu + komponenttikohtaiset maksut |\n| Julkaistu hinta | 0,08 $/min, tekoälyn osalta kaikki mukana | 0,05 $/min alustasta, lisäksi STT-, LLM- ja TTS-maksut |\n| Kustannukset ennakoitavissa ennen käyttöönottoa | Kyllä | Riippuu valitsemistasi komponenteista |\n| Puhelinliikenne | Käytä omaa puhelinratkaisuasi, emme jälleenmyy puhelinliikennettä | Käytä omaa puhelinratkaisuasi |\n| Tuetut keskustelukielet | Yli 50, erityisen hyvä tuki pohjoismaisille kielille ja espanjalle | Pääasiassa englanti |\n| Kielen vaihtaminen kesken puhelun | Kyllä | — |\n| Ajo omassa ympäristössä | Kyllä | — |\n| Datan sijainti EU:ssa | Oletus | — |\n| Omat mallit | Omassa ympäristössä | Kyllä |\n| Komponenttien valinta | Vähemmän päätöksiä | Täysi hallinta |\n| Ekosysteemin koko | Pienempi | Suurempi |"
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Checked against their published pricing in August 2026. Vapi ships quickly, so verify\n  the right-hand column against their current documentation before deciding — we would rather you checked than trusted a\n  table on our own website.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Vertailu tarkistettiin Vapin julkaiseman hinnaston perusteella elokuussa 2026. Vapi julkaisee päivityksiä nopeasti, joten tarkista oikeanpuoleisen sarakkeen tiedot Vapin ajantasaisesta dokumentaatiosta ennen päätöstä. Älä luota pelkästään meidän taulukkoomme.\n</Callout>"
+    },
+    {
+      "en": "## Migrating",
+      "fi": "## Siirtyminen"
+    },
+    {
+      "en": "Both model the same primitives: an agent with a prompt, a voice, tools, and a way\nto reach it. Moving usually means recreating the agent configuration, repointing\nyour tool webhooks — the shapes differ, the concepts do not — and pointing your\nexisting carrier at a new WebSocket URL.",
+      "fi": "Molemmilla alustoilla agentin perusosat ovat samat: ohjeet, ääni, työkalut ja tapa tavoittaa agentti. Kun vaihdat alustaa, luot yleensä agenttimäärityksen uudelleen, määrität työkalujen webhookeille uudet osoitteet ja ohjaat nykyisen operaattorisi puhelinliikenteen uuteen WebSocket-URL:ään. Webhookien rakenne eroaa, mutta periaate on sama."
+    },
+    {
+      "en": "Your phone numbers do not move, because they were never ours to hold.",
+      "fi": "Puhelinnumeroitasi ei tarvitse siirtää, koska ne eivät missään vaiheessa ole Omnian hallussa."
+    },
+    {
+      "en": "## The honest summary",
+      "fi": "## Rehellinen yhteenveto"
+    },
+    {
+      "en": "If you want to choose every component and own the stack you assemble, Vapi gives\nyou that and a larger community to do it with.",
+      "fi": "Jos haluat valita jokaisen komponentin ja vastata itse kokoamastasi järjestelmästä, Vapi antaa siihen mahdollisuuden. Saat myös suuremman yhteisön tueksesi."
+    },
+    {
+      "en": "If you would rather have one system with a cost you can put in a forecast, that\nruns where you need it to run and copes with callers who do not all sound the\nsame — that is the trade we made.",
+      "fi": "Omniassa valitsimme toisin. Saat yhden järjestelmän, jonka kustannukset voit ennakoida. Se toimii siellä, missä sitä tarvitset, ja ymmärtää erilaisia tapoja puhua."
+    }
+  ]
+}

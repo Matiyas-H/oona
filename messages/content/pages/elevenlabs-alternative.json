@@ -1,0 +1,158 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Omnia Voice vs ElevenLabs Agents",
+      "fi": "Omnia Voice vs ElevenLabs Agents"
+    },
+    "description": {
+      "en": "ElevenLabs makes the best synthetic voices available. Speaking a language and holding a conversation in it are different problems.",
+      "fi": "ElevenLabs tarjoaa markkinoiden parhaat synteettiset äänet. Puheen tuottaminen kielellä on eri asia kuin keskusteleminen samalla kielellä."
+    },
+    "metaTitle": {
+      "en": "ElevenLabs Agents Alternative: Omnia Voice vs ElevenLabs",
+      "fi": "Vaihtoehto ElevenLabs Agents -palvelulle: Omnia Voice ja ElevenLabs vertailussa"
+    }
+  },
+  "blocks": [
+    {
+      "en": "ElevenLabs built the best synthetic voices in the industry. That is not a\nconcession, it is simply true, and their agents product inherits it.",
+      "fi": "ElevenLabs on kehittänyt alan parhaat synteettiset äänet. Se ei ole myönnytys, vaan tosiasia. Samat äänet ovat käytössä myös ElevenLabsin puheagenteissa."
+    },
+    {
+      "en": "If how your agent *sounds* is the deciding factor, this page will not persuade\nyou otherwise.",
+      "fi": "Jos valintasi ratkaisee se, miltä agenttisi *kuulostaa*, tämä sivu ei muuta mieltäsi."
+    },
+    {
+      "en": "## Choose ElevenLabs if",
+      "fi": "## Valitse ElevenLabs, jos"
+    },
+    {
+      "en": "- Voice quality is your primary criterion\n- You want the largest voice library, including cloning\n- You are already using them for synthesis and want agents in the same place\n- Brand voice matters more to you than conversational behaviour",
+      "fi": "- Äänenlaatu on tärkein kriteerisi\n- Haluat laajimman äänikirjaston ja mahdollisuuden kloonata ääniä\n- Käytät jo ElevenLabsia puhesynteesiin ja haluat agentit samaan paikkaan\n- Brändisi mukainen ääni on sinulle tärkeämpi kuin se, miten agentti toimii keskustelussa"
+    },
+    {
+      "en": "## Choose Omnia if",
+      "fi": "## Valitse Omnia, jos"
+    },
+    {
+      "en": "- **You need the agent to understand, not only to speak**\n- **You want one rate that already includes the reasoning**, rather than a voice\n  rate with the model billed on top\n- **You need it to act** — call your APIs mid-conversation, look things up, hand\n  off to a person\n- You need EU residency or self-hosting",
+      "fi": "- **Tarvitset agentin, joka ymmärtää eikä vain puhu**\n- **Haluat yhden hinnan, joka kattaa myös päättelyn**, etkä halua maksaa kielimallista erikseen äänen lisäksi\n- **Tarvitset agentin, joka osaa myös toimia**: tehdä API-kutsuja järjestelmiisi kesken keskustelun, hakea tietoa ja siirtää puhelun ihmiselle\n- Tarvitset ratkaisun, jossa data sijaitsee EU:ssa tai jonka voit ajaa omassa ympäristössäsi"
+    },
+    {
+      "en": "## One system, not an assembly",
+      "fi": "## Yksi järjestelmä, ei osista koottu"
+    },
+    {
+      "en": "Omnia connects audio directly to the reasoning layer. There is no speech-to-text\nstage in the middle, which is where the round-trip time goes and where nuance\ngets dropped. One design decision, two consequences worth having:",
+      "fi": "Omnia välittää äänen suoraan päättelymallille. Välissä ei ole puheentunnistusvaihetta, joka hidastaa vastausta ja jossa puheen vivahteet katoavat. Tästä suunnitteluratkaisusta on kaksi hyötyä:"
+    },
+    {
+      "en": "**Speed.** About 250 milliseconds to first response, because processing starts\nwhile the caller is still speaking rather than after a transcript is finished.",
+      "fi": "**Nopeus.** Agentti vastaa ensimmäisen kerran noin 250 millisekunnissa. Se alkaa käsitellä puhetta jo soittajan puhuessa eikä odota litteroinnin valmistumista."
+    },
+    {
+      "en": "**Robustness.** Accents, proper nouns, and callers who switch language\nmid-sentence survive, because there is no transcription step to flatten them\nfirst. That is what 50+ languages means in practice — not a list on a pricing\npage, but comprehension over a narrowband phone line, at conversational pace.",
+      "fi": "**Toimintavarmuus.** Agentti ymmärtää eri aksentteja, tunnistaa erisnimet ja pysyy mukana, vaikka soittaja vaihtaisi kieltä kesken lauseen. Puheen vivahteet eivät katoa litteroinnissa, koska ääntä ei ensin muuteta tekstiksi. Yli 50 kieltä ei siis tarkoita vain listaa hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisellakin puhelinlinjalla keskustelun normaalissa tahdissa."
+    },
+    {
+      "en": "## Speaking a language is not conversing in one",
+      "fi": "## Kielen puhuminen on eri asia kuin sillä keskusteleminen"
+    },
+    {
+      "en": "This is the distinction the whole page turns on.",
+      "fi": "Tästä erosta vertailussa on kyse."
+    },
+    {
+      "en": "ElevenLabs advertises thousands of voices across 70+ languages. That is\n**synthesis** — producing natural speech in a language, and they are excellent at\nit.",
+      "fi": "ElevenLabs kertoo tarjoavansa tuhansia ääniä yli 70 kielellä. Kyse on **puhesynteesistä** eli luonnollisen kuuloisen puheen tuottamisesta. Siinä ElevenLabs on erinomainen."
+    },
+    {
+      "en": "Understanding a caller with a regional accent over a narrowband phone line,\nrecognising a name, noticing they have switched language mid-sentence, and\nresponding inside 250 milliseconds is a different problem. Omnia is built around\nthat one: audio goes directly to reasoning, with no transcription step in between\nto lose the nuance.",
+      "fi": "Kapeakaistaisella puhelinlinjalla tehtävä on toinen: agentin pitää ymmärtää soittajan alueellista aksenttia, tunnistaa nimi ja huomata, jos kieli vaihtuu kesken lauseen. Ja vielä vastata 250 millisekunnissa. Omnia on suunniteltu juuri tähän. Ääni välitetään suoraan päättelymallille ilman litterointivaihetta, jossa puheen vivahteet voisivat kadota."
+    },
+    {
+      "en": "A demo will separate these faster than any table. Ours is on the homepage.",
+      "fi": "Demo näyttää eron nopeammin kuin mikään taulukko. Voit kokeilla sitä etusivullamme."
+    },
+    {
+      "en": "## Doing things, not only saying them",
+      "fi": "## Agentti tekee muutakin kuin puhuu"
+    },
+    {
+      "en": "An agent that talks well and cannot act is a very good answering machine.",
+      "fi": "Agentti, joka puhuu hyvin muttei osaa toimia, on erinomainen vastaaja."
+    },
+    {
+      "en": "Omnia agents call your systems mid-conversation — check real stock, book a real\nslot, write to your CRM — with your credentials, your timeouts, and parameters\nthe model never sees. They read your documents. They hand off to a human when\nthey should.",
+      "fi": "Omnian agentit käyttävät järjestelmiäsi kesken keskustelun: ne tarkistavat varastosaldon suoraan järjestelmästä, tekevät ajanvarauksen ja kirjaavat tietoja CRM:ään. Kutsuissa käytetään tunnuksiasi, määrittämiäsi aikakatkaisuja ja parametreja. Parametrit eivät koskaan näy mallille. Agentit lukevat myös dokumenttejasi ja siirtävät puhelun ihmiselle tarvittaessa."
+    },
+    {
+      "en": "If your use case is genuinely conversational rather than transactional, this\nmatters less. If a caller ever needs a real answer from a real system, it is the\nwhole game.",
+      "fi": "Jos agentin tehtävä on keskustella eikä hoitaa asioita, tällä on vähemmän merkitystä. Mutta jos soittaja tarvitsee vastauksen, jonka saa vain järjestelmästäsi, kyky käyttää sitä ratkaisee."
+    },
+    {
+      "en": "## Cost",
+      "fi": "## Hinta"
+    },
+    {
+      "en": "**Omnia** charges one rate for the AI:",
+      "fi": "**Omnialla** maksat tekoälystä yhden minuuttihinnan:"
+    },
+    {
+      "en": "| | |\n| --- | --- |\n| Voice agents | **$0.08 / minute** |\n| Transcription only | **$0.04 / minute** |\n| High volume | **as low as $0.04 / minute** — agreed with our team |",
+      "fi": "| | |\n| --- | --- |\n| Puheagentit | **0,08 $/minuutti** |\n| Vain litterointi | **0,04 $/minuutti** |\n| Suurilla puhelumäärillä | **alkaen 0,04 $/minuutti** (hinta sovitaan tiimimme kanssa) |"
+    },
+    {
+      "en": "Recognition, reasoning and synthesis in one number.",
+      "fi": "Samaan hintaan sisältyvät puheentunnistus, päättely ja puhesynteesi."
+    },
+    {
+      "en": "ElevenLabs Agents also bills per call minute, and its headline rate is the same\n$0.08. The difference is what the number covers: theirs is the voice layer, with\n**the language model and any telephony billed separately on top**, and minutes\nbundled into plan tiers rather than sold flat. Exceeding your concurrency limit\nbills at **$0.16/minute** — double — until you are back under it.",
+      "fi": "Myös ElevenLabs Agents laskuttaa puheluminuuteista, ja sen ilmoittama minuuttihinta on sama 0,08 $. Se kattaa kuitenkin vain äänen: **kielimalli ja mahdollinen puhelinliikenne laskutetaan erikseen**. Minuutit sisältyvät eri paketteihin, eikä niitä myydä yhdellä kiinteällä minuuttihinnalla. Jos samanaikaisten puhelujen enimmäismäärä ylittyy, minuuttihinta kaksinkertaistuu. Hinta on **0,16 $/minuutti**, kunnes samanaikaisia puheluja on taas alle rajan."
+    },
+    {
+      "en": "So the comparison is not $0.08 against $0.08. It is one predictable number\nagainst a rate that depends on which model you chose and how many calls arrived\nat once.",
+      "fi": "Pelkkä 0,08 $:n minuuttihinta ei siis kerro koko eroa. Omnialla tiedät minuuttihinnan etukäteen. ElevenLabsilla se riippuu valitsemastasi mallista ja siitä, montako puhelua tulee samaan aikaan."
+    },
+    {
+      "en": "The first two rates are self-serve: sign up and start. The volume rate is\nnegotiated rather than unlocked automatically, so [talk to us](/contact) if you\nare running at scale.",
+      "fi": "Kahdella ensimmäisellä hinnalla pääset alkuun heti rekisteröitymällä. Jos käsittelet suuria puhelumääriä, [ota yhteyttä](/fi/contact): alemmasta minuuttihinnasta sovitaan erikseen, eikä se tule voimaan automaattisesti."
+    },
+    {
+      "en": "**Telephony is your own**, unresold.",
+      "fi": "**Käytät omaa puhelinratkaisuasi**, emmekä jälleenmyy puhelinpalveluja."
+    },
+    {
+      "en": "## Where it runs",
+      "fi": "## Missä se toimii"
+    },
+    {
+      "en": "Cloud, dedicated GPU capacity, or entirely your own infrastructure — the same API\nacross all three, so moving does not change your integration code. EU data\nresidency is the default rather than a configuration.",
+      "fi": "Voit käyttää Omniaa pilvessä, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi. API on sama kaikissa kolmessa vaihtoehdossa, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodia. Data sijaitsee oletuksena EU:ssa ilman erillisiä asetuksia."
+    },
+    {
+      "en": "Self-hosting is also an exit route, not only a deployment preference. If we were\nacquired, pivoted, or sunset a service, a self-hosted customer keeps running.\n**You cannot be orphaned by us.**",
+      "fi": "Ajo omassa ympäristössä ei ole vain käyttöönottovalinta. Se antaa sinulle myös keinon jatkaa Omnian käyttöä meistä riippumatta. Jos Omnia myytäisiin, vaihtaisimme suuntaa tai lopettaisimme palvelun, voisit jatkaa käyttöä omassa ympäristössäsi. **Et jää meidän varaamme.**"
+    },
+    {
+      "en": "## Side by side",
+      "fi": "## Rinnakkain"
+    },
+    {
+      "en": "| | Omnia Voice | ElevenLabs Agents |\n| --- | --- | --- |\n| Built around | Conversation | Voice synthesis |\n| Voice quality and library | Good | Best in class |\n| Voice cloning | Available | Extensive |\n| Understanding accents on a phone line | Core design goal | — |\n| Mid-call language switching | Yes | — |\n| Tools calling your systems | Yes | Yes |\n| Pricing unit | Per minute of conversation | Per minute of conversation |\n| What the rate covers | Recognition, reasoning, synthesis | Voice layer; LLM billed separately |\n| Over concurrency limit | Same rate | $0.16 / min |\n| Self-hosted | Yes | — |\n| EU data residency | Yes | — |",
+      "fi": "| | Omnia Voice | ElevenLabs Agents |\n| --- | --- | --- |\n| Rakennettu ensisijaisesti | Keskusteluun | Puhesynteesiin |\n| Äänenlaatu ja äänikirjasto | Hyvä | Luokkansa paras |\n| Äänen kloonaus | Saatavilla | Laajat mahdollisuudet |\n| Eri aksenttien ymmärtäminen puhelinlinjalla | Keskeinen tavoite suunnittelussa | — |\n| Kielen vaihtaminen kesken puhelun | Kyllä | — |\n| Työkalut, joilla agentti voi tehdä kutsuja järjestelmiisi | Kyllä | Kyllä |\n| Hinnoitteluyksikkö | Keskusteluminuutti | Keskusteluminuutti |\n| Mitä hinta kattaa | Puheentunnistus, päättely ja puhesynteesi | Vain ääni; LLM laskutetaan erikseen |\n| Kun samanaikaisten puhelujen enimmäismäärä ylittyy | Sama hinta | 0,16 $/min |\n| Ajo omassa ympäristössä | Kyllä | — |\n| Datan sijainti EU:ssa | Kyllä | — |"
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Checked against their published pricing in August 2026. ElevenLabs ships quickly, so\n  verify the right-hand column against their current documentation.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Tarkistimme tiedot elokuussa 2026 ElevenLabsin julkaiseman hinnoittelun perusteella.\n  ElevenLabs tekee muutoksia nopeaan tahtiin, joten tarkista oikean sarakkeen tiedot sen ajantasaisesta dokumentaatiosta.\n</Callout>"
+    },
+    {
+      "en": "## The honest summary",
+      "fi": "## Rehellinen yhteenveto"
+    },
+    {
+      "en": "If you want the finest voice, they have it. If you want an agent that understands\na Finnish caller, looks up their order, and books them in — that is a different\nproduct, and it is the one we built.",
+      "fi": "Jos haluat parhaan äänen, se löytyy ElevenLabsilta. Jos taas haluat agentin, joka ymmärtää suomalaista soittajaa, hakee hänen tilauksensa tiedot ja varaa hänelle ajan, tarvitset toisenlaisen tuotteen. Juuri sellaisen me rakensimme."
+    }
+  ]
+}

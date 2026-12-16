@@ -145,7 +145,7 @@ async function Cards({ items, cols = 3 }: { items: Card[]; cols?: 2 | 3 | 4 }) {
               href={href}
               className="mt-auto inline-flex items-center gap-1 pt-6 text-[15px] text-[color:var(--ov-text-soft)] transition-colors hover:text-[color:var(--ov-text)]"
             >
-              {t("Read in the guide")}
+              {t("home.readInTheGuide")}
               <ArrowUpRight aria-hidden className="size-4" strokeWidth={1.5} />
             </Link>
           )}
@@ -166,16 +166,16 @@ export function Section({ id, children }: { id: string; children: React.ReactNod
 /* ------------------------------------------------------- 02 use cases ---- */
 
 const useCases: Card[] = [
-  { icon: Headphones, title: "Customer service", body: "Resolve customer enquiries, manage orders and provide personalized support around the clock." },
-  { icon: TrendingUp, title: "Sales", body: "Qualify leads, engage prospects and turn customer interest into sales opportunities." },
-  { icon: Users, title: "Contact centers", body: "Extend service capacity, manage incoming demand and support human agents." },
-  { icon: CalendarCheck, title: "Scheduling and booking", body: "Check availability, schedule appointments, manage reservations and send reminders." },
+  { icon: Headphones, title: "home.customerService", body: "home.resolveCustomerEnquiriesManageOrders" },
+  { icon: TrendingUp, title: "home.sales", body: "home.qualifyLeadsEngageProspectsAnd" },
+  { icon: Users, title: "home.contactCenters", body: "home.extendServiceCapacityManageIncoming" },
+  { icon: CalendarCheck, title: "home.schedulingAndBooking", body: "home.checkAvailabilityScheduleAppointmentsManage" },
   {
     icon: Megaphone,
-    title: "Customer engagement",
-    body: "Reach customers proactively with personalized follow-ups, renewals and feedback calls, run as campaigns with calling windows and retries.",
+    title: "home.customerEngagement",
+    body: "home.reachCustomersProactivelyWithPersonalized",
   },
-  { icon: AppWindow, title: "Voice-enabled products", body: "Bring intelligent voice interactions directly into your websites, applications and services." },
+  { icon: AppWindow, title: "home.voiceEnabledProducts", body: "home.bringIntelligentVoiceInteractionsDirectly" },
 ];
 
 export async function UseCases() {
@@ -183,22 +183,22 @@ export async function UseCases() {
   return (
     <Section id="use-cases">
       <Head
-        eyebrow={t("Use cases")}
-        title={t("Improve customer experience. Drive growth. Increase efficiency.")}
-        mobileTitle={t("Better service. More sales. Less effort.")}
-        intro={t("Where teams put voice agents to work.")}
+        eyebrow={t("common.useCases")}
+        title={t("home.improveCustomerExperienceDriveGrowth")}
+        mobileTitle={t("home.betterServiceMoreSalesLess")}
+        intro={t("home.whereTeamsPutVoiceAgents")}
       />
       <Cards items={localize(useCases)} />
       {/* The use-case pages (config/use-cases.ts), one line each. */}
       <nav
-        aria-label={t("Use-case pages")}
+        aria-label={t("home.useCasePages")}
         className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[color:var(--ov-line)] px-5 py-6 md:px-10"
       >
         <Link
           href={href("/use-cases")}
           className={`font-mono text-[11px] uppercase tracking-[0.14em] ${muted} transition-colors hover:text-[color:var(--ov-text)]`}
         >
-          {t("See it in detail")}
+          {t("home.seeItInDetail")}
         </Link>
         {useCasePages.map((u) => (
           <Link
@@ -224,23 +224,23 @@ export async function UseCases() {
 const loop = [
   {
     step: "01",
-    title: "You describe it",
-    body: "“A receptionist for our dental clinic that books appointments in Finnish and English.”",
+    title: "home.youDescribeIt",
+    body: "common.aReceptionistForOurDental",
   },
   {
     step: "02",
-    title: "It builds it",
-    body: "It picks the models and voice, writes the agent and connects your tools.",
+    title: "home.itBuildsIt",
+    body: "home.itPicksTheModelsAnd",
   },
   {
     step: "03",
-    title: "It tests it",
-    body: "It runs simulated calls against it and fixes what fails.",
+    title: "home.itTestsIt",
+    body: "home.itRunsSimulatedCallsAgainst",
   },
   {
     step: "04",
-    title: "You make the final call",
-    body: "You talk to it. When it sounds right, it goes live on your number.",
+    title: "common.youMakeTheFinalCall",
+    body: "home.youTalkToItWhen",
   },
 ];
 
@@ -249,13 +249,13 @@ export async function BuildInYourEditor() {
   return (
     <Section id="code">
       <Head
-        eyebrow={t("Build with MCP")}
-        title={t("Your coding agent builds it. You make the final test call.")}
-        intro={t("Describe the agent in Claude, ChatGPT, Cursor or VS Code. Omnia's hosted MCP server does the rest.")}
+        eyebrow={t("common.buildWithMcp")}
+        title={t("home.yourCodingAgentBuildsIt")}
+        intro={t("home.describeTheAgentInClaude")}
       />
       <SwipeRow
         as="ol"
-        label={t("How the coding agent builds it")}
+        label={t("home.howTheCodingAgentBuilds")}
         wrapperClassName="border-b border-[color:var(--ov-line)]"
         className={`${swipeRow} md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4`}
       >
@@ -280,9 +280,9 @@ export async function BuildInYourEditor() {
               </span>
             ))}
           </div>
-          <h3 className={`mt-6 ${cardTitle}`}>{t("Connect your coding agent")}</h3>
+          <h3 className={`mt-6 ${cardTitle}`}>{t("home.connectYourCodingAgent")}</h3>
           <p className={`mt-2 ${cardBody}`}>
-            {t("Add one URL and sign in. No key to copy.")}
+            {t("home.addOneUrlAndSign")}
           </p>
           <McpConnect className="mt-8" />
         </div>
@@ -290,9 +290,9 @@ export async function BuildInYourEditor() {
           <span className={`self-start ${iconBox}`}>
             <Terminal aria-hidden className="size-[18px]" strokeWidth={1.5} />
           </span>
-          <h3 className={`mt-6 ${cardTitle}`}>{t("Or build on the API")}</h3>
+          <h3 className={`mt-6 ${cardTitle}`}>{t("home.orBuildOnTheApi")}</h3>
           <p className={`mt-2 ${cardBody}`}>
-            {t("REST, a JavaScript and React SDK, WebSocket and a CLI.")}
+            {t("home.restAJavascriptAndReact")}
           </p>
           {/* The code sample is desktop only: nobody copies a curl command
               on a phone, and the links below lead to the same examples. */}
@@ -301,10 +301,10 @@ export async function BuildInYourEditor() {
           </div>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
             {[
-              [msg("API reference"), `${GUIDE}/api-reference/introduction`],
+              [msg("home.apiReference"), `${GUIDE}/api-reference/introduction`],
               [msg("Web SDK"), `${GUIDE}/voice-sdk/overview`],
-              [msg("WebSocket"), `${GUIDE}/voice-sdk/websockets`],
-              [msg("Webhooks"), `${GUIDE}/voice-api/webhooks`],
+              [msg("home.websocket"), `${GUIDE}/voice-sdk/websockets`],
+              [msg("common.webhooks"), `${GUIDE}/voice-api/webhooks`],
             ].map(([label, href]) => (
               <Link
                 key={label}
@@ -320,14 +320,14 @@ export async function BuildInYourEditor() {
       </div>
       <div className="flex flex-col gap-6 border-t border-[color:var(--ov-line)] px-5 py-10 md:items-center md:px-10 md:text-center">
         <p className={`max-w-[60ch] text-[15px] ${muted}`}>
-          {t("Calls and campaigns always wait for your confirmation.")}
+          {t("home.callsAndCampaignsAlwaysWait")}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link href={REGISTER} className={btnPrimary}>
-            {t("Start building")}
+            {t("common.startBuilding")}
           </Link>
           <Link href={`${GUIDE}/voice-api/build-in-code`} className={btnSecondary}>
-            {t("Read the guide")}
+            {t("home.readTheGuide")}
           </Link>
         </div>
       </div>
@@ -338,10 +338,10 @@ export async function BuildInYourEditor() {
 /* ---------------------------------------- 08 trust, deployment, scale ---- */
 
 const trust: { icon: LucideIcon; title: string; body: string }[] = [
-  { icon: Server, title: "Deployment", body: "Cloud, dedicated and self-hosted options where supported." },
-  { icon: Globe, title: "Data residency", body: "EU and US regional workspaces on eligible plans." },
-  { icon: Database, title: "Data governance", body: "Configurable retention, own recording storage, GDPR export and deletion, audit logs." },
-  { icon: ShieldCheck, title: "Security", body: "Workspace roles, two-factor authentication, encrypted secrets and signed webhooks." },
+  { icon: Server, title: "home.deployment", body: "home.cloudDedicatedAndSelfHosted" },
+  { icon: Globe, title: "home.dataResidency", body: "home.euAndUsRegionalWorkspaces" },
+  { icon: Database, title: "home.dataGovernance", body: "home.configurableRetentionOwnRecordingStorage" },
+  { icon: ShieldCheck, title: "home.security", body: "home.workspaceRolesTwoFactorAuthentication" },
 ];
 
 // The same heading as every other section, then the four points side by side
@@ -351,18 +351,18 @@ export async function Trust() {
   return (
     <Section id="deployment">
       <Head
-        eyebrow={t("Trust, deployment and scale")}
-        title={t("Voice AI that meets your business requirements.")}
-        intro={t("Control over your infrastructure, customer data and access, from one agent to a full operation.")}
+        eyebrow={t("home.trustDeploymentAndScale")}
+        title={t("home.voiceAiThatMeetsYour")}
+        intro={t("home.controlOverYourInfrastructureCustomer")}
       >
         <Link href={href("/pricing")} className={btnSecondary}>
-          {t("See pricing")}
+          {t("home.seePricing")}
         </Link>
         <Link href={href("/contact")} className={btnSecondary}>
-          {t("Talk to sales")}
+          {t("common.talkToSales")}
         </Link>
       </Head>
-      <SwipeRow label={t("Trust, deployment and scale")} className={`${swipeRow} md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4`}>
+      <SwipeRow label={t("home.trustDeploymentAndScale")} className={`${swipeRow} md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-4`}>
         {localize(trust).map(({ icon: Icon, title, body }) => (
           <li key={title} className={`flex flex-col ${swipeItem} md:w-auto ${cell}`}>
             <span className={`self-start ${iconBox}`}>
@@ -384,9 +384,9 @@ export async function Trust() {
 // pricing card already answers "what will it cost". The lines are each in
 // their own language on purpose, so only the language names are translated.
 const meetLines = [
-  { who: "Aino", text: "Aloitetaan pilotin tilanteesta.", lang: msg("Finnish") },
-  { who: "Lauri", text: "Sales starts on Monday.", lang: msg("English") },
-  { who: "Sofia", text: "Vi behöver kalendern klar först.", lang: msg("Swedish") },
+  { who: "Aino", text: "Aloitetaan pilotin tilanteesta.", lang: msg("home.finnish") },
+  { who: "Lauri", text: "Sales starts on Monday.", lang: msg("home.english") },
+  { who: "Sofia", text: "Vi behöver kalendern klar först.", lang: msg("home.swedish") },
 ];
 
 async function MeetCard() {
@@ -410,14 +410,14 @@ async function MeetCard() {
           </div>
         ))}
         <p className="px-1 pt-1 text-[13px] text-[color:var(--ov-muted)]">
-          {rich(t("Action item: <item>Sofia, calendar sync for new hires</item>"), {
+          {rich(t("home.actionItemSofiaCalendarSync"), {
             item: (chunk) => <span className="text-[color:var(--ov-text)]">{chunk}</span>,
           })}
         </p>
       </div>
       <div className="px-3 pb-4 pt-5 md:px-4">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--ov-muted)]">
-          {t("Also from Omnia")}
+          {t("home.alsoFromOmnia")}
         </p>
         <h3 className="mt-2 flex items-center gap-1.5 text-lg">
           Omnia Meet
@@ -428,7 +428,7 @@ async function MeetCard() {
         </h3>
         <p className={`mt-1 ${cardBody}`}>
           {t(
-            "Our speech-to-text, in your meetings: notes, decisions and follow-ups from Zoom, Google Meet and Teams, in the languages your team speaks.",
+            "home.ourSpeechToTextIn",
           )}
         </p>
       </div>
@@ -443,16 +443,16 @@ export async function Evidence() {
       <section id="contact" className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} grid gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center`}>
           <div>
-            <h2 className={`max-w-[18ch] [text-wrap:balance] ${h2}`}>{t("Every call answered, on a plan that fits.")}</h2>
+            <h2 className={`max-w-[18ch] [text-wrap:balance] ${h2}`}>{t("home.everyCallAnsweredOnA")}</h2>
             <p className={`mt-6 max-w-[46ch] text-[17px] leading-relaxed ${muted}`}>
-              {t("Plans from $9 a month, everything included. Start free with 15 minutes.")}
+              {t("home.plansFrom9AMonth")}
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link href={REGISTER} className={btnPrimary}>
-                {t("Get started for free")}
+                {t("common.getStartedForFree")}
               </Link>
               <Link href={href("/contact")} className={btnSecondary}>
-                {t("Talk to sales")}
+                {t("common.talkToSales")}
               </Link>
             </div>
           </div>

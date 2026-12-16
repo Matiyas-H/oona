@@ -66,7 +66,7 @@ export default async function ContentPage({ params }: PageProps) {
       <header className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} px-5 py-16 md:px-10 md:py-24`}>
           <p className="mb-5 hidden font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--ov-muted)] md:block">
-            {isComparison ? t("Compare") : t("Legal")}
+            {isComparison ? t("common.compare") : t("common.legal")}
           </p>
           <h1 className="max-w-[22ch] font-heading text-[2.5rem] leading-[1.05] [text-wrap:balance] md:text-[4rem]">
             {page.title}
@@ -82,7 +82,7 @@ export default async function ContentPage({ params }: PageProps) {
             <p className="mt-6 max-w-[60ch] text-[15px] text-[color:var(--ov-muted)]">
               {rich(
                 t(
-                  "This is a translation for your convenience. If it differs from the <link>English version</link>, the English version applies.",
+                  "pages.detail.thisIsATranslationFor",
                 ),
                 {
                   link: (chunk) => (
@@ -113,18 +113,18 @@ export default async function ContentPage({ params }: PageProps) {
             >
               <div>
                 <h2 className="font-heading text-[1.75rem] leading-[1.15] md:text-[2.25rem]">
-                  {t("Try it on your own calls.")}
+                  {t("common.tryItOnYourOwn")}
                 </h2>
                 <p className="mt-2 text-[color:var(--ov-muted)]">
-                  {t("Start free with 15 minutes, or talk to us about your setup.")}
+                  {t("common.startFreeWith15Minutes")}
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Link href="https://dashboard.omnia-voice.com/register" className={btnPrimary}>
-                  {t("Get started for free")}
+                  {t("common.getStartedForFree")}
                 </Link>
                 <Link href={href("/contact")} className={btnSecondary}>
-                  {t("Talk to sales")}
+                  {t("common.talkToSales")}
                 </Link>
               </div>
             </div>
@@ -142,9 +142,9 @@ async function OtherComparisons({ current }: { current: string }) {
   const { t, href, localize } = await getI18n();
   const others = localize(comparisons.filter((c) => c.slug !== current));
   return (
-    <nav aria-label={t("Other comparisons")} className="border-b border-[color:var(--ov-line)]">
+    <nav aria-label={t("pages.detail.otherComparisons")} className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
-        <p className="px-5 pb-6 pt-12 text-[17px] font-medium md:px-10">{t("How Omnia Voice compares")}</p>
+        <p className="px-5 pb-6 pt-12 text-[17px] font-medium md:px-10">{t("pages.detail.howOmniaVoiceCompares")}</p>
         <ul className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] sm:grid-cols-2 lg:grid-cols-5">
           {others.map((c) => (
             <li key={c.slug} className="bg-[color:var(--ov-ground)]">

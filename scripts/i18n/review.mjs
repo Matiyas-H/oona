@@ -1,5 +1,5 @@
 // Has the model (openai.mjs), as a Finnish editor, read the Finnish against the English and
-// the glossary, and propose fixes. Nothing changes until you apply them:
+// the glossary (messages/fi.json, and the long pages' pairs in messages/content/), and propose fixes. Nothing changes until you apply them:
 //
 //   OPENAI_API_KEY=… node scripts/i18n/review.mjs           writes messages/review.json
 //   (read it; delete any fix you don't want, or edit its Finnish)
@@ -13,6 +13,8 @@
 
 import fs from "node:fs";
 import path from "node:path";
+
+import { englishPages, loadCatalog, loadPairs, readEnglishPage, saveCatalog, savePairs, tags, writeFinnishPage } from "./catalog.mjs";
 import { VOICE, complete, glossary, pool, readJson, root, writeJson } from "./openai.mjs";
 
 const args = process.argv.slice(2);
@@ -34,12 +36,10 @@ Leave out text that already reads as if it were written in Finnish: no synonyms 
 Glossary:
 ${glossary()}`;
 
-const tags = (s) => (s.match(/<\/?[a-z]+>|\{[a-zA-Z]+\}/g) || []).sort().join(" ");
-
 async function reviewStrings() {
-  const en = Object.keys(readJson("messages/en.json", {}));
-  const fi = readJson("messages/fi.json", {});
-  const pairs = en.filter((k) => fi[k] && fi[k] !== k).map((k) => ({ en: k, fi: fi[k] }));
+  const en = loadCatalog("en");
+  const fi = loadCatalog("fi");
+  const pairs = Object.keys(en).filter((id) => fi[id] && fi[id] !== en[id]).map((id) => ({ id, en: en[id], fi: fi[id] }));
   const batches = [];
   for (let size = 0, batch = []; pairs.length; ) {
     const p = pairs.shift();
@@ -50,32 +50,27 @@ async function reviewStrings() {
   const found = await pool(batches, 4, async (batch, i) => {
     const res = await complete(
       EDITOR,
-      `These are short texts from the site's interface and pages, as JSON. Return JSON: {"fixes": [{"en": the English exactly as given, "fi": the whole corrected Finnish, "why": the problem in a few English words}]}. Keep every <tag>, </tag> and {placeholder} exactly.\n\n${JSON.stringify(batch, null, 1)}`,
+      `These are short texts from the site's interface and pages, as JSON; each id says where on the site it is. Return JSON: {"fixes": [{"id": the id, "fi": the whole corrected Finnish, "why": the problem in a few English words}]}. Keep every <tag>, </tag> and {placeholder} exactly.\n\n${JSON.stringify(batch, null, 1)}`,
     );
     process.stdout.write(`strings ${i + 1}/${batches.length}\n`);
-    return (res.fixes || []).filter((f) => fi[f.en] && f.fi && f.fi !== fi[f.en]);
+    return (res.fixes || []).filter((f) => fi[f.id] && f.fi && f.fi !== fi[f.id]);
   });
-  return found.flat().map((f) => ({ kind: "string", en: f.en, was: fi[f.en], fi: f.fi, why: f.why }));
+  return found.flat().map((f) => ({ kind: "string", id: f.id, en: en[f.id], was: fi[f.id], fi: f.fi, why: f.why }));
 }
 
 async function reviewContent() {
-  const files = ["blog", "pages"].flatMap((dir) =>
-    fs
-      .readdirSync(path.join(root, "content/fi", dir))
-      .filter((f) => f.endsWith(".mdx"))
-      .map((f) => `${dir}/${f}`),
-  );
-  const found = await pool(files, 4, async (file) => {
-    const en = fs.readFileSync(path.join(root, "content", file), "utf8");
-    const fi = fs.readFileSync(path.join(root, "content/fi", file), "utf8");
+  const found = await pool(englishPages(), 4, async (page) => {
+    const { frontmatter, blocks } = loadPairs(page);
+    const list = [...Object.entries(frontmatter).map(([k, p]) => ({ id: k, ...p })), ...blocks.map((p, i) => ({ id: `b${i}`, ...p }))];
     const res = await complete(
       EDITOR,
-      `An MDX page and its Finnish translation. Return JSON: {"fixes": [{"find": a passage copied exactly from the Finnish, long enough to occur only once and no longer than one paragraph or table row, "replace": the corrected passage, "why": the problem in a few English words}]}. Keep Markdown, links, components and front matter keys exactly; translate prose only.\n\nENGLISH:\n${en}\n\nFINNISH:\n${fi}`,
+      `One page of the site, as English/Finnish pairs in page order (front matter fields first, then Markdown blocks). Return JSON: {"fixes": [{"id": the pair's id, "fi": the whole corrected Finnish of that pair, "why": the problem in a few English words}]}. Keep Markdown, links and components exactly; translate prose only.\n\n${JSON.stringify(list, null, 1)}`,
     );
-    process.stdout.write(`content ${file}\n`);
+    process.stdout.write(`content ${page}\n`);
+    const byId = Object.fromEntries(list.map((p) => [p.id, p]));
     return (res.fixes || [])
-      .filter((f) => f.find && f.replace !== undefined && f.find !== f.replace)
-      .map((f) => ({ kind: "content", file, find: f.find, replace: f.replace, why: f.why }));
+      .filter((f) => byId[f.id] && f.fi && f.fi !== byId[f.id].fi)
+      .map((f) => ({ kind: "content", page, id: f.id, en: byId[f.id].en, was: byId[f.id].fi, fi: f.fi, why: f.why }));
   });
   return found.flat();
 }
@@ -85,17 +80,15 @@ const CHECKER = `You check translations for a Finnish website. For each proposed
 async function verify() {
   const fixes = readJson(OUT, null);
   if (!fixes) throw new Error(`Nothing to verify: run the review first, which writes ${OUT}.`);
-  const strings = fixes.map((f, i) => [f, i]).filter(([f]) => f.kind === "string");
   const groups = [];
+  const strings = fixes.map((f, i) => [f, i]).filter(([f]) => f.kind === "string");
   for (let i = 0; i < strings.length; i += 40) groups.push({ items: strings.slice(i, i + 40) });
-  const byFile = {};
-  for (const [f, i] of fixes.map((f, i) => [f, i])) if (f.kind === "content") (byFile[f.file] ??= []).push([f, i]);
-  for (const [file, items] of Object.entries(byFile)) groups.push({ file, items });
+  const byPage = {};
+  for (const [f, i] of fixes.map((f, i) => [f, i])) if (f.kind === "content") (byPage[f.page] ??= []).push([f, i]);
+  for (const [page, items] of Object.entries(byPage)) groups.push({ page, items });
   await pool(groups, 4, async (g, n) => {
-    const list = g.items.map(([f, i]) =>
-      f.kind === "string" ? { id: i, english: f.en, previous: f.was, proposed: f.fi } : { id: i, previous: f.find, proposed: f.replace },
-    );
-    const context = g.file ? `The changes are passages of one page. Its English source:\n\n${fs.readFileSync(path.join(root, "content", g.file), "utf8")}\n\n` : "";
+    const list = g.items.map(([f, i]) => ({ id: i, english: f.en, previous: f.was, proposed: f.fi }));
+    const context = g.page ? `The changes are parts of one page. Its English source:\n\n${readEnglishPage(g.page)}\n\n` : "";
     const res = await complete(
       CHECKER,
       `${context}Return JSON: {"problems": [{"id": the change's id, "problem": one sentence in English}]}, listing only changes with a problem.\n\n${JSON.stringify(list, null, 1)}`,
@@ -112,28 +105,27 @@ async function verify() {
 function apply() {
   const fixes = readJson(OUT, null);
   if (!fixes) throw new Error(`Nothing to apply: run the review first, which writes ${OUT}.`);
-  const fi = readJson("messages/fi.json", {});
-  const problems = [];
+  const fi = loadCatalog("fi");
   const pages = {};
+  const problems = [];
   for (const f of fixes) {
-    if (f.kind === "string") {
-      if (!(f.en in fi)) problems.push(`no longer translated: ${f.en}`);
-      else if (tags(f.en) !== tags(f.fi)) problems.push(`tags or placeholders differ: ${f.en}`);
-      else fi[f.en] = f.fi;
+    if (tags(f.en) !== tags(f.fi)) problems.push(`tags or placeholders differ: ${f.page ?? ""} ${f.id}`);
+    else if (f.kind === "string") {
+      if (fi[f.id] !== f.was) problems.push(`changed since the review: ${f.id}`);
+      else fi[f.id] = f.fi;
     } else {
-      const rel = path.join("content/fi", f.file);
-      pages[rel] ??= fs.readFileSync(path.join(root, rel), "utf8");
-      const count = pages[rel].split(f.find).length - 1;
-      if (count !== 1) problems.push(`${f.file}: passage found ${count} times: ${f.find.slice(0, 60)}`);
-      else pages[rel] = pages[rel].replace(f.find, () => f.replace);
+      const pairs = (pages[f.page] ??= loadPairs(f.page));
+      const pair = f.id.startsWith("b") ? pairs.blocks[Number(f.id.slice(1))] : pairs.frontmatter[f.id];
+      if (!pair || pair.fi !== f.was) problems.push(`changed since the review: ${f.page} ${f.id}`);
+      else pair.fi = f.fi;
     }
   }
   if (problems.length) {
     console.error(`Nothing applied:\n- ${problems.join("\n- ")}`);
     process.exit(1);
   }
-  writeJson("messages/fi.json", fi);
-  for (const [rel, text] of Object.entries(pages)) fs.writeFileSync(path.join(root, rel), text);
+  saveCatalog("fi", fi);
+  for (const [page, pairs] of Object.entries(pages)) savePairs(page, pairs), writeFinnishPage(page);
   fs.rmSync(path.join(root, OUT));
   console.log(`Applied ${fixes.length} fixes.`);
 }

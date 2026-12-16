@@ -64,10 +64,10 @@ export function SwipeRow({
         {children}
       </Tag>
       <div className="flex items-center justify-end gap-2 border-t border-[color:var(--ov-line)] px-5 py-3 md:hidden">
-        <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label={t("Previous")} className={btn}>
+        <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label={t("swipeRow.previous")} className={btn}>
           <ArrowLeft className="size-4" />
         </button>
-        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label={t("Next")} className={btn}>
+        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label={t("swipeRow.next")} className={btn}>
           <ArrowRight className="size-4" />
         </button>
       </div>

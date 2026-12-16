@@ -1,0 +1,310 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Terms of Service",
+      "fi": "Käyttöehdot"
+    },
+    "description": {
+      "en": "Omnia-Voice Oy Terms of Service",
+      "fi": "Omnia-Voice Oy:n käyttöehdot"
+    }
+  },
+  "blocks": [
+    {
+      "en": "## Omnia-Voice Oy – Terms of Service",
+      "fi": "## Omnia-Voice Oy – käyttöehdot"
+    },
+    {
+      "en": "**Last Updated:** October 28, 2025",
+      "fi": "**Viimeksi päivitetty:** 28. lokakuuta 2025"
+    },
+    {
+      "en": "Welcome, and thank you for your interest in Omnia-Voice Oy (\"Omnia-Voice,\" \"we,\" \"us,\" or \"our\"). These Terms of Service (\"Terms\") apply to your access to and use of our website at https://omnia-voice.com, our hosted applications, platform, voice and AI services, and related offerings (collectively, the \"Services\").",
+      "fi": "Tervetuloa, ja kiitos kiinnostuksestasi Omnia-Voice Oy:tä (\"Omnia-Voice\", \"me\", \"meitä\" tai \"meidän\") kohtaan. Nämä käyttöehdot (\"Ehdot\") koskevat pääsyä verkkosivustollemme osoitteessa https://omnia-voice.com, ylläpitämiimme sovelluksiin, alustallemme, puhe- ja AI-palveluihimme sekä muihin niihin liittyviin palveluihimme ja niiden käyttöä (yhdessä \"Palvelut\")."
+    },
+    {
+      "en": "By clicking \"I Agree\", creating an account, or otherwise using our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms and our Privacy Policy (incorporated by reference).",
+      "fi": "Kun valitset ”Hyväksyn”, luot tilin tai käytät Palvelujamme muulla tavoin, vahvistat, että olet lukenut ja ymmärtänyt nämä Ehdot ja tietosuojakäytäntömme ja sitoudut noudattamaan niitä. Tietosuojakäytäntö on viittauksella liitetty osaksi näitä Ehtoja."
+    },
+    {
+      "en": "**If you do not agree to these Terms, do not use our Services.**",
+      "fi": "**Jos et hyväksy näitä Ehtoja, älä käytä Palvelujamme.**"
+    },
+    {
+      "en": "## 1. Service Overview",
+      "fi": "## 1. Palvelujen yleiskuvaus"
+    },
+    {
+      "en": "Omnia-Voice provides conversational voice and AI-powered solutions, tools, and integrations that allow users to interact with data, systems, and digital interfaces.",
+      "fi": "Omnia-Voice tarjoaa keskusteluun perustuvia puhe- ja tekoälyratkaisuja sekä työkaluja ja integraatioita, joiden avulla voit hyödyntää dataa ja käyttää järjestelmiä ja digitaalisia käyttöliittymiä vuorovaikutteisesti."
+    },
+    {
+      "en": "We may also provide software development tools for developers to build or extend features on the Services (\"Developer Tools\").",
+      "fi": "Voimme myös tarjota kehittäjille ohjelmistokehitystyökaluja (”Kehittäjätyökalut”), joilla voi rakentaa Palveluihin uusia ominaisuuksia tai laajentaa nykyisiä."
+    },
+    {
+      "en": "## 2. Eligibility",
+      "fi": "## 2. Käyttöedellytykset"
+    },
+    {
+      "en": "You must be at least 18 years old to use the Services. By using the Services, you warrant that:",
+      "fi": "Sinun on oltava vähintään 18-vuotias käyttääksesi Palveluja. Käyttämällä Palveluja vakuutat, että:"
+    },
+    {
+      "en": "- you are legally able to enter a binding contract, and\n- your use complies with applicable laws and regulations.",
+      "fi": "- sinulla on oikeus tehdä sitova sopimus ja\n- noudatat Palveluja käyttäessäsi sovellettavia lakeja ja määräyksiä."
+    },
+    {
+      "en": "If you use the Services on behalf of an organisation, the individual accepting these Terms confirms they are authorised to bind that organisation.",
+      "fi": "Jos käytät Palveluja organisaation puolesta, Ehdot hyväksyvä henkilö vahvistaa, että hänellä on valtuus hyväksyä Ehdot organisaatiota sitovasti."
+    },
+    {
+      "en": "## 3. Accounts and Security",
+      "fi": "## 3. Tilit ja tietoturva"
+    },
+    {
+      "en": "You may be required to register and provide accurate information. You are responsible for maintaining the confidentiality of your credentials and for all activity under your account.",
+      "fi": "Saatamme edellyttää, että rekisteröidyt ja annat paikkansapitävät tiedot. Vastaat siitä, että kirjautumistietosi pysyvät salassa, sekä kaikesta toiminnasta tililläsi."
+    },
+    {
+      "en": "You must notify us immediately of any suspected unauthorised use:",
+      "fi": "Sinun on ilmoitettava meille välittömästi kaikesta epäillystä luvattomasta käytöstä:"
+    },
+    {
+      "en": "📧 support@omnia-voice.com",
+      "fi": "📧 support@omnia-voice.com"
+    },
+    {
+      "en": "## 4. Permissions and Integrations",
+      "fi": "## 4. Luvat ja integraatiot"
+    },
+    {
+      "en": "Certain features require access to device functions or third-party applications (e.g., calendars, messaging systems, voice access). Declining permission may limit functionality.",
+      "fi": "Jotkin ominaisuudet tarvitsevat luvan käyttää laitteen toimintoja tai kolmannen osapuolen sovelluksia, kuten kalentereita, viestijärjestelmiä tai puhetoimintoja. Jos et anna lupaa, ominaisuudet voivat toimia rajoitetusti."
+    },
+    {
+      "en": "Omnia-Voice is not responsible for degraded performance caused by denied permissions.",
+      "fi": "Omnia-Voice ei vastaa suorituskyvyn heikkenemisestä, jos se johtuu siitä, ettet ole myöntänyt tarvittavaa lupaa."
+    },
+    {
+      "en": "## 5. License to Use the Services",
+      "fi": "## 5. Palvelujen käyttöoikeus"
+    },
+    {
+      "en": "We grant you a limited, non-exclusive, revocable license to access and use the Services for your internal and lawful purposes.",
+      "fi": "Myönnämme sinulle rajoitetun, ei-yksinomaisen ja peruutettavissa olevan käyttöoikeuden Palveluihin. Käyttöoikeus koskee vain sisäistä, lainmukaista käyttöä."
+    },
+    {
+      "en": "You may not:",
+      "fi": "Et saa:"
+    },
+    {
+      "en": "- copy, modify, reverse engineer, or create derivative works of the Services\n- bypass security controls or usage limits\n- resell or sublicense the Services unless expressly authorised",
+      "fi": "- kopioida tai muokata Palveluja, takaisinmallintaa niitä tai luoda niistä johdannaisteoksia\n- kiertää tietoturvatoimia tai käyttörajoituksia\n- jälleenmyydä Palveluja tai myöntää niihin alilisenssejä, ellei siihen ole nimenomaista lupaa"
+    },
+    {
+      "en": "If prohibited by law from using the Services, you may not use them.",
+      "fi": "Jos laki kieltää sinua käyttämästä Palveluja, et saa käyttää niitä."
+    },
+    {
+      "en": "## 6. Ownership and Intellectual Property",
+      "fi": "## 6. Omistusoikeus ja immateriaalioikeudet"
+    },
+    {
+      "en": "All content, software, data, and technology in the Services are owned by Omnia-Voice or our licensors. You obtain no ownership rights by using our Services.",
+      "fi": "Kaikki Palvelujen sisältö, ohjelmistot, data ja teknologia kuuluvat Omnia-Voicelle tai lisenssinantajillemme. Palvelujen käyttö ei anna sinulle omistusoikeutta niihin."
+    },
+    {
+      "en": "We reserve all rights not expressly granted to you in these Terms.",
+      "fi": "Pidätämme kaikki oikeudet, joita ei näissä Ehdoissa nimenomaisesti myönnetä sinulle."
+    },
+    {
+      "en": "## 7. Third-Party Services",
+      "fi": "## 7. Kolmannen osapuolen palvelut"
+    },
+    {
+      "en": "Our Services may integrate with third-party platforms. Their use is governed solely by those providers' terms and policies.",
+      "fi": "Palvelumme voivat sisältää integraatioita kolmansien osapuolten alustoihin. Näiden alustojen käyttöön sovelletaan ainoastaan niiden palveluntarjoajien ehtoja ja käytäntöjä."
+    },
+    {
+      "en": "We are not responsible for:",
+      "fi": "Emme vastaa:"
+    },
+    {
+      "en": "- the availability or accuracy of third-party services\n- any harm or loss caused by third-party content\n- AI output produced using third-party models",
+      "fi": "- kolmannen osapuolen palvelujen saatavuudesta tai paikkansapitävyydestä\n- vahingosta tai menetyksestä, joka johtuu kolmannen osapuolen sisällöstä\n- kolmansien osapuolten malleilla tuotetuista tekoälyn tuotoksista"
+    },
+    {
+      "en": "## 8. User Content",
+      "fi": "## 8. Käyttäjäsisältö"
+    },
+    {
+      "en": "You may submit content, including text, audio, files, prompts, and interactions (\"User Content\"). You retain all ownership of your User Content.",
+      "fi": "Voit toimittaa sisältöä, kuten tekstiä, ääntä, tiedostoja, prompteja ja vuorovaikutuksia (\"Käyttäjäsisältö\"). Säilytät kaikki omistusoikeudet Käyttäjäsisältöösi."
+    },
+    {
+      "en": "You grant Omnia-Voice a worldwide, royalty-free license to:",
+      "fi": "Myönnät Omnia-Voicelle maailmanlaajuisen, rojaltivapaan oikeuden:"
+    },
+    {
+      "en": "- host, store, display, process, analyse, and use User Content\n- generate outputs such as transcripts and AI-based responses\n- improve and operate the Services",
+      "fi": "- ylläpitää, tallentaa, näyttää, käsitellä, analysoida ja käyttää Käyttäjäsisältöä\n- tuottaa esimerkiksi litterointeja ja tekoälyn muodostamia vastauksia\n- parantaa ja ylläpitää Palveluja"
+    },
+    {
+      "en": "You are solely responsible for User Content and ensuring you have the rights to provide it.",
+      "fi": "Vastaat yksin Käyttäjäsisällöstä ja siitä, että sinulla on oikeus toimittaa se."
+    },
+    {
+      "en": "## 9. Prohibited Conduct",
+      "fi": "## 9. Kielletty toiminta"
+    },
+    {
+      "en": "You agree not to:",
+      "fi": "Sitoudut siihen, ettet:"
+    },
+    {
+      "en": "- violate any law or third-party rights\n- upload harmful, illegal, or deceptive content\n- attempt to manipulate or misuse AI models\n- interfere with Service operations or security\n- scrape, mine, or copy data except as permitted",
+      "fi": "- riko lakia tai kolmansien osapuolten oikeuksia\n- lataa Palveluihin haitallista, laitonta tai harhaanjohtavaa sisältöä\n- yritä manipuloida tai käyttää väärin tekoälymalleja\n- häiritse Palvelujen toimintaa tai tietoturvaa\n- haravoi, louhi tai kopioi dataa muutoin kuin sallitulla tavalla"
+    },
+    {
+      "en": "We may suspend or terminate accounts that violate these rules.",
+      "fi": "Jos rikot näitä sääntöjä, voimme keskeyttää tilisi käytön tai sulkea tilisi."
+    },
+    {
+      "en": "## 10. Changes to the Services",
+      "fi": "## 10. Palvelujen muutokset"
+    },
+    {
+      "en": "We may modify or discontinue parts of the Service at any time. We are not liable for changes that affect accessibility to User Content, so please retain backups of important data.",
+      "fi": "Voimme muuttaa Palvelujen osia tai lopettaa niiden tarjoamisen milloin tahansa. Emme vastaa muutoksista, jotka vaikuttavat siihen, miten pääset Käyttäjäsisältöön käsiksi. Säilytä siksi varmuuskopiot tärkeistä tiedoista."
+    },
+    {
+      "en": "## 11. Termination",
+      "fi": "## 11. Palvelujen käytön päättyminen"
+    },
+    {
+      "en": "You may stop using our Services at any time. We may suspend or terminate your access if you violate these Terms.",
+      "fi": "Voit lopettaa Palvelujemme käytön milloin tahansa. Jos rikot näitä Ehtoja, voimme estää pääsysi Palveluihin tilapäisesti tai pysyvästi."
+    },
+    {
+      "en": "Upon termination:",
+      "fi": "Käyttöoikeuden päättyessä:"
+    },
+    {
+      "en": "- your license to use the Services ends immediately\n- we may delete or restrict access to your content",
+      "fi": "- oikeutesi käyttää Palveluja lakkaa välittömästi\n- voimme poistaa sisältöäsi tai rajoittaa pääsyä siihen"
+    },
+    {
+      "en": "## 12. Disclaimers",
+      "fi": "## 12. Vastuuvapauslausekkeet"
+    },
+    {
+      "en": "The Services are provided \"as is\" and \"as available.\"",
+      "fi": "Palvelut tarjotaan ”sellaisina kuin ne ovat” ja ”saatavuuden mukaan”."
+    },
+    {
+      "en": "We do not guarantee that:",
+      "fi": "Emme takaa, että:"
+    },
+    {
+      "en": "- Services will be uninterrupted, error-free, secure, or accurate\n- AI-generated output will be correct or reliable",
+      "fi": "- Palvelut ovat keskeytyksettömiä, virheettömiä, turvallisia tai tarkkoja\n- tekoälyn tuotokset ovat oikeita tai luotettavia"
+    },
+    {
+      "en": "You use the Services at your own risk.",
+      "fi": "Käytät Palveluja omalla vastuullasi."
+    },
+    {
+      "en": "Nothing in this section limits rights that cannot be excluded under Finnish or EU law.",
+      "fi": "Tämä kohta ei rajoita oikeuksia, joita Suomen tai EU:n lainsäädännön mukaan ei voi poistaa."
+    },
+    {
+      "en": "## 13. Limitation of Liability",
+      "fi": "## 13. Vastuunrajoitus"
+    },
+    {
+      "en": "To the extent permitted by applicable law:",
+      "fi": "Sovellettavan lain sallimissa rajoissa:"
+    },
+    {
+      "en": "- Omnia-Voice shall not be liable for indirect, incidental, or consequential damages\n- Our maximum aggregate liability for claims relating to the Services is €100",
+      "fi": "- Omnia-Voice ei vastaa välillisistä, liitännäisistä tai seurannaisvahingoista\n- vastuumme kaikista Palveluihin liittyvistä vaatimuksista on yhteensä enintään 100 €"
+    },
+    {
+      "en": "These limitations apply regardless of legal theory.",
+      "fi": "Näitä rajoituksia sovelletaan riippumatta oikeudellisesta perusteesta."
+    },
+    {
+      "en": "## 14. Indemnification",
+      "fi": "## 14. Korvausvelvollisuus"
+    },
+    {
+      "en": "You agree to indemnify and hold harmless Omnia-Voice and its personnel from claims arising from:",
+      "fi": "Sitoudut korvaamaan Omnia-Voicelle ja sen henkilöstölle vaatimuksista aiheutuvat vahingot ja kustannukset sekä pitämään Omnia-Voicen ja sen henkilöstön vastuusta vapaina, jos vaatimukset johtuvat:"
+    },
+    {
+      "en": "- your misuse of the Services\n- your violation of these Terms\n- your infringement of rights of others",
+      "fi": "- käytät Palveluja väärin\n- rikot näitä Ehtoja\n- loukkaat muiden oikeuksia"
+    },
+    {
+      "en": "## 15. Privacy & Data Protection",
+      "fi": "## 15. Yksityisyys ja tietosuoja"
+    },
+    {
+      "en": "Our handling of personal data is governed by:",
+      "fi": "Henkilötietojen käsittelyyn sovelletaan seuraavaa tietosuojakäytäntöä:"
+    },
+    {
+      "en": "📄 **Omnia-Voice Oy Privacy Policy** (GDPR-compliant)  \nLocated at: https://omnia-voice.com/privacy",
+      "fi": "📄 **Omnia-Voice Oy:n tietosuojakäytäntö** (GDPR:n mukainen)  \nOsoitteessa: https://omnia-voice.com/privacy"
+    },
+    {
+      "en": "You agree to our processing of your data in accordance with that Policy.",
+      "fi": "Hyväksyt, että käsittelemme tietojasi kyseisen käytännön mukaisesti."
+    },
+    {
+      "en": "## 16. Governing Law & Dispute Resolution",
+      "fi": "## 16. Sovellettava laki ja riidanratkaisu"
+    },
+    {
+      "en": "These Terms are governed by the laws of Finland.",
+      "fi": "Näihin Ehtoihin sovelletaan Suomen lakia."
+    },
+    {
+      "en": "Any disputes shall be resolved in:",
+      "fi": "Mahdolliset riidat ratkaistaan tässä tuomioistuimessa:"
+    },
+    {
+      "en": "**District Court of Helsinki, Finland**",
+      "fi": "**Helsingin käräjäoikeus, Suomi**"
+    },
+    {
+      "en": "Nothing limits your rights to:",
+      "fi": "Mikään ei rajoita oikeuttasi:"
+    },
+    {
+      "en": "- file a complaint with a data protection authority\n- pursue mandatory consumer protections under EU law",
+      "fi": "- tehdä kantelu tietosuojaviranomaiselle\n- vedota EU-lainsäädännön pakottaviin kuluttajansuojasäännöksiin"
+    },
+    {
+      "en": "We may offer mediation where beneficial, but no binding U.S.-style arbitration applies.",
+      "fi": "Voimme tarjota sovittelua, jos siitä on hyötyä, mutta sitovaa yhdysvaltalaistyyppistä välimiesmenettelyä ei sovelleta."
+    },
+    {
+      "en": "## 17. Contact Information",
+      "fi": "## 17. Yhteystiedot"
+    },
+    {
+      "en": "**Omnia-Voice Oy**  \nHelsinki, Finland  \n📧 support@omnia-voice.com",
+      "fi": "**Omnia-Voice Oy**  \nHelsinki, Suomi  \n📧 support@omnia-voice.com"
+    },
+    {
+      "en": "## 18. Updates to These Terms",
+      "fi": "## 18. Ehtojen muuttaminen"
+    },
+    {
+      "en": "We may update these Terms when necessary. Material changes will be communicated in advance. Continued use of the Services after changes constitutes acceptance.",
+      "fi": "Voimme muuttaa näitä Ehtoja tarvittaessa. Ilmoitamme olennaisista muutoksista etukäteen. Jos jatkat Palvelujen käyttöä muutosten jälkeen, hyväksyt muutokset."
+    }
+  ]
+}

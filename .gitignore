@@ -45,6 +45,6 @@ next-env.d.ts
 .env.local
 
 .env
-# i18n: which file each string comes from (scripts/i18n/extract.mjs), rebuilt on every run
+# i18n: which files use each ID (scripts/i18n/check.mjs), rebuilt on every run
 /messages/.sources.json
 /messages/review.json

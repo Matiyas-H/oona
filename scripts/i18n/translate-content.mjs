@@ -1,91 +1,97 @@
-// Writes the Finnish versions of the blog posts and content pages (comparisons,
-// legal): content/blog/x.mdx → content/fi/blog/x.mdx, content/pages/x.mdx →
-// content/fi/pages/x.mdx.
+// Translates the long pages (blog posts, comparisons, legal) paragraph by
+// paragraph. Each English page in content/blog and content/pages has its
+// Finnish in messages/content/<blog|pages>/<slug>.json, as English/Finnish
+// pairs, and content/fi/… is generated from it.
 //
 //   OPENAI_API_KEY=… node scripts/i18n/translate-content.mjs
-//   … translate-content.mjs content/blog/x.mdx    only these files
-//   … translate-content.mjs --all                 every file again
+//   … translate-content.mjs blog/my-post        only these pages
 //
-// A file is translated again only when its English has changed since the last
-// run (messages/content-sources.json keeps a fingerprint of each). So a
-// Finnish file you correct by hand stays corrected until the English changes.
+// Only paragraphs (and title/description fields) whose English has no Finnish
+// yet are translated: a new paragraph, or one whose English was edited. For an
+// edited one, the model gets the Finnish of the paragraphs that were removed,
+// and keeps that wording where it still fits. Everything else on the page keeps
+// its Finnish. To correct the Finnish by hand, edit the "fi" of a pair in the
+// JSON and run node scripts/i18n/check.mjs, which regenerates content/fi.
 
-import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import {
+  PROSE_FRONTMATTER,
+  blocksOf,
+  englishPages,
+  frontmatterValue,
+  isProse,
+  loadPairs,
+  readEnglishPage,
+  savePairs,
+  splitPage,
+  writeFinnishPage,
+} from "./catalog.mjs";
+import { VOICE, complete, glossary, pool } from "./openai.mjs";
 
-import { VOICE, complete, glossary, pool, readJson, root, writeJson } from "./openai.mjs";
-
-const DIRS = ["content/blog", "content/pages"];
-const args = process.argv.slice(2);
-const all = args.includes("--all");
-const only = args.filter((a) => a.endsWith(".mdx"));
-
-const fingerprints = readJson("messages/content-sources.json", {});
-const hash = (text) => crypto.createHash("sha256").update(text).digest("hex").slice(0, 16);
-
-const files = DIRS.flatMap((dir) =>
-  fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".mdx")).map((f) => `${dir}/${f}`),
-).filter((f) => !only.length || only.includes(f));
-
-const todo = files.filter((f) => {
-  const target = f.replace(/^content\//, "content/fi/");
-  const source = fs.readFileSync(path.join(root, f), "utf8");
-  return all || only.length || !fs.existsSync(path.join(root, target)) || fingerprints[f] !== hash(source);
-});
-console.log(`${files.length} files, ${todo.length} to translate`);
+const only = process.argv.slice(2);
+const pages = englishPages().filter((p) => !only.length || only.includes(p));
 
 const system = `${VOICE}
 
-You are translating one MDX file of the website: a blog post, a comparison with a competitor, or a legal page (terms, privacy policy, cookie policy). Return the whole file, translated, and nothing else: no code fence around it, no comments.
-- Frontmatter (between the --- lines): translate only the values of title, description, metaTitle and metaDescription. Every other key and value stays exactly as it is (dates, authors, published, image…).
-- Keep all MDX and JSX exactly: components such as <Callout type="info"> and <CookieSettings />, their props, and their closing tags. Translate the text between them.
-- Keep Markdown structure: headings, lists, tables, emphasis, links. Translate link text; keep every URL exactly.
-- Code blocks and inline code stay as they are.
-- Quotes from named people are translated, keeping who said them.
+You are translating parts of one page of the website: a blog post, a comparison with a competitor, or a legal page (terms, privacy policy, cookie policy). You get the whole English page for context, the parts to translate (each a Markdown block: a paragraph, heading, list item, table row or a front matter field's text), and the Finnish of parts that were removed from the page since it was last translated.
+- If a part is an edited version of a removed part, start from that Finnish and change only what the edit requires.
+- Keep Markdown exactly: heading and list markers, table pipes, emphasis, links. Translate link text; keep every URL exactly.
+- Keep MDX components such as <Callout type="info"> and their props exactly; translate the text inside.
+- Inline code stays as it is.
 - Legal pages: precise, formal Finnish legal language. Do not add, drop or soften any obligation, right or condition. Keep company names, business IDs, addresses and email addresses exactly.
 - Comparison pages: keep every competitor fact and number exactly; do not add claims.
 
 Glossary:
-${glossary()}`;
+${glossary()}
 
-// Internal links point at the Finnish page: /pricing → /fi/pricing. Files
-// (/llms.txt, /images/…) and API routes stay as they are.
-const localize = (href) =>
-  /^\/(?!\/|api\/|fi(\/|$))[^.\s]*$/.test(href.split(/[?#]/)[0]) ? `/fi${href === "/" ? "" : href}` : href;
-const localizeLinks = (mdx) =>
-  mdx
-    .replace(/\]\((\/[^)\s]*)\)/g, (_, href) => `](${localize(href)})`)
-    .replace(/href="(\/[^"]*)"/g, (_, href) => `href="${localize(href)}"`);
+Return JSON {"<id>": "<Finnish>", …} with exactly the ids you were given.`;
 
-const count = (text, re) => (text.match(re) ?? []).length;
-const shape = (text) =>
-  [/^```/gm, /<[A-Z]\w*/g, /^#{1,6} /gm, /\]\(/g, /^---$/gm].map((re) => count(text, re)).join(",");
+// What a translation must keep: block type, links, components, table cells.
+const shape = (s) =>
+  [
+    (s.match(/^(#{1,6} |[-*] |\d+\. |\| |> )/) ?? [""])[0].trim(),
+    (s.match(/\]\(/g) ?? []).length,
+    (s.match(/<\/?[A-Z]\w*/g) ?? []).length,
+    (s.match(/\|/g) ?? []).length,
+  ].join(",");
 
 const failed = [];
-await pool(todo, 4, async (file) => {
-  const source = fs.readFileSync(path.join(root, file), "utf8");
-  let fi = (await complete(system, source, { json: false })).trim();
-  fi = fi.replace(/^```(?:mdx|md)?\n([\s\S]*)\n```$/, "$1");
-  fi = localizeLinks(fi) + "\n";
-  // The structure must survive translation: same code blocks, components,
-  // headings, links and frontmatter.
-  if (shape(fi) !== shape(source)) {
-    failed.push(`${file}: structure changed (${shape(source)} → ${shape(fi)})`);
-    return;
+await pool(pages, 4, async (page) => {
+  const source = splitPage(readEnglishPage(page));
+  const pairs = loadPairs(page);
+  const known = new Map(pairs.blocks.map((b) => [b.en, b.fi]));
+  const blocks = blocksOf(source).filter(isProse);
+  const fields = PROSE_FRONTMATTER.map((k) => [k, frontmatterValue(source.frontmatter, k)]).filter(([, v]) => v !== undefined);
+
+  const todo = {};
+  blocks.forEach((b, i) => !known.has(b) && (todo[`b${i}`] = b));
+  for (const [k, v] of fields) if (pairs.frontmatter[k]?.en !== v) todo[k] = v;
+  if (Object.keys(todo).length) {
+    const current = new Set(blocks);
+    const removed = pairs.blocks.filter((b) => !current.has(b.en));
+    for (const [k, v] of fields) if (pairs.frontmatter[k] && pairs.frontmatter[k].en !== v) removed.push(pairs.frontmatter[k]);
+    const out = await complete(
+      system,
+      `ENGLISH PAGE:\n${readEnglishPage(page)}\n\nREMOVED PARTS (English and their Finnish):\n${JSON.stringify(removed, null, 1)}\n\nTRANSLATE:\n${JSON.stringify(todo, null, 1)}`,
+    );
+    for (const [id, en] of Object.entries(todo)) {
+      const fi = typeof out[id] === "string" ? out[id].trim() : "";
+      if (!fi) failed.push(`${page} ${id}: no translation`);
+      else if (id.startsWith("b") && shape(fi) !== shape(en)) failed.push(`${page} ${id}: structure changed: ${fi.slice(0, 80)}`);
+      else if (id.startsWith("b")) known.set(en, fi);
+      else pairs.frontmatter[id] = { en, fi };
+    }
   }
-  const target = file.replace(/^content\//, "content/fi/");
-  fs.mkdirSync(path.dirname(path.join(root, target)), { recursive: true });
-  fs.writeFileSync(path.join(root, target), fi);
-  fingerprints[file] = hash(source);
-  console.log(`${target} written`);
+
+  // The page's order, and nothing it no longer has.
+  const seen = new Set();
+  pairs.blocks = blocks.filter((b) => known.has(b) && !seen.has(b) && seen.add(b)).map((en) => ({ en, fi: known.get(en) }));
+  for (const k of Object.keys(pairs.frontmatter)) if (!fields.some(([f]) => f === k)) delete pairs.frontmatter[k];
+  savePairs(page, pairs);
+  const missing = writeFinnishPage(page);
+  console.log(`${page}: ${Object.keys(todo).length} translated${missing.length ? `, ${missing.length} still missing` : ""}`);
 });
 
-writeJson(
-  "messages/content-sources.json",
-  Object.fromEntries(Object.entries(fingerprints).sort(([a], [b]) => a.localeCompare(b))),
-);
 if (failed.length) {
-  console.log(`Not written, run again to retry:\n${failed.map((f) => `  ${f}`).join("\n")}`);
+  console.log(`Not saved, run again to retry:\n${failed.map((f) => `  ${f}`).join("\n")}`);
   process.exitCode = 1;
 }

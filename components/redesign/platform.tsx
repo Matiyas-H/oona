@@ -39,14 +39,14 @@ async function TransferVisual() {
   const { t } = await getI18n();
   return (
     <div className="w-full max-w-xs space-y-2.5 text-[12.5px]">
-      <p className={`text-[11px] ${muted}`}>{t("Caller on hold · agent briefing Maria, support")}</p>
+      <p className={`text-[11px] ${muted}`}>{t("platform.callerOnHoldAgentBriefing")}</p>
       <p className="rounded-xl rounded-bl-sm bg-[color:var(--ov-ground)] px-3.5 py-2.5 leading-relaxed ring-1 ring-[color:var(--ov-line-strong)]">
-        {t("“Ada, order NW-10482. She wants delivery moved to Friday, and the slot is full.”")}
+        {t("platform.adaOrderNw10482She")}
       </p>
       <div className="flex items-center gap-2">
         <span className="h-px flex-1 bg-[color:var(--ov-line-strong)]" />
         <span className="rounded-full bg-[color:var(--ov-btn)] px-3 py-1 text-[11.5px] text-[color:var(--ov-btn-text)]">
-          {t("Connected to Maria")}
+          {t("platform.connectedToMaria")}
         </span>
         <span className="h-px flex-1 bg-[color:var(--ov-line-strong)]" />
       </div>
@@ -57,10 +57,10 @@ async function TransferVisual() {
 async function CallsVisual() {
   const { t } = await getI18n();
   const rows: [LucideIcon, string, string, string][] = [
-    [PhoneIncoming, t("Inbound"), t("Order status"), t("Answered, resolved")],
-    [PhoneIncoming, t("Inbound"), t("New booking"), t("Booked for Thursday")],
-    [PhoneOutgoing, t("Outbound"), t("Renewal reminder"), t("Phone menu, extension 214")],
-    [PhoneOutgoing, t("Outbound"), t("Renewal reminder"), t("Voicemail, retry at 14:10")],
+    [PhoneIncoming, t("platform.inbound"), t("platform.orderStatus"), t("platform.answeredResolved")],
+    [PhoneIncoming, t("platform.inbound"), t("platform.newBooking"), t("platform.bookedForThursday")],
+    [PhoneOutgoing, t("platform.outbound"), t("platform.renewalReminder"), t("platform.phoneMenuExtension214")],
+    [PhoneOutgoing, t("platform.outbound"), t("platform.renewalReminder"), t("platform.voicemailRetryAt1410")],
   ];
   return (
     <ul className="w-full max-w-xs divide-y divide-[color:var(--ov-line)] overflow-hidden rounded-xl border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-ground)]">
@@ -81,9 +81,9 @@ async function CallsVisual() {
 async function ActionsVisual() {
   const { t } = await getI18n();
   const rows: [LucideIcon, string, string][] = [
-    [Package, t("Order system"), t("NW-10482 found · ships Thursday")],
-    [CalendarCheck, t("Calendar"), t("Thu 14:30 booked")],
-    [UserRound, "CRM", t("Contact updated")],
+    [Package, t("platform.orderSystem"), t("platform.nw10482FoundShipsThursday")],
+    [CalendarCheck, t("platform.calendar"), t("platform.thu1430Booked")],
+    [UserRound, "CRM", t("platform.contactUpdated")],
   ];
   return (
     <ul className="w-full max-w-xs space-y-2">
@@ -110,7 +110,7 @@ async function PhoneSystemsVisual() {
   const { t } = await getI18n();
   const rows = [
     ["Twilio", "Telnyx", "Plivo"],
-    [t("Any SIP trunk"), t("Your PBX")],
+    [t("platform.anySipTrunk"), t("platform.yourPbx")],
     ["Amazon Connect", "Genesys"],
   ];
   return (
@@ -135,8 +135,8 @@ async function PhoneSystemsVisual() {
 async function ModelsVisual() {
   const { t } = await getI18n();
   const modes: { mode: string; how: string; chips: string[] }[] = [
-    { mode: t("Realtime"), how: t("Speech-to-speech"), chips: [t("Omnia's own"), "Gemini Live", "GPT-Live", "GPT Realtime"] },
-    { mode: t("Cascade"), how: t("STT → LLM → Voice"), chips: ["25+ STT", "50+ LLM", t("25+ voices"), t("Your own key")] },
+    { mode: t("platform.realtime"), how: t("platform.speechToSpeech"), chips: [t("platform.omniasOwn"), "Gemini Live", "GPT-Live", "GPT Realtime"] },
+    { mode: t("platform.cascade"), how: t("platform.sttLlmVoice"), chips: ["25+ STT", "50+ LLM", t("platform.n25Voices"), t("platform.yourOwnKey")] },
   ];
   return (
     <div className="w-full max-w-xs space-y-2">
@@ -167,7 +167,7 @@ async function ModelsVisual() {
           </div>
         </div>
       ))}
-      <p className={`pt-1 text-center text-[11.5px] ${muted}`}>{t("EU-hosted options · switch any time")}</p>
+      <p className={`pt-1 text-center text-[11.5px] ${muted}`}>{t("platform.euHostedOptionsSwitchAny")}</p>
     </div>
   );
 }
@@ -175,12 +175,12 @@ async function ModelsVisual() {
 async function MoreVisual() {
   const { t } = await getI18n();
   const items = [
-    t("Natural turn-taking"),
-    t("Outbound campaigns"),
-    t("Call analysis"),
-    t("Live listen and instruct"),
-    t("Website widget"),
-    t("Speech-to-text"),
+    t("platform.naturalTurnTaking"),
+    t("common.outboundCampaigns"),
+    t("platform.callAnalysis"),
+    t("platform.liveListenAndInstruct"),
+    t("platform.websiteWidget"),
+    t("platform.speechToText"),
   ];
   return (
     <div className="flex flex-wrap gap-2">
@@ -199,11 +199,11 @@ async function PrivacyVisual() {
   return (
     <div className="w-full max-w-xs space-y-2.5 text-[12.5px]">
       <p className="ml-auto w-fit max-w-[85%] rounded-xl rounded-br-sm bg-[color:var(--ov-ground)] px-3.5 py-2.5 ring-1 ring-[color:var(--ov-line-strong)]">
-        {rich(t("It's ada@<mask>••••••</mask>.com"), { mask: (chunk) => <span className={muted}>{chunk}</span> })}
+        {rich(t("platform.itsAdaCom"), { mask: (chunk) => <span className={muted}>{chunk}</span> })}
       </p>
       <p className={`flex w-fit items-center gap-2 rounded-xl rounded-bl-sm border border-dashed border-[color:var(--ov-line-strong)] px-3.5 py-2.5 ${muted}`}>
         <Lock className="size-3.5" />
-        {t("Email collected · encrypted · not in the transcript")}
+        {t("platform.emailCollectedEncryptedNotIn")}
       </p>
     </div>
   );
@@ -213,38 +213,38 @@ async function PrivacyVisual() {
 
 const cards: { title: string; body: string; Icon: LucideIcon; Visual: () => Promise<React.JSX.Element> }[] = [
   {
-    title: "Every model, never locked in",
-    body: "Realtime speech-to-speech from Omnia, Google or OpenAI, or your own mix of speech-to-text, LLM and voice. Switch any time.",
+    title: "platform.everyModelNeverLockedIn",
+    body: "platform.realtimeSpeechToSpeechFrom",
     Icon: Cpu,
     Visual: ModelsVisual,
   },
   {
-    title: "Cold and warm transfers",
-    body: "Straight through, or with a briefing first, so nobody repeats themselves.",
+    title: "platform.coldAndWarmTransfers",
+    body: "platform.straightThroughOrWithA",
     Icon: ArrowRightLeft,
     Visual: TransferVisual,
   },
   {
-    title: "Inbound and outbound calls",
-    body: "Answers every call. Calls lists, gets past phone menus, retries after voicemail.",
+    title: "platform.inboundAndOutboundCalls",
+    body: "platform.answersEveryCallCallsLists",
     Icon: PhoneCall,
     Visual: CallsVisual,
   },
   {
-    title: "Actions during the call",
-    body: "Looks up, books and updates in your systems while the caller waits.",
+    title: "platform.actionsDuringTheCall",
+    body: "platform.looksUpBooksAndUpdates",
     Icon: Workflow,
     Visual: ActionsVisual,
   },
   {
-    title: "Any phone system",
-    body: "The numbers you already have, on your carrier: Twilio, Telnyx, Plivo, any SIP trunk or PBX, Amazon Connect or Genesys.",
+    title: "platform.anyPhoneSystem",
+    body: "platform.theNumbersYouAlreadyHave",
     Icon: Network,
     Visual: PhoneSystemsVisual,
   },
   {
-    title: "Sensitive data kept out",
-    body: "Confirmed, encrypted and left out of transcripts.",
+    title: "platform.sensitiveDataKeptOut",
+    body: "platform.confirmedEncryptedAndLeftOut",
     Icon: Lock,
     Visual: PrivacyVisual,
   },
@@ -301,10 +301,10 @@ async function ModelProviders() {
     <div className="border-t border-[color:var(--ov-line)] py-10 md:px-10 md:py-14">
       <div className="mb-8 flex flex-col gap-3 px-5 md:mb-10 md:flex-row md:items-end md:justify-between md:px-0">
         <div>
-          <h3 className="text-xl md:text-2xl">{t("100+ models, from the companies that make them.")}</h3>
+          <h3 className="text-xl md:text-2xl">{t("platform.n100ModelsFromTheCompanies")}</h3>
           <p className={`mt-2 max-w-[52ch] text-[15px] leading-relaxed ${muted}`}>
             {t(
-              "Included in the price, or bring your own key for that provider. Pick per agent, add up to three backups, switch any time.",
+              "platform.includedInThePriceOr",
             )}
           </p>
         </div>
@@ -312,13 +312,13 @@ async function ModelProviders() {
           href={MODELS_PAGE}
           className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.08em] underline-offset-4 hover:underline"
         >
-          {t("See every model")}
+          {t("platform.seeEveryModel")}
           <ArrowUpRight aria-hidden className="size-3.5" />
         </a>
       </div>
       <div className="space-y-6">
-        <ProviderRow label={t("Included")} names={readyProviders} />
-        <ProviderRow label={t("Bring your own key")} names={ownAccountProviders} reverse />
+        <ProviderRow label={t("platform.included")} names={readyProviders} />
+        <ProviderRow label={t("common.bringYourOwnKey")} names={ownAccountProviders} reverse />
       </div>
     </div>
   );
@@ -329,9 +329,9 @@ export async function Platform() {
   return (
     <Section id="features">
       <Head
-        eyebrow={t("Contact-center work, handled")}
-        title={t("Everything an agent needs on a real call.")}
-        intro={t("Give your agents the intelligence, knowledge, connectivity and control to handle real customer interactions from start to finish.")}
+        eyebrow={t("platform.contactCenterWorkHandled")}
+        title={t("common.everythingAnAgentNeedsOn")}
+        intro={t("common.giveYourAgentsTheIntelligence")}
       />
       <ScrollCards
         items={localize(cards).map(({ title, body, Icon, Visual }) => ({
@@ -343,7 +343,7 @@ export async function Platform() {
       />
       <ModelProviders />
       <div className="flex flex-col gap-5 border-t border-[color:var(--ov-line)] px-6 py-8 md:flex-row md:items-center md:px-10">
-        <h3 className="shrink-0 text-[17px]">{t("And more")}</h3>
+        <h3 className="shrink-0 text-[17px]">{t("platform.andMore")}</h3>
         <MoreVisual />
       </div>
     </Section>

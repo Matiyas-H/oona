@@ -3,38 +3,55 @@
 The site is in English and Finnish. English pages keep their URLs (`/pricing`);
 Finnish ones are under `/fi` (`/fi/pricing`). Every page exists in both.
 
+All copy lives here, not in the code. The code only names it by ID:
+`t("hero.voiceAiForCustomerExperience")`.
+
 | File | What it is |
 |---|---|
-| `en.json` | Every English string on the site, generated from the code. Don't edit. |
-| `fi.json` | The Finnish for each of them. Edit freely: fixes made here are kept. |
-| `client.json` | Which strings the browser needs (generated). |
+| `en.json` | The English for every ID. **Edit the English copy here.** |
+| `fi.json` | The Finnish for the same IDs, on the same lines as in `en.json`, so the two files can be compared side by side. Edit freely. |
+| `fi.lock.json` | For each ID, the English its Finnish was written from. When the English changes, the check lists the ID and `translate.mjs` updates its Finnish (generated). |
+| `content/<blog\|pages>/<slug>.json` | The long pages (blog posts, comparisons, legal): each paragraph's English and Finnish as a pair. Edit the Finnish here. |
+| `client.json` | Which IDs the browser needs (generated). |
 | `glossary.md` | The terms and style every translation follows. |
-| `content-sources.json` | Fingerprints of the English blog, comparison and legal pages, so only changed ones are translated again (generated). |
-| `../content/fi/` | The Finnish blog posts, comparison and legal pages. Edit freely. |
 
-## When you change English copy
+The long pages are written in MDX in `../content/blog` and `../content/pages`, in English.
+`../content/fi/` is generated from the English page and its pairs: don't edit it.
+
+Names that read the same in every language (Omnia Voice, plan names, model and partner names) stay in the code; `scripts/i18n/check.mjs` keeps the list.
+
+## Changing copy
 
 ```sh
-node scripts/i18n/extract.mjs --check        # updates en.json; lists any visible text not marked for translation
-OPENAI_API_KEY=… node scripts/i18n/translate.mjs           # translates new strings into fi.json
-OPENAI_API_KEY=… node scripts/i18n/translate-content.mjs   # translates new or changed content/ pages
-OPENAI_API_KEY=… node scripts/i18n/review.mjs              # an editor pass: proposes fixes in messages/review.json
-OPENAI_API_KEY=… node scripts/i18n/review.mjs --verify     # a second call checks each fix against the English and notes any problem as "check"
+# 1. Edit the English: messages/en.json, or content/<blog|pages>/*.mdx for a long page.
+#    New copy: add an ID to en.json and use it in the code with t("…").
+node scripts/i18n/check.mjs                                # what's missing, unused, or needs translating
+OPENAI_API_KEY=… node scripts/i18n/translate.mjs           # new IDs, and IDs whose English changed
+OPENAI_API_KEY=… node scripts/i18n/translate-content.mjs   # new or changed paragraphs of the long pages
+node scripts/i18n/check.mjs                                # again: should say No problems
+```
+
+For an ID whose English changed, `translate.mjs` doesn't start over: it gets the old English, the old Finnish and the new English, and changes the Finnish only as much as the edit needs, so reviewed wording stays. The long pages work the same way, paragraph by paragraph.
+
+Editor pass, any time:
+
+```sh
+OPENAI_API_KEY=… node scripts/i18n/review.mjs              # proposes fixes in messages/review.json
+OPENAI_API_KEY=… node scripts/i18n/review.mjs --verify     # a second call checks each fix against the English ("check")
 node scripts/i18n/review.mjs --apply                       # after you've read them and deleted the ones you don't want
 ```
 
 Commit `messages/` and `content/fi/` with the change, so the Finnish can be read in the pull request.
-A string without a Finnish translation shows in English, so a missed run never breaks a page.
+An ID with no Finnish yet shows in English, so a missed run never breaks a page.
 
 ## In the code
 
-Strings are keyed by their English text.
-
 - Server components: `const { t, href, localize } = await getI18n()` (`lib/i18n/server.ts`).
 - Client components: `const { t, href, localize } = useI18n()` (`lib/i18n/client.tsx`); `useSitePath()` instead of `usePathname()`.
-- `t("Talk to sales")` for a string, `t("{name} logo", { name })` with a value in it, `rich(t("Read the <link>guide</link>"), { link: … })` for a sentence with a link in it.
-- `localize(data)` for config data: it translates the prose fields (`title`, `body`, `question`…) and points `href`s at the page in the current language.
+- `t("pages.contact.talkToSales")` for a piece of copy, `t("common.logo", { name })` with a value in it, `rich(t("pages.contact.ratherBuildItYourselfStart"), { link: … })` for a sentence with a link in it.
+- Data (`config/`): prose fields (`title`, `body`, `question`…) hold IDs, and `localize(data)` swaps in the text and points `href`s at the page in the current language.
 - `href("/contact")` for internal links: `/contact` or `/fi/contact`.
+- IDs are `<page or component>.<camelCaseOfTheEnglish>`; copy used in several places is under `common`.
 
 ## Reviewing
 
@@ -47,6 +64,6 @@ Claude Code read the proposals in both passes, rejected or rewrote the bad ones 
 
 After that, Claude Code rewrote about 270 strings by hand as Finnish copy rather than translation: the homepage, pricing, contact, and the product and use-case pages. Those strings are shorter and plainer than the model output; when `review.mjs` proposes changes to them, prefer keeping the hand-written version unless the proposal fixes a real error. No native speaker has checked any of it yet.
 
-A native speaker should still read the glossary first, then the pages. To change a term everywhere, fix it in the glossary and run `review.mjs`: it proposes the change wherever the old wording appears. Don't use `--all` for that: it translates everything again from scratch, which throws away the reviewed fixes.
+A native speaker should still read the glossary first, then the pages. To change a term everywhere, fix it in the glossary and run `review.mjs`: it proposes the change wherever the old wording appears. 
 
 The Finnish legal pages say that the English version applies.

@@ -109,7 +109,7 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
               }}
             >
               <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${muted}`}>
-                {t("Question {number} / {total}", {
+                {t("faqStack.question", {
                   number: String(i + 1).padStart(2, "0"),
                   total: String(n).padStart(2, "0"),
                 })}
@@ -124,7 +124,7 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label={t("Previous question")}
+          aria-label={t("faqStack.previousQuestion")}
           className="grid size-11 place-items-center rounded-[2px] border border-[color:var(--ov-line-strong)] transition-colors hover:border-[color:var(--ov-line-stronger)]"
         >
           <ArrowLeft className="size-4" />
@@ -134,10 +134,10 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
           onClick={() => go(1, 1)}
           className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[color:var(--ov-btn)] px-5 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-btn-text)] transition-colors hover:bg-[color:var(--ov-btn-hover)]"
         >
-          {t("Next question")}
+          {t("faqStack.nextQuestion")}
           <ArrowRight className="size-4" />
         </button>
-        <p className={`ml-auto hidden text-[13px] sm:block ${muted}`}>{t("Swipe the card, or use the arrows")}</p>
+        <p className={`ml-auto hidden text-[13px] sm:block ${muted}`}>{t("faqStack.swipeTheCardOrUse")}</p>
       </div>
     </div>
   );

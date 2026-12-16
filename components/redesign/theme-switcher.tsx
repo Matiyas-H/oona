@@ -16,8 +16,8 @@ export const themeBootScript = `(function(){try{var r=document.currentScript.par
 
 type Theme = "dark" | "light";
 const themes: { id: Theme; label: string }[] = [
-  { id: "dark", label: "Dark" },
-  { id: "light", label: "Light" },
+  { id: "dark", label: "themeSwitcher.dark" },
+  { id: "light", label: "themeSwitcher.light" },
 ];
 
 // The theme lives on .ov-root's data-theme (the boot script may set it before
@@ -54,8 +54,8 @@ export function ThemeSwitcher() {
   }
 
   return (
-    <div role="radiogroup" aria-label={t("Colour theme")} className="flex items-center gap-3">
-      <span>{t("Theme")}</span>
+    <div role="radiogroup" aria-label={t("themeSwitcher.colourTheme")} className="flex items-center gap-3">
+      <span>{t("themeSwitcher.theme")}</span>
       <div className="flex rounded-[2px] border border-[color:var(--ov-line-strong)] p-0.5">
         {themes.map((option) => (
           <button

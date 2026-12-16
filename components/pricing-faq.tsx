@@ -11,39 +11,39 @@ import { HeaderSection } from "./shared/header-section";
 export const pricingFaqData = [
   {
     id: "item-1",
-    question: "What do I get with the free plan?",
+    question: "pricingFaq.whatDoIGetWith",
     answer:
-      "Our free plan includes 120 credits per month (approximately 15 minutes of voice and 30 minutes of speech-to-text), 1 agent, and 2 concurrent connections. It's perfect for trying out the platform.",
+      "pricingFaq.ourFreePlanIncludes120",
   },
   {
     id: "item-2",
-    question: "What are credits and how do they work?",
+    question: "pricingFaq.whatAreCreditsAndHow",
     answer:
-      "Credits are our unified billing unit. Voice generation costs approximately 8 credits per minute, while speech-to-text costs about 4 credits per minute. All plans include a monthly credit allowance that refreshes each billing cycle.",
+      "pricingFaq.creditsAreOurUnifiedBilling",
   },
   {
     id: "item-3",
-    question: "Do you offer annual billing?",
+    question: "pricingFaq.doYouOfferAnnualBilling",
     answer:
-      "Yes, we offer annual billing with a 17% discount on all paid plans. For example, the Pro plan is $99/month or $990/year (saving $198 annually).",
+      "pricingFaq.yesWeOfferAnnualBilling",
   },
   {
     id: "item-4",
-    question: "What is credit rollover?",
+    question: "pricingFaq.whatIsCreditRollover",
     answer:
-      "Starting with the Pro plan, unused credits roll over to the next month. Pro allows 1 month rollover, Scale allows 2 months, and Business/Business Plus allow 3 months of rollover.",
+      "pricingFaq.startingWithTheProPlan",
   },
   {
     id: "item-5",
-    question: "What does concurrency mean?",
+    question: "pricingFaq.whatDoesConcurrencyMean",
     answer:
-      "Concurrency refers to the number of simultaneous voice sessions your account can handle. Higher plans support more concurrent connections, from 2 on Free up to 100+ on Enterprise.",
+      "pricingFaq.concurrencyRefersToTheNumber",
   },
   {
     id: "item-6",
-    question: "Can I upgrade or downgrade my plan?",
+    question: "pricingFaq.canIUpgradeOrDowngrade",
     answer:
-      "Yes, you can change your plan at any time. When upgrading, you'll get immediate access to the new features. When downgrading, changes take effect at your next billing cycle.",
+      "pricingFaq.yesYouCanChangeYour",
   },
 ];
 
@@ -52,10 +52,10 @@ export async function PricingFaq() {
   return (
     <section className="container max-w-4xl py-16">
       <HeaderSection
-        label={t("FAQ")}
-        title={t("Frequently Asked Questions")}
+        label={t("common.faq")}
+        title={t("pricingFaq.frequentlyAskedQuestions")}
         subtitle={t(
-          "Explore our comprehensive FAQ to find quick answers to common inquiries. If you need further assistance, don't hesitate to contact us for personalized help.",
+          "pricingFaq.exploreOurComprehensiveFaqTo",
         )}
       />
 

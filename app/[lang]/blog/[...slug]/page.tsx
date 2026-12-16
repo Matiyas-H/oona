@@ -68,7 +68,7 @@ export default async function PostPage({ params }: PostPageProps) {
       <header className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} px-5 pb-14 pt-10 md:px-10 md:pb-20 md:pt-14`}>
           <Link href={href("/blog")} className={textLink}>
-            {t("All posts")}
+            {t("pages.blog.detail.allPosts")}
           </Link>
           <h1 className="mt-10 max-w-[22ch] font-heading text-[2.5rem] leading-[1.02] tracking-[-0.02em] md:text-[4rem]">
             {post.title}
@@ -101,13 +101,13 @@ export default async function PostPage({ params }: PostPageProps) {
       <div className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} flex flex-wrap items-center justify-between gap-6 px-5 py-10 md:px-10`}>
           <Link href={href("/blog")} className={textLink}>
-            {t("All posts")}
+            {t("pages.blog.detail.allPosts")}
           </Link>
           <Link
             href="https://dashboard.omnia-voice.com/register"
             className={btnPrimary}
           >
-            {t("Start building")}
+            {t("common.startBuilding")}
           </Link>
         </div>
       </div>

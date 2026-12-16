@@ -10,9 +10,9 @@ import { getI18n } from "@/lib/i18n/server";
 export function generateMetadata() {
   return pageMetadata({
     path: "/blog",
-    title: "Voice AI Blog: Case Studies and Guides",
+    title: "pages.blog.voiceAiBlogCaseStudies",
     description:
-      "Case studies and practical writing on voice AI for IT support, healthcare and customer service, from the Omnia Voice team in Helsinki.",
+      "pages.blog.caseStudiesAndPracticalWriting",
   });
 }
 
@@ -27,11 +27,11 @@ export default async function BlogPage() {
       <section className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} px-5 py-16 md:px-10 md:py-24`}>
           <h1 className="font-heading text-[3rem] leading-[0.95] tracking-[-0.02em] md:text-[5rem]">
-            {t("Blog.")}
+            {t("pages.blog.blog")}
           </h1>
           <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-[color:var(--ov-muted)] md:text-xl">
             {t(
-              "Notes on voice AI in production: what we build, what our customers run, and how our partners ship it.",
+              "pages.blog.notesOnVoiceAiIn",
             )}
           </p>
         </div>
@@ -64,7 +64,7 @@ export default async function BlogPage() {
                 </div>
                 <span className="self-end text-[15px] text-[color:var(--ov-accent)] md:self-center">
                   <span className="border-b border-[color:var(--ov-accent-line)] pb-0.5 transition-colors group-hover:border-[color:var(--ov-accent)]">
-                    {t("Read")}
+                    {t("pages.blog.read")}
                   </span>
                 </span>
               </Link>

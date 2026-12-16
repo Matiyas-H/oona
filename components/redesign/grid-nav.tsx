@@ -52,17 +52,17 @@ export function GridNav({ menus: nav }: { menus: NavData }) {
   const menus: Menu[] = [
     {
       id: "product",
-      label: t("Product"),
+      label: t("common.product"),
       base: href("/product"),
-      overview: t("All of the platform"),
+      overview: t("gridNav.allOfThePlatform"),
       columns: nav.product,
       width: "w-[820px]",
     },
     {
       id: "use-cases",
-      label: t("Use cases"),
+      label: t("common.useCases"),
       base: href("/use-cases"),
-      overview: t("All use cases"),
+      overview: t("gridNav.allUseCases"),
       columns: nav.useCases,
       width: "w-[560px]",
     },
@@ -121,7 +121,7 @@ export function GridNav({ menus: nav }: { menus: NavData }) {
   return (
     <header className="sticky top-0 z-40 border-b border-[color:var(--ov-line)] bg-[color:var(--ov-ground-glass)] backdrop-blur">
       <nav
-        aria-label={t("Main")}
+        aria-label={t("gridNav.main")}
         className="mx-auto flex h-14 max-w-screen-xl border-x border-[color:var(--ov-line)]"
       >
         <Link
@@ -231,7 +231,7 @@ export function GridNav({ menus: nav }: { menus: NavData }) {
             href={LOGIN_URL}
             className={`hidden items-center whitespace-nowrap border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text-soft)] transition-colors hover:bg-[color:var(--ov-hover)] hover:text-[color:var(--ov-text)] ${wide.show}`}
           >
-            {t("Log in")}
+            {t("gridNav.logIn")}
           </Link>
           <LanguageSwitch
             compact
@@ -241,14 +241,14 @@ export function GridNav({ menus: nav }: { menus: NavData }) {
             href={REGISTER_URL}
             className="flex items-center whitespace-nowrap border-l border-[color:var(--ov-line)] px-5 text-[15px] text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-line-stronger)]"
           >
-            {t("Start building")}
+            {t("common.startBuilding")}
           </Link>
           <button
             type="button"
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="ov-mobile-menu"
-            aria-label={menuOpen ? t("Close menu") : t("Open menu")}
+            aria-label={menuOpen ? t("gridNav.closeMenu") : t("gridNav.openMenu")}
             className={`grid w-14 place-items-center border-l border-[color:var(--ov-line)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--ov-accent)] ${wide.hide}`}
           >
             {/* Three bars that fold into a cross. */}
@@ -358,7 +358,7 @@ export function GridNav({ menus: nav }: { menus: NavData }) {
               </li>
             );
           })}
-          {[...links, { title: t("Log in"), href: LOGIN_URL, current: false }].map((link) => (
+          {[...links, { title: t("gridNav.logIn"), href: LOGIN_URL, current: false }].map((link) => (
             <li key={link.title}>
               <Link
                 href={link.href}

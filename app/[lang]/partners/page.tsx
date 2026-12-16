@@ -9,9 +9,9 @@ import { pageMetadata } from "@/lib/metadata";
 export function generateMetadata() {
   return pageMetadata({
     path: "/partners",
-    title: "Voice AI Implementation Partners",
+    title: "pages.partners.voiceAiImplementationPartners",
     description:
-      "Our partners bring the integrations, infrastructure, implementation expertise, and ongoing care that makes voice AI work in production.",
+      "pages.partners.ourPartnersBringTheIntegrations",
   });
 }
 
@@ -27,11 +27,11 @@ export default async function PartnersPage() {
       <section id="partners" className="border-b border-[color:var(--ov-line)]">
         <div className={`${frame} px-5 py-16 md:px-10 md:py-24`}>
           <h1 className="font-heading text-[3rem] leading-[0.95] tracking-[-0.02em] md:text-[5rem]">
-            {t("Partners.")}
+            {t("pages.partners.partners")}
           </h1>
           <p className="mt-8 max-w-[56ch] text-lg leading-relaxed text-[color:var(--ov-muted)] md:text-xl">
             {t(
-              "Our partners bring everything around our technology: the integrations, the infrastructure, the implementation expertise, and the ongoing care that makes voice AI work in production over the long term. Depending on what your project needs, one or more of them may be exactly who you need to talk to.",
+              "pages.partners.ourPartnersBringEverythingAround",
             )}
           </p>
         </div>
@@ -51,7 +51,7 @@ export default async function PartnersPage() {
                 >
                   <Image
                     src={p.logo}
-                    alt={t("{name} logo", { name: p.name })}
+                    alt={t("common.logo", { name: p.name })}
                     width={180}
                     height={96}
                     className="h-full w-auto max-w-full object-contain"
@@ -76,7 +76,7 @@ export default async function PartnersPage() {
 
               <div className="px-5 py-10 md:px-10">
                 <p className="max-w-[62ch] text-lg leading-relaxed">{p.content}</p>
-                <h3 className="mt-8 text-sm text-[color:var(--ov-muted)]">{t("Their clients include")}</h3>
+                <h3 className="mt-8 text-sm text-[color:var(--ov-muted)]">{t("pages.partners.theirClientsInclude")}</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {p.clients.split(", ").map((c) => (
                     <li key={c} className="border border-[color:var(--ov-line-strong)] px-3 py-1 text-sm">
@@ -97,11 +97,11 @@ export default async function PartnersPage() {
         <div className={`${frame} grid md:grid-cols-[minmax(0,1fr)_auto]`}>
           <div className="px-5 py-12 md:px-10 md:py-16">
             <h2 className="font-heading text-[2rem] leading-[1.05] md:text-[2.75rem]">
-              {t("Become a partner.")}
+              {t("pages.partners.becomeAPartner")}
             </h2>
             <p className="mt-4 max-w-[60ch] text-lg text-[color:var(--ov-muted)]">
               {t(
-                "We work with implementation partners, resellers, and technology companies who are building voice AI into their products and services across the Nordics and beyond. If that sounds like you, we would like to hear from you.",
+                "pages.partners.weWorkWithImplementationPartners",
               )}
             </p>
           </div>
@@ -109,7 +109,7 @@ export default async function PartnersPage() {
             href={href("/contact")}
             className="flex items-center justify-center border-t border-[color:var(--ov-line)] px-12 py-6 font-medium text-[color:var(--ov-text)] transition-colors hover:bg-[color:var(--ov-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[color:var(--ov-accent)] md:border-l md:border-t-0"
           >
-            {t("Get in touch")}
+            {t("pages.partners.getInTouch")}
           </Link>
         </div>
       </section>
