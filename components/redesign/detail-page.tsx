@@ -7,6 +7,7 @@ import { useCases } from "@/config/use-cases";
 import { btnPrimary, btnSecondary } from "@/components/redesign/buttons";
 import { frame } from "@/components/redesign/frame";
 import { detailIcons } from "@/components/redesign/detail-icons";
+import { getI18n } from "@/lib/i18n/server";
 
 const REGISTER = "https://dashboard.omnia-voice.com/register";
 const muted = "text-[color:var(--ov-muted)]";
@@ -26,8 +27,8 @@ function Band({ children, label }: { children: React.ReactNode; label?: string }
 
 // A use-case page (/use-cases/<slug>) or a product page (/product/<slug>):
 // the same sections, with the section it belongs to in the eyebrow and the
-// links to its siblings at the end.
-export function DetailArticle({
+// links to its siblings at the end. The page and section come translated.
+export async function DetailArticle({
   page: u,
   section,
   more,
@@ -36,6 +37,7 @@ export function DetailArticle({
   section: { href: string; label: string };
   more: React.ReactNode;
 }) {
+  const { t, href } = await getI18n();
   return (
     <article>
       <header className="border-b border-[color:var(--ov-line)]">
@@ -53,17 +55,17 @@ export function DetailArticle({
           <p className={`mt-6 max-w-[60ch] text-lg leading-relaxed md:text-xl ${muted}`}>{u.intro}</p>
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <Link href={REGISTER} className={btnPrimary}>
-              Get started for free
+              {t("common.getStartedForFree")}
             </Link>
-            <Link href="/contact" className={btnSecondary}>
-              Talk to sales
+            <Link href={href("/contact")} className={btnSecondary}>
+              {t("common.talkToSales")}
             </Link>
           </div>
         </div>
       </header>
 
-      <Band label="What it does">
-        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>What it does</h2>
+      <Band label={t("detailPage.whatItDoes")}>
+        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>{t("detailPage.whatItDoes")}</h2>
         <ul className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] md:grid-cols-2">
           {u.does.map(({ icon, title, body }) => {
             const Icon = detailIcons[icon];
@@ -80,8 +82,8 @@ export function DetailArticle({
         </ul>
       </Band>
 
-      <Band label="How to set it up">
-        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>How to set it up</h2>
+      <Band label={t("detailPage.howToSetItUp")}>
+        <h2 className={`px-5 pb-8 pt-14 md:px-10 md:pt-20 ${sectionTitle}`}>{t("detailPage.howToSetItUp")}</h2>
         <ol className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] md:grid-cols-3">
           {u.steps.map((s, i) => (
             <li key={s.title} className={cell}>
@@ -93,10 +95,10 @@ export function DetailArticle({
         </ol>
       </Band>
 
-      <Band label="Questions and documentation">
+      <Band label={t("detailPage.questionsAndDocumentation")}>
         <div className="grid gap-px bg-[color:var(--ov-line)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <div className={cell}>
-            <h2 className={sectionTitle}>Questions</h2>
+            <h2 className={sectionTitle}>{t("detailPage.questions")}</h2>
             <div className="mt-8 divide-y divide-[color:var(--ov-line)] border-y border-[color:var(--ov-line)]">
               {u.faq.map((f) => (
                 <details key={f.question} className="group">
@@ -113,7 +115,7 @@ export function DetailArticle({
             </div>
           </div>
           <div className={cell}>
-            <h2 className="text-lg">In the guide</h2>
+            <h2 className="text-lg">{t("detailPage.inTheGuide")}</h2>
             <ul className="mt-6 divide-y divide-[color:var(--ov-line)] border-y border-[color:var(--ov-line)]">
               {u.docs.map((d) => (
                 <li key={d.href}>
@@ -134,18 +136,18 @@ export function DetailArticle({
         </div>
       </Band>
 
-      <Band label="Get started">
+      <Band label={t("common.getStarted")}>
         <div className="flex flex-col gap-6 px-5 py-12 md:flex-row md:items-center md:justify-between md:px-10">
           <div>
-            <h2 className={sectionTitle}>Try it on your own calls.</h2>
-            <p className={`mt-2 ${muted}`}>Start free with 15 minutes, or talk to us about your setup.</p>
+            <h2 className={sectionTitle}>{t("common.tryItOnYourOwn")}</h2>
+            <p className={`mt-2 ${muted}`}>{t("common.startFreeWith15Minutes")}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link href={REGISTER} className={btnPrimary}>
-              Get started for free
+              {t("common.getStartedForFree")}
             </Link>
-            <Link href="/contact" className={btnSecondary}>
-              Talk to sales
+            <Link href={href("/contact")} className={btnSecondary}>
+              {t("common.talkToSales")}
             </Link>
           </div>
         </div>
@@ -157,9 +159,11 @@ export function DetailArticle({
 }
 
 // A grid of the use cases, each with its one-line tagline: the end of every
-// use-case page (without the current one) and the body of /use-cases.
-export function UseCaseLinks({ current, title }: { current?: string; title: string }) {
-  const items = useCases.filter((u) => u.slug !== current);
+// use-case page (without the current one) and the body of /use-cases. The
+// title comes translated.
+export async function UseCaseLinks({ current, title }: { current?: string; title: string }) {
+  const { href, localize } = await getI18n();
+  const items = localize(useCases.filter((u) => u.slug !== current));
   return (
     <nav aria-label={title} className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
@@ -168,7 +172,7 @@ export function UseCaseLinks({ current, title }: { current?: string; title: stri
           {items.map((u) => (
             <li key={u.slug} className="bg-[color:var(--ov-ground)]">
               <Link
-                href={`/use-cases/${u.slug}`}
+                href={href(`/use-cases/${u.slug}`)}
                 className="group flex h-full items-start justify-between gap-3 px-5 py-6 transition-colors hover:bg-[color:var(--ov-hover)] md:px-10"
               >
                 <span>
@@ -189,21 +193,25 @@ export function UseCaseLinks({ current, title }: { current?: string; title: stri
 }
 
 // The product pages and links, in their three groups: the end of every
-// product page (without the current one) and the body of /product.
-export function ProductLinks({ current, title }: { current?: string; title: string }) {
+// product page (without the current one) and the body of /product. The title
+// comes translated; `current` is the English path.
+export async function ProductLinks({ current, title }: { current?: string; title: string }) {
+  const { href, localize } = await getI18n();
+  const menu = localize(productMenu());
+  const here = current && href(current);
   return (
     <nav aria-label={title} className="border-b border-[color:var(--ov-line)]">
       <div className={frame}>
         <p className="px-5 pb-6 pt-12 text-[17px] font-medium md:px-10">{title}</p>
         <div className="grid gap-px border-t border-[color:var(--ov-line)] bg-[color:var(--ov-line)] lg:grid-cols-3">
-          {productMenu().map(({ group, items }) => (
+          {menu.map(({ group, items }) => (
             <div key={group} className="bg-[color:var(--ov-ground)]">
               <p className={`px-5 pb-2 pt-6 font-mono text-[11px] uppercase tracking-[0.14em] md:px-10 lg:px-6 ${muted}`}>
                 {group}
               </p>
               <ul>
                 {items
-                  .filter((i) => i.href !== current)
+                  .filter((i) => i.href !== here)
                   .map((i) => (
                     <li key={i.href}>
                       <Link

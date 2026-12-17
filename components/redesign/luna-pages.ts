@@ -2,7 +2,7 @@
 // by anchor, pricing and partners on their own pages.
 export const lunaSectionPages: Record<string, string> = {
   hero: "/#hero",
-  features: "/#features",
+  features: "lunaPages.features",
   "use-cases": "/#use-cases",
   code: "/#code",
   deployment: "/#deployment",

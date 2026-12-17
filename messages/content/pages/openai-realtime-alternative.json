@@ -1,0 +1,158 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Omnia Voice vs OpenAI Realtime",
+      "fi": "Omnia Voice vs OpenAI Realtime"
+    },
+    "description": {
+      "en": "The Realtime API is excellent and entirely hosted. Everything here follows from that one fact.",
+      "fi": "Realtime API on erinomainen, ja se on saatavilla vain OpenAI:n pilvipalveluna. Siitä johtuvat kaikki tällä sivulla kuvatut erot."
+    },
+    "metaTitle": {
+      "en": "OpenAI Realtime API Alternative: Omnia Voice vs OpenAI",
+      "fi": "Vaihtoehto OpenAI Realtime API:lle – Omnia Voice vs OpenAI"
+    }
+  },
+  "blocks": [
+    {
+      "en": "OpenAI's Realtime API is a strong piece of engineering with the model quality you\nwould expect. For prototyping a voice experience quickly, it is hard to beat.",
+      "fi": "OpenAI:n Realtime API on teknisesti vakuuttava, ja mallit ovat niin laadukkaita\nkuin OpenAI:lta voi odottaa. Jos haluat rakentaa nopeasti puhuvan prototyypin,\nparempaa vaihtoehtoa on vaikea löytää."
+    },
+    {
+      "en": "It is also completely hosted, on their infrastructure, with their models, at\ntheir prices. Every difference on this page follows from that.",
+      "fi": "Se toimii myös vain OpenAI:n pilvessä: OpenAI:n infrastruktuurissa, OpenAI:n malleilla ja OpenAI:n hinnoilla. Siitä johtuvat kaikki tällä sivulla kuvatut erot."
+    },
+    {
+      "en": "## Choose OpenAI Realtime if",
+      "fi": "## Valitse OpenAI Realtime, jos"
+    },
+    {
+      "en": "- You want the fastest possible path from idea to a talking prototype\n- Their model quality is your primary criterion\n- You are already deep in their ecosystem\n- Hosted-only is not a constraint for you",
+      "fi": "- Haluat päästä ideasta puhuvaan prototyyppiin mahdollisimman nopeasti\n- Mallien laatu on tärkein kriteerisi\n- Käytät jo laajasti OpenAI:n palveluja\n- Sinulle sopii, että palvelu on saatavilla vain OpenAI:n ylläpitämänä"
+    },
+    {
+      "en": "## Choose Omnia if",
+      "fi": "## Valitse Omnia, jos"
+    },
+    {
+      "en": "- **You cannot send audio to a third-party US API** — regulator, DPO, or customer\n  contract\n- **You want to run it yourself**, on your own infrastructure or on-premise\n- You want telephony you own rather than an integration you assemble\n- You want a per-minute cost that does not change when a vendor reprices",
+      "fi": "- **Et voi lähettää ääntä ulkopuolisen yhdysvaltalaisen toimittajan API:in**\n  viranomaisvaatimusten, tietosuojavastaavan linjauksen tai asiakassopimuksen vuoksi\n- **Haluat ajaa ratkaisua itse** omassa infrastruktuurissasi tai omissa tiloissasi\n- Haluat oman puhelinratkaisun etkä itse koottavaa integraatiota\n- Haluat minuuttihinnan, joka ei muutu, kun toimittaja muuttaa hinnoitteluaan"
+    },
+    {
+      "en": "## One system, not an assembly",
+      "fi": "## Yksi järjestelmä, ei osista koottu"
+    },
+    {
+      "en": "Omnia connects audio directly to the reasoning layer. There is no speech-to-text\nstage in the middle, which is where the round-trip time goes and where nuance\ngets dropped. One design decision, two consequences worth having:",
+      "fi": "Omnia välittää äänen suoraan päättelykerrokseen. Erillistä puheentunnistusvaihetta\nei tarvita, joten se ei lisää viivettä eikä kadota puheen vivahteita. Ratkaisusta\non kaksi hyötyä:"
+    },
+    {
+      "en": "**Speed.** About 250 milliseconds to first response, because processing starts\nwhile the caller is still speaking rather than after a transcript is finished.",
+      "fi": "**Nopeus.** Ensimmäinen vastaus syntyy noin 250 millisekunnissa, koska käsittely\nalkaa jo soittajan puhuessa eikä vasta valmiin litteroinnin jälkeen."
+    },
+    {
+      "en": "**Robustness.** Accents, proper nouns, and callers who switch language\nmid-sentence survive, because there is no transcription step to flatten them\nfirst. That is what 50+ languages means in practice — not a list on a pricing\npage, but comprehension over a narrowband phone line, at conversational pace.",
+      "fi": "**Puheen ymmärtäminen.** Agentti tunnistaa aksentit ja erisnimet ja pysyy mukana,\nvaikka soittaja vaihtaisi kieltä kesken lauseen. Puheen vivahteet eivät katoa\nlitteroinnissa, koska puhetta ei ensin muuteta tekstiksi. Yli 50 kielen tuki ei\nsiis ole vain lista hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisella\npuhelinlinjalla normaalissa keskustelutahdissa."
+    },
+    {
+      "en": "## Agents that act",
+      "fi": "## Agentit, jotka tekevät muutakin kuin puhuvat"
+    },
+    {
+      "en": "An agent that talks well and cannot do anything is an answering machine. Ours\ncall your systems mid-conversation, with credentials encrypted at rest and never\nreturned by the API, static parameters the model never sees, read-only lookups\nrun eagerly so they do not become dead air, and a deferred pattern for work that\ncannot finish inside a timeout without stranding the caller.",
+      "fi": "Agentti, joka osaa puhua muttei tehdä mitään, on pelkkä vastaaja. Omnian agentit\ntekevät kutsuja järjestelmiisi kesken keskustelun. Todennustiedot ovat salattuja\ntallennettuina, eikä API koskaan palauta niitä. Malli ei näe staattisia\nparametreja. Pelkät lukukyselyt käynnistetään ennakoivasti, jotta puheluun ei\ntule hiljaisia taukoja. Jos tehtävä ei ehdi valmistua ennen aikakatkaisua, se\nsiirretään tehtäväksi myöhemmin, eikä soittaja jää odottamaan."
+    },
+    {
+      "en": "## Hosted-only is the constraint",
+      "fi": "## Rajoitus: vain OpenAI:n pilvessä"
+    },
+    {
+      "en": "You cannot self-host the Realtime API. You cannot bring your own models. You\ncannot keep the audio inside the EU as a guarantee rather than a configuration.\nThose are not gaps in the product, they are what the product is.",
+      "fi": "Realtime API ei ole ajettavissa omassa ympäristössäsi, etkä voi käyttää omia\nmallejasi. Voit valita asetuksen, mutta et saa takuuta siitä, että ääni pysyy\nEU:ssa. Kyse ei ole puutteista, vaan siitä, miten tuote on suunniteltu."
+    },
+    {
+      "en": "For a lot of teams that is completely fine. For a Finnish healthcare provider, a\nbank, or a public-sector body, it ends the conversation before features are\ndiscussed.",
+      "fi": "Monelle tiimille tämä sopii hyvin. Suomalaiselle terveydenhuollon toimijalle,\npankille tai julkisen sektorin organisaatiolle tämä ratkaisee asian jo ennen kuin\nominaisuuksista ehditään puhua."
+    },
+    {
+      "en": "Omnia runs three ways on the same API — our cloud, dedicated capacity, or\nentirely your own infrastructure. Moving between them does not change your\nintegration code.",
+      "fi": "Voit käyttää Omniaa pilvessämme, sinulle varatulla kapasiteetilla tai kokonaan\nomassa infrastruktuurissasi. API on kaikissa kolmessa sama, joten voit vaihtaa\nympäristöä muuttamatta integraatiokoodia."
+    },
+    {
+      "en": "And self-hosting is an exit route as much as a deployment choice. If we were\nacquired or changed direction, a self-hosted customer keeps running. **You cannot\nbe orphaned by us.** A hosted-only API cannot offer that, by construction.",
+      "fi": "Ajo omassa ympäristössä ei ole vain käyttöönottovalinta. Se antaa myös\nmahdollisuuden jatkaa ilman meitä. Jos Omnia myytäisiin tai vaihtaisimme suuntaa,\nratkaisu toimisi edelleen omassa ympäristössäsi. **Emme voi jättää sinua tyhjän\npäälle.** Kun API on saatavilla vain toimittajan ylläpitämänä, tämä ei ole mahdollista."
+    },
+    {
+      "en": "## Telephony",
+      "fi": "## Puhelinyhteydet"
+    },
+    {
+      "en": "Realtime gives you a real-time audio API. Putting it on a phone line is work you\ndo — a carrier, a media bridge, and the glue between them.",
+      "fi": "Realtime tarjoaa reaaliaikaisen ääni-API:n. Jos haluat käyttää sitä puheluissa,\nsinun on hankittava operaattori, toteutettava mediasilta ja rakennettava niiden\nvälinen integraatio."
+    },
+    {
+      "en": "Omnia treats the phone as a first-class case. Assign a number and an agent\nanswers it, or bring your own carrier — Twilio, Telnyx, Plivo, or a SIP trunk —\nand stream to a WebSocket we hand you. **Your phone bill stays yours**, at your\nrates, unresold.",
+      "fi": "Omniassa puhelut ovat keskeinen käyttötapaus. Liitä puhelinnumero agenttiin,\nniin se vastaa numeroon tuleviin puheluihin. Voit myös käyttää omaa operaattoriasi,\nkuten Twiliota, Telnyxiä tai Plivoa, tai omaa SIP-runkoyhteyttäsi ja välittää äänen\nOmnian tarjoamaan WebSocketiin. **Maksat puheluista edelleen oman sopimuksesi\nmukaan.** Omnia ei jälleenmyy puhelinliikennettä."
+    },
+    {
+      "en": "## Cost",
+      "fi": "## Hinta"
+    },
+    {
+      "en": "| | |\n| --- | --- |\n| Voice agents | **$0.08 / minute** |\n| Transcription only | **$0.04 / minute** |\n| High volume | **as low as $0.04 / minute** — agreed with our team |",
+      "fi": "| | |\n| --- | --- |\n| Puheagentit | **0,08 $/minuutti** |\n| Vain litterointi | **0,04 $/minuutti** |\n| Suuret puhelumäärät | **alimmillaan 0,04 $/minuutti** – sovitaan tiimimme kanssa |"
+    },
+    {
+      "en": "Per minute of conversation, in one number, on a rate you can forecast. Hosted\nmodel pricing is set by the vendor and changes when they decide it does.",
+      "fi": "Keskusteluminuuteille on yksi hinta, joten voit ennakoida kustannukset.\nToimittajan ylläpitämien mallien hinnat taas muuttuvat, kun toimittaja päättää\nmuuttaa niitä."
+    },
+    {
+      "en": "The first two rates are self-serve: sign up and start. The volume rate is\nnegotiated rather than unlocked automatically, so [talk to us](/contact) if you\nare running at scale.",
+      "fi": "Kaksi ensimmäistä hintaa saat käyttöösi rekisteröitymällä. Suurten puhelumäärien\nhinnasta sovitaan erikseen, eikä se tule käyttöön automaattisesti. Jos puheluita\non paljon, [ota yhteyttä](/fi/contact)."
+    },
+    {
+      "en": "## Where it runs",
+      "fi": "## Missä se toimii"
+    },
+    {
+      "en": "Cloud, dedicated GPU capacity, or entirely your own infrastructure — the same API\nacross all three, so moving does not change your integration code. EU data\nresidency is the default rather than a configuration.",
+      "fi": "Voit käyttää Omniaa pilvessämme, sinulle varatulla GPU-kapasiteetilla tai kokonaan\nomassa infrastruktuurissasi. API on kaikissa kolmessa sama, joten voit vaihtaa\nympäristöä muuttamatta integraatiokoodia. Data säilytetään oletusarvoisesti EU:ssa\nilman erillistä asetusta."
+    },
+    {
+      "en": "Self-hosting is also an exit route, not only a deployment preference. If we were\nacquired, pivoted, or sunset a service, a self-hosted customer keeps running.\n**You cannot be orphaned by us.**",
+      "fi": "Ajo omassa ympäristössä ei ole vain käyttöönottovalinta. Se antaa myös\nmahdollisuuden jatkaa ilman meitä. Jos Omnia myytäisiin, vaihtaisimme suuntaa\ntai lopettaisimme palvelun, ratkaisu toimisi edelleen omassa ympäristössäsi.\n**Emme voi jättää sinua tyhjän päälle.**"
+    },
+    {
+      "en": "## Who runs this",
+      "fi": "## Kuka Omniaa käyttää"
+    },
+    {
+      "en": "Veikkaus, Elisa, Eltel Networks and MySpeaker run on Omnia in production, and our\npartners deliver it for their own clients — Nitor for Finnair, Posti and OP\nFinancial Group; Houston Inc. for Telia and Wärtsilä. Setera provides the\ntelephony layer beneath, across more than fifty countries.",
+      "fi": "Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa tuotannossa.\nMyös kumppanimme toimittavat Omniaa asiakkailleen: Nitor Finnairille, Postille\nja OP Financial Groupille sekä Houston Inc. Telialle ja Wärtsilälle. Setera\nvastaa ratkaisun taustalla olevasta puhelintekniikasta yli 50 maassa."
+    },
+    {
+      "en": "## Side by side",
+      "fi": "## Rinnakkain"
+    },
+    {
+      "en": "| | Omnia Voice | OpenAI Realtime |\n| --- | --- | --- |\n| Self-hosted | Yes | — |\n| Bring your own models | Self-hosted | — |\n| EU data residency | Yes | — |\n| Telephony | First-class, bring your own | Build it yourself |\n| Pricing unit | Per minute, forecastable | Token and audio based |\n| Mid-call language switching | Yes | Yes |\n| Model quality | Strong | Excellent |\n| Time to first prototype | Fast | Fastest |",
+      "fi": "| | Omnia Voice | OpenAI Realtime |\n| --- | --- | --- |\n| Ajo omassa ympäristössä | Kyllä | — |\n| Omien mallien käyttö | Omassa ympäristössä | — |\n| Datan säilytys EU:ssa | Kyllä | — |\n| Puhelinratkaisut | Sisäänrakennettu puhelutuki, mahdollisuus käyttää omaa operaattoria | Toteutettava itse |\n| Hinnoitteluperuste | Ennustettava minuuttihinta | Tokenien ja äänen mukaan |\n| Kielen vaihtaminen kesken puhelun | Kyllä | Kyllä |\n| Mallien laatu | Korkea | Erinomainen |\n| Aika ensimmäiseen prototyyppiin | Lyhyt | Lyhin |"
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Checked against their published pricing in August 2026. Verify the right-hand column\n  against OpenAI's current documentation before deciding.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Vertailu tarkistettiin OpenAI:n julkaiseman hinnoittelun perusteella elokuussa 2026.\n  Tarkista oikean sarakkeen tiedot OpenAI:n ajantasaisesta dokumentaatiosta ennen päätöstä.\n</Callout>"
+    },
+    {
+      "en": "## The honest summary",
+      "fi": "## Rehellinen yhteenveto"
+    },
+    {
+      "en": "If you are prototyping and hosting is not a constraint, use Realtime — it will be\nquicker and the models are excellent.",
+      "fi": "Jos rakennat prototyyppiä ja OpenAI:n ylläpitämä palvelu sopii sinulle, valitse\nRealtime. Saat prototyypin valmiiksi nopeammin, ja mallit ovat erinomaisia."
+    },
+    {
+      "en": "If you are shipping something that has to run in the EU, or on your own hardware,\nor on a phone line, or at a cost you can put in a forecast, that is where this\nbecomes a different conversation.",
+      "fi": "Jos olet viemässä tuotantoon ratkaisua, jonka pitää toimia EU:ssa, omalla\nlaitteistollasi tai puhelinlinjalla, vaakakupissa painavat eri asiat. Sama pätee,\njos kustannukset pitää voida ennakoida."
+    }
+  ]
+}

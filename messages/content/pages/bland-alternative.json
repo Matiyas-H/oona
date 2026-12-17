@@ -1,0 +1,158 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Omnia Voice vs Bland",
+      "fi": "Omnia Voice vs Bland"
+    },
+    "description": {
+      "en": "Both of us take enterprise seriously and both offer self-hosting. Where we differ is the architecture, who owns the phone bill, and where the audio lives.",
+      "fi": "Molemmat ottavat suuryritysten tarpeet vakavasti ja tarjoavat mahdollisuuden ajaa palvelua omassa ympäristössä. Ratkaisut eroavat siinä, miten ne on rakennettu, kuka vastaa puhelinlaskusta ja missä äänidata sijaitsee."
+    },
+    "metaTitle": {
+      "en": "Bland AI Alternative: Omnia Voice vs Bland",
+      "fi": "Vaihtoehto Bland AI:lle: Omnia Voice vs Bland"
+    }
+  },
+  "blocks": [
+    {
+      "en": "Bland targets security-conscious enterprises, and does it credibly — self-hosted\nmodels, low latency, compliance. Of everyone in this category their positioning\nis closest to ours, which makes this the most useful comparison on the site and\nthe hardest one to write without slipping into noise.",
+      "fi": "Bland tähtää uskottavasti suuryrityksiin, joille tietoturva on tärkeää: mallit voi ajaa omassa ympäristössä, viive on pieni ja vaatimustenmukaisuus on hoidettu. Kaikista tämän kategorian toimittajista Bland on profiililtaan lähimpänä Omniaa. Siksi tämä on sivustomme hyödyllisin vertailu, mutta myös vaikein kirjoittaa niin, että huomio pysyy olennaisessa."
+    },
+    {
+      "en": "So here is the honest version. Not \"we are enterprise too\" — we have enterprise\ncustomers in production today, including self-hosted deployments — but where the\ntwo systems genuinely differ.",
+      "fi": "Emme tyydy sanomaan, että Omniakin sopii suuryrityksille. Suuryritysasiakkaamme käyttävät Omniaa jo tuotannossa, myös omissa ympäristöissään. Katsotaan sen sijaan, missä nämä kaksi järjestelmää oikeasti eroavat."
+    },
+    {
+      "en": "## Choose Bland if",
+      "fi": "## Valitse Bland, jos"
+    },
+    {
+      "en": "- You want the larger, better-funded vendor, and vendor scale is a decisive\n  factor in your procurement\n- You want a single all-inclusive invoice covering telephony as well as the AI\n- You are buying primarily for the US market",
+      "fi": "- Haluat suuremman ja paremmin rahoitetun toimittajan, ja toimittajan koko on\n  hankinnassasi ratkaiseva tekijä\n- Haluat sekä puhelinliikenteen että tekoälyn samalle laskulle\n- Hankit ratkaisun ensisijaisesti Yhdysvaltain markkinoille"
+    },
+    {
+      "en": "Those are real. Scale matters in a procurement process, and a single invoice is\ngenuinely simpler to buy.",
+      "fi": "Nämä ovat todellisia etuja: toimittajan koolla on hankinnassa merkitystä, ja yksi lasku helpottaa ostamista."
+    },
+    {
+      "en": "## Choose Omnia if",
+      "fi": "## Valitse Omnia, jos"
+    },
+    {
+      "en": "- **You want telephony to stay yours** — your carrier, your negotiated rates,\n  unresold\n- **Your audio has to stay in the EU**, as a default rather than a configuration\n- **Your callers are not all English speakers**, and accents, names and mid-call\n  switching have to survive a phone line\n- You want the AI cost to be one forecastable number",
+      "fi": "- **Haluat pitää puhelinliikenteen omissa käsissäsi.** Pidät oman operaattorisi ja neuvottelemasi hinnat. Omnia ei jälleenmyy puhelinliikennettä.\n- **Äänidatan täytyy pysyä EU:ssa** ilman, että sinun tarvitsee valita sitä erikseen asetuksista\n- **Soittajasi eivät kaikki puhu englantia**, ja puheagentin on ymmärrettävä eri aksentteja ja nimiä myös puhelimessa sekä pysyttävä mukana, kun soittaja vaihtaa kieltä kesken puhelun\n- Haluat, että tekoälyn kustannukset voi ennakoida yhden hinnan perusteella"
+    },
+    {
+      "en": "## One system, not an assembly",
+      "fi": "## Yksi järjestelmä, ei osista koottu"
+    },
+    {
+      "en": "Omnia connects audio directly to the reasoning layer. There is no speech-to-text\nstage in the middle, which is where round-trip time goes and where nuance gets\ndropped. One design decision, two consequences worth having:",
+      "fi": "Omniassa ääni kulkee suoraan päättelykerrokseen. Erillistä puheentunnistusvaihetta ei tarvita, joten se ei lisää viivettä eikä kadota puheen vivahteita. Tästä on kaksi käytännön hyötyä:"
+    },
+    {
+      "en": "**Speed.** About 250 milliseconds to first response, because processing starts\nwhile the caller is still speaking rather than after a transcript is finished.",
+      "fi": "**Nopeus.** Ensimmäinen vastaus alkaa noin 250 millisekunnissa. Omnia käsittelee puhetta jo soittajan puhuessa eikä odota, että litterointi valmistuu."
+    },
+    {
+      "en": "**Robustness.** Accents, proper nouns, and callers who switch language\nmid-sentence survive, because there is no transcription step to flatten them\nfirst. That is what 50+ languages means in practice — not a list on a pricing\npage, but comprehension over a narrowband phone line, at conversational pace.",
+      "fi": "**Puheen ymmärtäminen.** Agentti ymmärtää eri aksentteja ja erisnimiä ja pysyy mukana, vaikka soittaja vaihtaisi kieltä kesken lauseen. Puheen vivahteet eivät katoa litteroinnissa, koska ääntä ei ensin muuteta tekstiksi. Yli 50 kielen tuki ei siis ole vain lista hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisellakin puhelinlinjalla keskustelun tahdissa."
+    },
+    {
+      "en": "<Callout type=\"info\">\n  This is the claim you can check fastest. Open the demo and speak to it in the\n  language your callers actually use.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Tämän väitteen voit testata nopeimmin itse. Avaa demo ja puhu agentille\n  kielellä, jota soittajasi käyttävät.\n</Callout>"
+    },
+    {
+      "en": "## Enterprise, concretely",
+      "fi": "## Suuryrityksille, konkreettisesti"
+    },
+    {
+      "en": "\"Enterprise-ready\" is a claim everyone makes, so here is what it means here.",
+      "fi": "Kaikki sanovat ratkaisunsa sopivan suuryrityksille. Tässä kerromme, mitä se Omnian kohdalla tarkoittaa."
+    },
+    {
+      "en": "**Real enterprises, in production.** Veikkaus, Elisa, Eltel Networks and\nMySpeaker run on Omnia today, alongside deployments delivered through our\npartners.",
+      "fi": "**Suuryrityksiä tuotantokäytössä.** Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa jo tuotannossa. Lisäksi Omnia on tuotantokäytössä kumppaniemme toteuttamissa ratkaisuissa."
+    },
+    {
+      "en": "**Self-hosting is in production, not on a roadmap.** Enterprise customers run\nOmnia inside their own infrastructure today. The same API serves our cloud,\ndedicated GPU capacity, and a fully self-hosted deployment — moving between them\ndoes not change integration code.",
+      "fi": "**Ajo omassa ympäristössä on jo tuotantokäytössä, ei vasta suunnitteilla.** Suuryritysasiakkaat ajavat Omniaa jo omassa infrastruktuurissaan. Sama API toimii Omnian pilvipalvelussa, asiakkaalle varatulla GPU-kapasiteetilla ja kokonaan omassa ympäristössä. Voit siirtyä vaihtoehdosta toiseen muuttamatta integraatiokoodia."
+    },
+    {
+      "en": "**EU data residency is the default**, not a region you select. For a European\nregulator, a DPO, or a customer contract that forbids audio leaving the\njurisdiction, that is the difference between being on a shortlist and not.",
+      "fi": "**Oletuksena data sijaitsee EU:ssa**, eikä aluetta tarvitse valita erikseen. Jos eurooppalainen valvontaviranomainen, tietosuojavastaava (DPO) tai asiakassopimus edellyttää äänidatan pysyvän kyseisellä lainkäyttöalueella, tämä ratkaisee, pääseekö ratkaisu hankinnassa jatkoon."
+    },
+    {
+      "en": "**The telephony layer beneath us is enterprise infrastructure.** Our partner\nSetera operates cloud PBX and SIP across more than fifty countries for\norganisations including Nokia, DHL and Microsoft. Voice AI that cannot survive\ncontact with real enterprise telephony is a demo.",
+      "fi": "**Taustalla oleva puhelinliikenne kulkee suuryrityskäyttöön tehdyn infrastruktuurin kautta.** Kumppanimme Setera operoi pilvi-PBX- ja SIP-palveluja yli 50 maassa muun muassa Nokialle, DHL:lle ja Microsoftille. Jos puhetekoäly ei toimi suuryritysten oikeassa puhelinliikenteessä, se on pelkkä demo."
+    },
+    {
+      "en": "**Integration partners with their own reputations.** Nitor — three hundred\nengineers, delivering for Finnair, Posti and OP Financial Group — builds on this\nplatform. Houston Inc. deploys it for Telia and Wärtsilä. Those firms staked\ntheir own delivery on it.",
+      "fi": "**Integraatiokumppanit, joilla on oma maine pelissä.** Nitor, 300 insinöörin yritys, joka toimittaa ratkaisuja muun muassa Finnairille, Postille ja OP Financial Groupille, rakentaa ratkaisujaan Omnian alustalle. Houston Inc. ottaa alustan käyttöön Telialle ja Wärtsilälle. Molemmat ovat sitoneet omat asiakastoimituksensa Omniaan."
+    },
+    {
+      "en": "## Cost",
+      "fi": "## Hinta"
+    },
+    {
+      "en": "Neither of us charges per component, and neither of us resells your phone bill.\nThe difference is the rate.",
+      "fi": "Kumpikaan ei laskuta erikseen jokaisesta komponentista, eikä kumpikaan jälleenmyy puhelinliikennettäsi. Ero on minuuttihinnassa."
+    },
+    {
+      "en": "| | |\n| --- | --- |\n| Voice agents | **$0.08 / minute** |\n| Transcription only | **$0.04 / minute** |\n| High volume | **as low as $0.04 / minute** — agreed with our team |",
+      "fi": "| | |\n| --- | --- |\n| Puheagentit | **0,08 $/minuutti** |\n| Vain litterointi | **0,04 $/minuutti** |\n| Suuret puhelumäärät | **alkaen 0,04 $/minuutti** — sovitaan tiimimme kanssa |"
+    },
+    {
+      "en": "One number covering speech recognition, reasoning and speech synthesis.",
+      "fi": "Sama hinta kattaa puheentunnistuksen, päättelyn ja puhesynteesin."
+    },
+    {
+      "en": "The first two rates are self-serve: sign up and start. The volume rate is\nnegotiated rather than unlocked automatically, so [talk to us](/contact) if you\nare running at scale.",
+      "fi": "Kaksi ensimmäistä hintaa saat käyttöösi rekisteröitymällä. Suurten puhelumäärien hinnasta sovitaan erikseen: se ei tule voimaan automaattisesti. Jos puheluita on paljon, [ota yhteyttä](/fi/contact)."
+    },
+    {
+      "en": "**Telephony is not included and we do not resell it.** Bring Twilio, Telnyx,\nSetera, or the SIP trunks you already have, and pay them directly. Bland works\nthe same way — its published rates cover the AI, with telephony billed\nseparately on your own carrier or theirs at pass-through cost.",
+      "fi": "**Puhelinliikenne ei sisälly hintaan, emmekä jälleenmyy sitä.** Voit käyttää Twiliota, Telnyxiä, Seteraa tai nykyisiä SIP-runkoyhteyksiäsi ja maksaa puhelinliikenteestä suoraan palveluntarjoajallesi. Bland toimii samalla periaatteella: sen julkaisemat hinnat kattavat tekoälyn. Puhelinliikenne laskutetaan erikseen joko oman operaattorisi tai Blandin operaattorin kautta ilman lisäkatetta."
+    },
+    {
+      "en": "Bland's published rates are **$0.14/minute on Start, $0.12 on Build and $0.11 on\nScale**. Ours is $0.08 flat, before any volume conversation. On a hundred\nthousand minutes a year that is a difference worth checking, though it is rarely\nthe whole decision — read the language and deployment sections above first, as\nthey change the answer more than the rate does.",
+      "fi": "Blandin julkaisemat hinnat ovat **Start-paketissa 0,14 $/minuutti, Build-paketissa 0,12 $/minuutti ja Scale-paketissa 0,11 $/minuutti**. Omnialla hinta on kiinteä 0,08 $/minuutti, ennen kuin suurten käyttömäärien hinnasta neuvotellaan. Jos puheluminuutteja kertyy vuodessa 100 000, hintaero kannattaa laskea. Se kuitenkin harvoin ratkaisee valintaa yksin. Lue ensin yllä olevat kohdat kielituesta ja käyttöympäristöistä, sillä ne painavat valinnassa enemmän kuin minuuttihinta."
+    },
+    {
+      "en": "## Self-hosting as an exit route",
+      "fi": "## Ajo omassa ympäristössä poistumistienä"
+    },
+    {
+      "en": "Worth stating plainly, and it applies to both of us: self-hosting is not only a\ndeployment preference, it is insurance. If a vendor is acquired, pivots, or\nsunsets a service, a self-hosted customer keeps running.",
+      "fi": "Sama pätee kumpaankin: ajo omassa ympäristössä ei ole vain tekninen valinta, vaan turva muutosten varalta. Jos toimittaja vaihtaa omistajaa tai suuntaa tai lopettaa palvelun, voit jatkaa palvelun käyttöä omassa ympäristössäsi."
+    },
+    {
+      "en": "That is a good reason to prefer either Bland or Omnia over a purely hosted\nplatform — and a fair question to put to both of us in procurement.",
+      "fi": "Se on hyvä syy valita Bland tai Omnia sellaisen alustan sijaan, jota voi käyttää vain palveluntarjoajan ylläpitämänä. Omassa ympäristössä ajamisesta kannattaa kysyä meiltä molemmilta jo hankintavaiheessa."
+    },
+    {
+      "en": "## Side by side",
+      "fi": "## Rinnakkain"
+    },
+    {
+      "en": "| | Omnia Voice | Bland |\n| --- | --- | --- |\n| Architecture | Audio direct to reasoning | Pipeline |\n| Conversational languages | 50+, Nordic and Spanish depth | Primarily English |\n| Mid-call language switching | Yes | — |\n| Self-hosted | In production today | Yes |\n| EU data residency | Default | Available |\n| Telephony | Yours, unresold | Yours, pass-through |\n| Pricing model | One rate for the AI | One rate for the AI |\n| Published rate | $0.08 / min | $0.11–$0.14 / min |\n| Enterprise customers in production | Yes | Yes |\n| Vendor scale | Smaller | Larger |\n| Primary market | Europe and Nordics | US |",
+      "fi": "| | Omnia Voice | Bland |\n| --- | --- | --- |\n| Arkkitehtuuri | Ääni suoraan päättelyyn | Vaiheittainen arkkitehtuuri |\n| Keskustelukielet | Yli 50 kieltä, erityisen hyvä tuki pohjoismaisille kielille ja espanjalle | Pääasiassa englanti |\n| Kielen vaihtaminen kesken puhelun | Kyllä | — |\n| Ajo omassa ympäristössä | Tuotannossa jo nyt | Kyllä |\n| Datan sijainti EU:ssa | Oletus | Saatavilla |\n| Puhelinliikenne | Pysyy sinulla, ei jälleenmyyntiä | Pysyy sinulla, laskutus ilman lisäkatetta |\n| Hinnoittelumalli | Yksi hinta tekoälylle | Yksi hinta tekoälylle |\n| Julkaistu hinta | 0,08 $/min | 0,11–0,14 $/min |\n| Suuryritysasiakkaita tuotantokäytössä | Kyllä | Kyllä |\n| Toimittajan koko | Pienempi | Suurempi |\n| Päämarkkina | Eurooppa ja Pohjoismaat | Yhdysvallat |"
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Checked against their published pricing in August 2026. Verify the right-hand column\n  against Bland's current documentation before deciding.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Vertailu tarkistettiin Blandin julkaisemien hintojen perusteella elokuussa 2026.\n  Tarkista oikean sarakkeen tiedot Blandin ajantasaisesta dokumentaatiosta ennen päätöstä.\n</Callout>"
+    },
+    {
+      "en": "## The honest summary",
+      "fi": "## Rehellinen yhteenveto"
+    },
+    {
+      "en": "If vendor scale and a single all-inclusive invoice decide it for you, Bland is a\nserious answer and this page will not talk you out of it.",
+      "fi": "Jos toimittajan koko ja yksi kaiken kattava lasku ratkaisevat valintasi, Bland on varteenotettava vaihtoehto, eikä tämä sivu yritä saada sinua valitsemaan toisin."
+    },
+    {
+      "en": "If your audio has to stay in Europe, your callers do not all speak English, or\nyou would rather keep the carrier relationship and the rates you already\nnegotiated — that is where the two systems actually part company.",
+      "fi": "Järjestelmien erot tulevat esiin, jos äänidatan on pysyttävä Euroopassa, kaikki soittajasi eivät puhu englantia tai haluat pitää nykyisen operaattorisi ja jo neuvottelemasi hinnat."
+    }
+  ]
+}

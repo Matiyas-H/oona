@@ -5,6 +5,8 @@
 // and the guide disagree on it, and that is not for markup to settle.
 import { plans } from "@/config/plans";
 import { canonicalOrigin, canonicalUrl, ogImageUrl, siteConfig } from "@/config/site";
+import { isLang, localizeHref } from "@/lib/i18n/paths";
+
 
 type Thing = Record<string, unknown>;
 
@@ -66,14 +68,14 @@ export function softwareApplication(): Thing {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     description:
-      "A platform for building voice AI agents that answer and make phone calls, call your own systems during the conversation, and speak 50+ languages.",
+      "structuredData.aPlatformForBuildingVoice",
     featureList: [
-      "Voice agents for inbound and outbound phone calls and the web",
-      "Calls your APIs and MCP servers during a call",
-      "50+ languages, detected automatically during a call",
-      "Transfers to a person when needed",
-      "Outbound campaigns of up to 1,000 people",
-      "Speech-to-text on its own, streaming or batch",
+      "structuredData.voiceAgentsForInboundAnd",
+      "structuredData.callsYourApisAndMcp",
+      "structuredData.n50LanguagesDetectedAutomaticallyDuring",
+      "structuredData.transfersToAPersonWhen",
+      "structuredData.outboundCampaignsOfUpTo",
+      "structuredData.speechToTextOnIts",
     ],
     publisher: { "@id": organizationId },
     offers: {
@@ -111,6 +113,8 @@ export function blogPosting(post: {
   date: string;
   slug: string;
   image?: string;
+  // "fi" for the translation in content/fi/ (contentlayer's computed field).
+  lang: string;
 }): Thing {
   return {
     "@context": "https://schema.org",
@@ -119,8 +123,8 @@ export function blogPosting(post: {
     description: post.metaDescription ?? post.description,
     image: post.image ? `${canonicalOrigin}${post.image}` : ogImageUrl(post.title),
     datePublished: post.date.slice(0, 10),
-    inLanguage: "en",
-    mainEntityOfPage: canonicalUrl(post.slug),
+    inLanguage: post.lang,
+    mainEntityOfPage: canonicalUrl(isLang(post.lang) ? localizeHref(post.lang, post.slug) : post.slug),
     author: { "@id": organizationId },
     publisher: { "@id": organizationId },
   };

@@ -45,3 +45,7 @@ next-env.d.ts
 .env.local
 
 .env
+# i18n: which files use each ID (scripts/i18n/check.mjs), rebuilt on every run
+/messages/.sources.json
+/messages/review.json
+/messages/suggestions.json

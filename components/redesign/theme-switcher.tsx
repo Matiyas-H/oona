@@ -2,6 +2,8 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 
+import { useI18n } from "@/lib/i18n/client";
+
 // Dark or Light, in the footer. Dark is the default; a visitor's pick is
 // remembered on this device, and ?theme=light picks one from a link. The
 // layout's inline script applies a saved pick before the first paint, so a
@@ -14,8 +16,8 @@ export const themeBootScript = `(function(){try{var r=document.currentScript.par
 
 type Theme = "dark" | "light";
 const themes: { id: Theme; label: string }[] = [
-  { id: "dark", label: "Dark" },
-  { id: "light", label: "Light" },
+  { id: "dark", label: "themeSwitcher.dark" },
+  { id: "light", label: "themeSwitcher.light" },
 ];
 
 // The theme lives on .ov-root's data-theme (the boot script may set it before
@@ -30,6 +32,7 @@ const onThemeChange = (cb: () => void) => {
 
 export function ThemeSwitcher() {
   const theme = useSyncExternalStore(onThemeChange, readTheme, (): Theme => "dark");
+  const { t } = useI18n();
 
   useEffect(() => {
     const onSet = (e: Event) => {
@@ -51,23 +54,23 @@ export function ThemeSwitcher() {
   }
 
   return (
-    <div role="radiogroup" aria-label="Colour theme" className="flex items-center gap-3">
-      <span>Theme</span>
+    <div role="radiogroup" aria-label={t("themeSwitcher.colourTheme")} className="flex items-center gap-3">
+      <span>{t("themeSwitcher.theme")}</span>
       <div className="flex rounded-[2px] border border-[color:var(--ov-line-strong)] p-0.5">
-        {themes.map((t) => (
+        {themes.map((option) => (
           <button
-            key={t.id}
+            key={option.id}
             type="button"
             role="radio"
-            aria-checked={theme === t.id}
-            onClick={() => apply(t.id)}
+            aria-checked={theme === option.id}
+            onClick={() => apply(option.id)}
             className={`rounded-[2px] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors ${
-              theme === t.id
+              theme === option.id
                 ? "bg-[color:var(--ov-btn)] text-[color:var(--ov-btn-text)]"
                 : "text-[color:var(--ov-muted)] hover:text-[color:var(--ov-text)]"
             }`}
           >
-            {t.label}
+            {t(option.label)}
           </button>
         ))}
       </div>

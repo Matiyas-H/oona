@@ -1,0 +1,91 @@
+---
+# Generated from messages/content/blog/when-voice-ai-makes-sense-shipping-it-with-nitor.json by scripts/i18n/translate-content.mjs.
+# Edit the JSON, not this file.
+title: "Milloin puhetekoälyssä on oikeasti järkeä – ja miten viemme sen tuotantoon Nitorin kanssa"
+description: "Nitorin artikkeli kertoo, milloin puhetekoäly kannattaa ottaa käyttöön. Me Omnia Voicessa kerromme, millaista tekniikkaa rakennamme sen taustalle ja miten viemme ratkaisun Nitorin kanssa tuotantoon."
+metaTitle: "Milloin puhetekoälyssä on järkeä ja miten viemme sen tuotantoon Nitorin kanssa"
+metaDescription: "Nitor kertoo, milloin puhetekoälyssä on järkeä. Me Omnia Voicessa kerromme, mitä rakennamme sen taustalle ja miten viemme ratkaisun Nitorin kanssa tuotantoon."
+date: "2026-04-22"
+image: "/images/blog/blog-post-4.jpg"
+authors:
+  - "omnia-voice"
+---
+
+Kumppanimme [Nitor](https://www.nitor.com) julkaisi hiljattain kirjoituksen, joka vastaa selkeästi ja turhia hehkuttamatta kysymykseen, jonka jokainen teknologiajohtaja ennemmin tai myöhemmin esittää: **[Milloin puhetekoälyssä on oikeasti järkeä?](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)**
+
+Artikkeli kannattaa lukea kokonaan. Lyhyesti: puhe ei sovi joka tilanteeseen. Kun vaihtoehtona kuitenkin on jonottaminen, näppäinvalikko tai lomake, jota kukaan ei täytä, hyvin toteutettu puheratkaisu muuttaa asioinnin kustannuksia.
+
+Olemme samaa mieltä. Nitor hyödyntää Omnia Voicea muun muassa Finnairin, DNA:n, OP Financial Groupin ja Keskon tuotantojärjestelmissä. Siksi näemme käytännössä, mitä ratkaisun vieminen tuotantoon vaatii, kun strategia on selvä.
+
+Nitor kertoo, _milloin_ puhetekoäly kannattaa ottaa käyttöön. Tässä kirjoituksessa kerromme, _miten_ se tehdään.
+
+## Strategia: missä Nitor osuu oikeaan
+
+Nitor perustelee näkemyksensä artikkelissaan. Tässä kolme keskeistä nostoa.
+
+**Puhetekoäly ei uudista käyttöliittymää vaan toimintaa.** Investoinnin tuotto näkyy siinä, että henkilöstölle ohjautuu vähemmän puheluja ja palvelua saa ympäri vuorokauden useammalla kielellä. Enää ei tarvitse miettiä, kuka ehtii vastata: jokaiseen puheluun vastataan heti. Kyse ei ole käyttöliittymän hiomisesta vaan palvelukapasiteetista.
+
+**Puhetekoälyn pitää ratkaista aito ongelma.** Jos puhetta käytetään vain puheen vuoksi, tuloksena on demoja, ei hyötyjä. Hyviä käyttötapauksia löytyy asiakaspalvelusta, IT-tuesta, ajanvarauksesta ja säännellyistä prosesseista, joissa asioidaan ensisijaisesti puhumalla, halusit tai et.
+
+**Integraatio on vaikein osa.** Puheagentti jää pelkäksi tempuksi, jos se ei pysty hakemaan tietoja CRM:stä, luomaan tikettiä tai siirtämään puhelua ihmiselle. Varsinainen työ ei ole puheen tuottamisessa vaan siinä, että puheagentti saadaan toimimaan muiden järjestelmien kanssa.
+
+Olemme tästä samaa mieltä. Samat periaatteet auttavat ymmärtämään, miksi olemme rakentaneet alustamme näin.
+
+## Arkkitehtuuri: mikä muuttuu, kun malli käsittelee ääntä suoraan
+
+Useimmissa puhetekoälyratkaisuissa on kolme peräkkäistä vaihetta, joista jokaisella on oma mallinsa: puheentunnistus, kielimalli ja puhesynteesi. Jokainen siirtymä mallista toiseen lisää viivettä. Samalla katoaa keskustelulle olennaista tietoa, kuten tietoa äänensävystä, epäröinnistä, päällekkäisestä puheesta ja puheen rytmistä.
+
+Omnia Voice toimii toisin. Ääni välitetään multimodaalisen projektiokerroksen kautta suoraan kielimallille, ja GPU-optimoitu TTS toimii osana samaa järjestelmää. Erillistä litterointivaihetta ei tarvita.
+
+Käytännössä tämä tarkoittaa:
+
+- **Ensimmäinen vastaus noin 250 ms:ssa**, kun tyypillisessä kaskadissa siihen kuluu 500–1 000 ms. Ero tuntuu siinä, eteneekö keskustelu luontevasti vai pitääkö omaa vuoroa odottaa kuin radiopuhelimessa.
+- **Käsittely alkaa jo käyttäjän puhuessa**, sillä malli käsittelee ääntä suoraan eikä odota valmista litterointia.
+- **Yli 50 kieltä.** Malli toimii hyvin englanniksi ja Pohjoismaiden kielillä. Kieltä voi vaihtaa kesken keskustelun saumattomasti.
+- **Sama API pilvessä, asiakkaalle varatussa käyttöympäristössä ja omassa ympäristössä.** Kun siirryt Omnian pilvestä omaan pilveesi tai omille palvelimillesi, koodia ei tarvitse muuttaa.
+
+Nämä eivät ole markkinointilukuja. Ne ratkaisevat, tuntuuko puheagentin kanssa juttelu keskustelulta ihmisen kanssa vai entistä mutkikkaammalta puhelinvalikolta. Nitor on oikeassa: puhetekoäly toimii vain, jos keskustelu _tuntuu_ luontevalta. Yleensä juuri viive ratkaisee sen.
+
+## Käyttöönotto: miten Omnia ja Nitor vievät ratkaisun tuotantoon
+
+Tässä kohtaa Nitorin kuvaama strategia kohtaa käytännön toteutuksen.
+
+Nitor on Helsingissä ja Tampereella toimiva 300 henkilön digitaalisen suunnittelun ja ohjelmistokehityksen yritys. Nitor suunnittelee arkkitehtuurin, toteuttaa integraatiot ja tarjoaa pitkäjänteistä kehitystukea, jotta tekninen ratkaisu toimii palveluna suuryritysten omissa järjestelmissä. Nitor tietää, mitä tuotantokäyttöönotto Pohjoismaissa käytännössä vaatii: tietoturva-arvioinnin, datan sijaintia koskevien sääntöjen noudattamisen, puhelujen reitityssäännöt ja sen, että puhelu voidaan siirtää ihmiselle kello 2 aamuyöllä.
+
+Omnia Voice tarjoaa puheteknologian: suoraan ääntä käsittelevän mallin, suoratoistoa tukevan API:n ja puheagentit. Voit ajaa palvelua omassa ympäristössäsi, jos käsittelyn on tapahduttava säännellyn ympäristön sisällä. Oletuksena datan sijainti on EU:ssa. Ajo omassa ympäristössä on todellinen vaihtoehto, ei vain kohta myyntiesityksessä.
+
+Yhdessä katamme kaikki osa-alueet strategiasta tuotannon ylläpitoon:
+
+| Osa-alue | Vastuu |
+| --- | --- |
+| Strategia ja kartoitus | Nitor – ongelman määrittely ja sopivan käyttötapauksen valinta |
+| Integraatio ja arkkitehtuuri | Nitor – CRM, tiketöinti, puhelujen reititys, puhelinratkaisut ja puhelujen siirtologiikka |
+| Äänimalli ja ajoympäristö | Omnia Voice – suoraan ääntä käsittelevä LLM, suoratoistoa tukeva API ja TTS |
+| Käyttöönotto ja vaatimustenmukaisuus | Omnia Voice – pilvi, asiakkaalle varattu käyttöympäristö tai ajo omilla palvelimilla. Datan sijainti: EU. |
+| Jatkuva kehitystuki | Nitor – näkymätön perustyö, joka pitää tuotannon käynnissä |
+
+Yhteistyö toimii, koska kumpikin vastaa omasta osa-alueestaan. Nitor ei jälleenmyy yleiskäyttöisiä puherajapintoja, emmekä me väitä toteuttavamme Finnairin kaltaisen yrityksen tarvitsemia integraatioita. Työnjako vastaa kummankin osaamista. Näin puhetekoäly saadaan toimimaan myös tuotannossa.
+
+## Milloin sinun kannattaa ottaa puhetekoäly käyttöön?
+
+Olemme Nitorin kanssa samoilla linjoilla: **kun nykyisestä puhelinpalvelustasi syntyy kustannuksia, joista haluaisit eroon, tai kun sen kapasiteetti ei riitä eikä lisäväen palkkaaminen ratkaise ongelmaa.** Näin on useimmissa tukipuhelimissa, ajanvarauksissa ja työajan ulkopuolella toimivissa IT-tukipalveluissa sekä yhä useammin säännellyssä asiakaspalvelussa.
+
+Puhetekoälystä on _vähemmän_ hyötyä, jos asia hoituu luontevimmin tekstillä, puheluja tulee hyvin vähän tai yksittäisen puhelun arvo ei riitä perustelemaan integraatiotyötä.
+
+Nitorin artikkeli käsittelee strategiaa kattavammin. Aloita siitä:
+
+[**Milloin puhetekoälyssä on oikeasti järkeä? – Nitor**](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense)
+
+Jos puhetekoäly sopii yrityksellesi, autamme mielellämme viemään ratkaisun tuotantoon.
+
+## Ota yhteyttä
+
+- Kokeile puheagenttia [Omnia Voicen etusivulla](https://omnia-voice.com). Demo käyttää samaa infrastruktuuria kuin asiakkaidemme tuotantopalvelut.
+- Jos tarvitset järjestelmiisi sopivan integraation, ota yhteyttä [Nitoriin](https://www.nitor.com).
+- Voit myös [ottaa suoraan yhteyttä meihin](https://omnia-voice.com/contact), niin pyydämme tarvittavat asiantuntijat mukaan.
+
+## Lisää luettavaa
+
+- Nitor, [_Milloin puhetekoälyssä on oikeasti järkeä?_](https://nitor.com/en/articles/when-does-voice-ai-actually-make-sense) – strateginen perustelu.
+- Omnia Voice, [_Näin puhetekoäly nopeutti ja sujuvoitti ympärivuorokautista IT-tukea_](/fi/blog/ai-voice-automation-it-support-jira-integration) – esimerkki siitä, miten ratkaisu vietiin tuotantoon Pohjoismaissa.
+- Omnia Voice, [hinnoittelu ja paketit](/fi/pricing) – mitä käyttö maksaa.

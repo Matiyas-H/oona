@@ -1,0 +1,158 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Omnia Voice vs Retell",
+      "fi": "Omnia Voice vs Retell"
+    },
+    "description": {
+      "en": "Retell is built for call centres. Omnia is a platform you build on. Which one you want depends on whether you're buying a product or a foundation.",
+      "fi": "Retell on suunniteltu contact centereille. Omnia tarjoaa alustan oman ratkaisusi rakentamiseen. Valinta riippuu siitä, haluatko ostaa valmiin tuotteen vai rakentaa sen itse alustan varaan."
+    },
+    "metaTitle": {
+      "en": "Retell AI Alternative: Omnia Voice vs Retell",
+      "fi": "Vaihtoehto Retell AI:lle: Omnia Voice vs Retell"
+    }
+  },
+  "blocks": [
+    {
+      "en": "Retell positions itself explicitly as a voice agent platform **for phone call\ncentres**, and it is good at that. If what you have is a call centre and what you\nwant is to automate parts of it, that focus is a feature, not a limitation.",
+      "fi": "Retell tarjoaa puheagenttialustaa nimenomaan **puhelinpalveluun keskittyville contact centereille**, ja siinä käytössä se toimii hyvin. Jos haluat automatisoida osan contact centerisi työstä, erikoistuminen on vahvuus, ei rajoite."
+    },
+    {
+      "en": "Omnia is a platform you build on. The difference is less about capability than\nabout who is expected to do the assembling.",
+      "fi": "Omnian alustalla rakennat oman ratkaisusi. Ratkaiseva ero ei ole niinkään siinä, mitä alustoilla voi tehdä, vaan siinä, kuka kokoaa ratkaisun."
+    },
+    {
+      "en": "## Choose Retell if",
+      "fi": "## Valitse Retell, jos"
+    },
+    {
+      "en": "- You are automating an existing call centre and want something shaped for that\n- You want workflows, dashboards and agent management out of the box\n- Your operation runs in English\n- You would rather buy a product than build on a foundation",
+      "fi": "- Automatisoit nykyistä contact centeriä ja haluat siihen suunnitellun ratkaisun\n- Haluat työnkulut, koontinäkymät ja agenttien hallinnan valmiina\n- Toimintasi on englanninkielistä\n- Ostat mieluummin valmiin tuotteen kuin rakennat sen itse alustan varaan"
+    },
+    {
+      "en": "## Choose Omnia if",
+      "fi": "## Valitse Omnia, jos"
+    },
+    {
+      "en": "- **You are building a product**, not automating a call centre\n- **You want one system with a forecastable cost**, not a per-component bill\n- You need the agent embedded in *your* application — a web app, a mobile app,\n  your own telephony — rather than in a platform's console\n- You want to run it on your own infrastructure",
+      "fi": "- **Rakennat tuotetta**, et automatisoi contact centeriä\n- **Haluat yhden järjestelmän, jonka kustannukset voit ennakoida**, et erillistä veloitusta jokaisesta komponentista\n- Tarvitset agentin osaksi *omaa* verkkosovellustasi, mobiilisovellustasi tai puhelinratkaisuasi, et alustan hallintakonsoliin\n- Haluat ajaa agenttia omassa infrastruktuurissasi"
+    },
+    {
+      "en": "## Product or platform",
+      "fi": "## Tuote vai alusta"
+    },
+    {
+      "en": "This is the real fork.",
+      "fi": "Tässä on vertailun ydin."
+    },
+    {
+      "en": "Retell gives you a call centre shaped thing. That is genuinely faster if your\nproblem is call-centre shaped.",
+      "fi": "Retell tarjoaa contact centerin tarpeisiin suunnitellun ratkaisun. Sillä pääset aidosti nopeammin eteenpäin, kun ratkaistava ongelma liittyy contact centerin toimintaan."
+    },
+    {
+      "en": "Omnia gives you an API, an SDK, tools that call your systems, and a WebSocket you\ncan bridge to anything. It expects you to build the product. That is slower on\nday one and better on day ninety, if what you are making is not a call centre.",
+      "fi": "Omnia tarjoaa API:n ja SDK:n, työkalut, joilla voit tehdä kutsuja omiin järjestelmiisi, sekä WebSocket-yhteyden, jonka voit liittää mihin tahansa. Tuotteen rakennat itse. Ensimmäisenä päivänä etenet hitaammin, mutta 90. päivänä ratkaisu palvelee sinua paremmin, jos et ole rakentamassa contact centeriä."
+    },
+    {
+      "en": "If you are an agency deploying voice for clients — as several of ours are — this\nmatters. You are building something to hand over, not adopting something to\noperate.",
+      "fi": "Ero on olennainen, jos yrityksesi ottaa puheagentteja käyttöön asiakkailleen, kuten useat asiakkaamme tekevät. Rakennat ratkaisun asiakkaalle luovutettavaksi sen sijaan, että ottaisit sen omaan käyttöösi."
+    },
+    {
+      "en": "## One system, not an assembly",
+      "fi": "## Yksi järjestelmä, ei osista koottu"
+    },
+    {
+      "en": "Omnia connects audio directly to the reasoning layer. There is no speech-to-text\nstage in the middle, which is where the round-trip time goes and where nuance\ngets dropped. One design decision, two consequences worth having:",
+      "fi": "Omnia välittää äänen suoraan päättelykerrokseen. Välistä jää pois puheentunnistusvaihe, joka aiheuttaa viivettä ja jossa puheen vivahteita katoaa. Tästä ratkaisusta on kaksi hyötyä:"
+    },
+    {
+      "en": "**Speed.** About 250 milliseconds to first response, because processing starts\nwhile the caller is still speaking rather than after a transcript is finished.",
+      "fi": "**Nopeus.** Ensimmäiseen vastaukseen kuluu noin 250 millisekuntia. Puheen käsittely alkaa jo soittajan puhuessa, eikä valmista litterointia tarvitse odottaa."
+    },
+    {
+      "en": "**Robustness.** Accents, proper nouns, and callers who switch language\nmid-sentence survive, because there is no transcription step to flatten them\nfirst. That is what 50+ languages means in practice — not a list on a pricing\npage, but comprehension over a narrowband phone line, at conversational pace.",
+      "fi": "**Toimintavarmuus.** Agentti ymmärtää eri aksentteja ja erisnimiä ja pysyy mukana, vaikka soittaja vaihtaisi kieltä kesken lauseen. Puhetta ei ensin muuteta tekstiksi, joten sen vivahteet säilyvät. Käytännössä yli 50 kielen tuki tarkoittaa, että agentti ymmärtää puhetta kapeakaistaisellakin puhelinlinjalla keskustelun tahdissa. Kyse ei ole vain listasta hinnoittelusivulla."
+    },
+    {
+      "en": "## Agents that act",
+      "fi": "## Agentit, jotka tekevät muutakin kuin puhuvat"
+    },
+    {
+      "en": "An agent that talks well and cannot do anything is an answering machine. Ours\ncall your systems mid-conversation, with credentials encrypted at rest and never\nreturned by the API, static parameters the model never sees, read-only lookups\nrun eagerly so they do not become dead air, and a deferred pattern for work that\ncannot finish inside a timeout without stranding the caller.",
+      "fi": "Agentti, joka osaa puhua mutta ei tehdä mitään, on vastaaja. Omnian agentit tekevät kutsuja järjestelmiisi kesken keskustelun. Tunnistetiedot tallennetaan salattuina, eikä API koskaan palauta niitä. Malli ei koskaan näe staattisia parametreja. Haut, jotka vain lukevat tietoa, käynnistetään ennakkoon, jotta puheluun ei tule hiljaisia taukoja. Jos työ ei ehdi valmistua ennen aikakatkaisua, se voidaan viimeistellä myöhemmin ilman, että soittaja jää odottamaan."
+    },
+    {
+      "en": "## Language, as a consequence",
+      "fi": "## Kielituki syntyy rakenteesta"
+    },
+    {
+      "en": "Retell operates primarily in English. Their own comparison content is translated\ninto a dozen languages; the agents are a separate question.",
+      "fi": "Retell toimii ensisijaisesti englanniksi. Retellin omat vertailutekstit on käännetty 12 kielelle, mutta siitä ei voi päätellä, mitä kieliä agentit osaavat."
+    },
+    {
+      "en": "Omnia holds a conversation in 50+ languages, with real depth in the Nordic\nlanguages and Spanish. Language is detected rather than declared, and an agent\nswitches mid-call because the caller did — not because it was configured to.",
+      "fi": "Omnia keskustelee yli 50 kielellä ja hallitsee erityisen hyvin pohjoismaiset kielet ja espanjan. Agentti tunnistaa kielen, joten sitä ei tarvitse valita etukäteen. Jos soittaja vaihtaa kieltä kesken puhelun, agentti vaihtaa mukana ilman erillistä asetusta."
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Check this rather than believe it. Open the demo and speak to it in the\n  language your callers use.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Kokeile itse: avaa demo ja juttele agentin kanssa samalla kielellä kuin soittajasi.\n</Callout>"
+    },
+    {
+      "en": "## Cost",
+      "fi": "## Hinta"
+    },
+    {
+      "en": "**Omnia** charges one rate for the AI:",
+      "fi": "**Omnia** veloittaa tekoälyn käytöstä yhden minuuttihinnan:"
+    },
+    {
+      "en": "| | |\n| --- | --- |\n| Voice agents | **$0.08 / minute** |\n| Transcription only | **$0.04 / minute** |\n| High volume | **as low as $0.04 / minute** — agreed with our team |",
+      "fi": "| | |\n| --- | --- |\n| Puheagentit | **0,08 $/min** |\n| Vain litterointi | **0,04 $/min** |\n| Suuret puhelumäärät | **alkaen 0,04 $/min**, hinnasta sovitaan tiimimme kanssa |"
+    },
+    {
+      "en": "Speech recognition, reasoning and speech synthesis in a single number.",
+      "fi": "Samaan hintaan sisältyvät puheentunnistus, päättely ja puhesynteesi."
+    },
+    {
+      "en": "The first two rates are self-serve: sign up and start. The volume rate is\nnegotiated rather than unlocked automatically, so [talk to us](/contact) if you\nare running at scale.",
+      "fi": "Kaksi ensimmäistä hintaa ovat käytössä heti, kun rekisteröidyt ja aloitat. Suurten puhelumäärien hinnasta sovitaan erikseen, eikä se tule voimaan automaattisesti. Jos puheluita on paljon, [ota yhteyttä](/fi/contact)."
+    },
+    {
+      "en": "**Telephony is your own.** Bring Twilio, Telnyx, Setera or an existing SIP trunk\nand pay them directly. We do not resell your phone bill or mark it up.",
+      "fi": "**Käytät omaa puhelinratkaisuasi.** Voit käyttää Twilioa, Telnyxiä, Seteraa tai nykyistä SIP-runkoyhteyttäsi. Maksat puhelinliikenteestä suoraan palveluntarjoajallesi. Omnia ei jälleenmyy puhelinliikennettäsi eikä lisää sen hintaan katetta."
+    },
+    {
+      "en": "## Where it runs",
+      "fi": "## Missä se toimii"
+    },
+    {
+      "en": "Cloud, dedicated GPU capacity, or entirely your own infrastructure — the same API\nacross all three, so moving does not change your integration code. EU data\nresidency is the default rather than a configuration.",
+      "fi": "Voit käyttää Omniaa pilvessä, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi. API on sama kaikissa kolmessa, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodiasi. Datan oletussijainti on EU:ssa ilman erillisiä asetuksia."
+    },
+    {
+      "en": "Self-hosting is also an exit route, not only a deployment preference. If we were\nacquired, pivoted, or sunset a service, a self-hosted customer keeps running.\n**You cannot be orphaned by us.**",
+      "fi": "Kun ajat Omniaa omassa ympäristössäsi, voit jatkaa sen käyttöä myös meistä riippumatta. Jos Omnia ostettaisiin, muuttaisimme suuntaa tai lopettaisimme palvelun, oma käyttöympäristösi toimisi edelleen. **Et jää meidän takiamme ilman alustaa.**"
+    },
+    {
+      "en": "## Side by side",
+      "fi": "## Rinnakkain"
+    },
+    {
+      "en": "| | Omnia Voice | Retell |\n| --- | --- | --- |\n| Shaped for | Building a product | Automating a call centre |\n| Pricing model | One rate for the AI | Per-component |\n| Published rate | $0.08 / min flat | ~$0.07–$0.31 / min assembled |\n| Telephony | Bring your own, no markup | Bring your own |\n| Conversational languages | 50+, Nordic and Spanish depth | Primarily English |\n| Mid-call language switching | Yes | — |\n| Self-hosted | Yes | — |\n| EU data residency | Yes | — |\n| Embed in your own app | SDK, WebSocket, REST | Platform-centric |\n| Call-centre tooling out of the box | — | Yes |",
+      "fi": "| | Omnia Voice | Retell |\n| --- | --- | --- |\n| Suunniteltu mihin? | Tuotteen rakentamiseen | Contact centerin automatisointiin |\n| Hinnoittelumalli | Yksi minuuttihinta tekoälyn käytöstä | Komponenttikohtainen |\n| Julkaistu hinta | Kiinteä 0,08 $/min | Yhteensä noin 0,07–0,31 $/min komponenteista riippuen |\n| Puhelinratkaisu | Oma puhelinratkaisu, ei lisäkatetta | Oma puhelinratkaisu |\n| Tuetut keskustelukielet | Yli 50 kieltä, erityisen vahva tuki pohjoismaisille kielille ja espanjalle | Ensisijaisesti englanti |\n| Kielen vaihto kesken puhelun | Kyllä | — |\n| Ajo omassa ympäristössä | Kyllä | — |\n| Datan sijainti EU:ssa | Kyllä | — |\n| Integrointi omaan sovellukseen | SDK, WebSocket, REST | Lähtökohtana Retellin oma alusta |\n| Contact center -työkalut valmiina | — | Kyllä |"
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Checked against their published pricing in August 2026. Verify the right-hand\n  column against Retell's current documentation before deciding.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Vertailu tarkistettiin Retellin julkaiseman hinnoittelun perusteella elokuussa 2026. Varmista oikean sarakkeen tiedot Retellin ajantasaisesta dokumentaatiosta ennen päätöstä.\n</Callout>"
+    },
+    {
+      "en": "## The honest summary",
+      "fi": "## Rehellinen yhteenveto"
+    },
+    {
+      "en": "If you run a call centre, Retell is shaped for you and Omnia will feel like\nbuilding. If you are making something — a product, a client deployment, an agent\ninside your own app — and especially if your callers do not all speak English,\nthat is the case for Omnia.",
+      "fi": "Jos vastaat contact centerin toiminnasta, Retell on suunniteltu tarpeisiisi. Omnian kanssa rakennat ratkaisun itse. Jos taas kehität tuotetta, rakennat asiakkaalle käyttöönotettavaa ratkaisua tai integroit agenttia omaan sovellukseesi, Omnialle on hyvät perusteet. Näin on etenkin, jos kaikki soittajasi eivät puhu englantia."
+    }
+  ]
+}

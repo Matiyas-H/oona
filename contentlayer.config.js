@@ -4,21 +4,31 @@ import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 
+// Finnish versions sit in content/fi/, mirroring content/ (content/fi/blog/x.mdx
+// translates content/blog/x.mdx; scripts/i18n/translate-content.mjs writes
+// them). `slug` is the page's path without a language, the same for both
+// versions: lib/i18n localizeHref adds /fi for the Finnish one.
+const withoutLang = (doc) => doc._raw.flattenedPath.replace(/^fi\//, "");
+
 /** @type {import('contentlayer2/source-files').ComputedFields} */
 const computedFields = {
+  lang: {
+    type: "string",
+    resolve: (doc) => (doc._raw.flattenedPath.startsWith("fi/") ? "fi" : "en"),
+  },
   slug: {
     type: "string",
-    resolve: (doc) => `/${doc._raw.flattenedPath}`,
+    resolve: (doc) => `/${withoutLang(doc)}`,
   },
   slugAsParams: {
     type: "string",
-    resolve: (doc) => doc._raw.flattenedPath.split("/").slice(1).join("/"),
+    resolve: (doc) => withoutLang(doc).split("/").slice(1).join("/"),
   },
 };
 
 export const Post = defineDocumentType(() => ({
   name: "Post",
-  filePathPattern: `blog/**/*.mdx`,
+  filePathPattern: `{blog,fi/blog}/**/*.mdx`,
   contentType: "mdx",
   fields: {
     title: {
@@ -90,7 +100,7 @@ export const Author = defineDocumentType(() => ({
 
 export const Page = defineDocumentType(() => ({
   name: "Page",
-  filePathPattern: `pages/**/*.mdx`,
+  filePathPattern: `{pages,fi/pages}/**/*.mdx`,
   contentType: "mdx",
   fields: {
     title: {

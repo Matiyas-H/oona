@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { useI18n } from "@/lib/i18n/client";
+
 // A row of cards that swipes sideways on a phone, with arrow buttons under it
 // so people can see there is more and step through without a gesture. From
 // tablet up the same list lays out as a grid (pass the grid classes) and the
@@ -24,6 +26,7 @@ export function SwipeRow({
   label: string;
   children: React.ReactNode;
 }) {
+  const { t } = useI18n();
   const row = useRef<HTMLUListElement & HTMLOListElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -61,10 +64,10 @@ export function SwipeRow({
         {children}
       </Tag>
       <div className="flex items-center justify-end gap-2 border-t border-[color:var(--ov-line)] px-5 py-3 md:hidden">
-        <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label="Previous" className={btn}>
+        <button type="button" onClick={() => step(-1)} disabled={atStart} aria-label={t("swipeRow.previous")} className={btn}>
           <ArrowLeft className="size-4" />
         </button>
-        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label="Next" className={btn}>
+        <button type="button" onClick={() => step(1)} disabled={atEnd} aria-label={t("swipeRow.next")} className={btn}>
           <ArrowRight className="size-4" />
         </button>
       </div>

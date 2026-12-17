@@ -1,0 +1,101 @@
+---
+# Generated from messages/content/pages/deepgram-alternative.json by scripts/i18n/translate-content.mjs.
+# Edit the JSON, not this file.
+title: "Omnia Voice vs Deepgram"
+metaTitle: "Vaihtoehto Deepgramille: vertailussa Omnia Voice ja Deepgram"
+description: "Deepgram on vakiintunut puheteknologia-alusta, jolla on omat puheagentit. Omnia eroaa Deepgramista arkkitehtuurin, datan sijainnin ja käyttöympäristövaihtoehtojen osalta."
+---
+
+Deepgram on yksi alan vakiintuneimmista puheteknologian palveluntarjoajista. Se näkyy toiminnan laajuudessa ja vakiintuneissa toimintatavoissa. Deepgramilla on myös oma Voice Agent API, joten tässä ei verrata pelkkää puheentunnistuspalvelua puheagenttialustaan.
+
+Aloitetaan selvimmästä erosta: **pelkässä puheentunnistuksessa Deepgram on meitä huomattavasti halvempi.** Deepgramilla sekä suoratoisto että eräajo maksavat minuutissa vain murto-osan sentistä, meillä 0,04 $. Jos tarvitset pelkkää puheentunnistusta suurille äänimäärille, valitse Deepgram. Omnia olisi siihen huono ja kallis valinta.
+
+Seuraavaksi vertaamme kaikkea muuta.
+
+## Valitse Deepgram, jos
+
+- **Tarvitset vain puheentunnistusta.** Deepgramin minuuttihinta on vain murto-osa omastamme, eikä hintaero katoa suurillakaan käyttömäärillä.
+- Käsittelet erittäin suuria määriä ääniaineistoa eräajoina ja haluat siihen erikoistuneen palveluntarjoajan
+- Toimittajan koko ja pitkä toimintahistoria ratkaisevat valinnan
+- Puheaineistosi on englanniksi tai muulla kielellä, jota Deepgramin mallit käsittelevät parhaiten
+
+## Valitse Omnia, jos
+
+- **Tarvitset palvelun, jossa data säilytetään oletuksena EU:ssa**, ilman erillistä aluevalintaa
+- **Haluat voida ajaa koko palvelua omassa infrastruktuurissasi**
+- Soittajasi puhuvat suomea, ruotsia, norjaa tai tanskaa
+- Haluat yhden minuuttihinnan, joka ei vaihtele mallivalinnan mukaan
+
+---
+
+## Missä ero oikeasti on
+
+Molempien palvelujen agentit vastaavat puheluihin ja keskustelevat soittajan kanssa. Hankintapäätöksen kannalta olennaisia eroja on vähemmän kuin ominaisuuslistasta voisi päätellä. Kaikki kolme liittyvät palvelujen perusratkaisuihin, eivät yksittäisiin ominaisuusparannuksiin.
+
+**Datan sijainti.** Meillä data säilytetään oletuksena EU:ssa, eikä sinun tarvitse valita aluetta erikseen. Eurooppalaiselle ostajalle tämä on yleensä vertailun selkein kohta.
+
+**Ajo omassa ympäristössä.** Omnia on jo tuotantokäytössä asiakkaiden omassa infrastruktuurissa. Käytössä on sama API kuin pilvessä, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodia.
+
+**Pohjoismaiset kielet.** Kehityksessämme painottuvat suomi, ruotsi, norja ja tanska. Ne eivät ole meille vain nimiä tuettujen kielten listalla.
+
+## Arkkitehtuuri
+
+Omnia välittää äänen suoraan päättelykerrokseen ilman erillistä puheentunnistusvaihetta. Juuri tämä välivaihe hidastaa vastaamista ja hävittää puheen vivahteita. Ratkaisulla on kaksi etua:
+
+**Nopeus.** Ensimmäinen vastaus alkaa noin 250 millisekunnissa. Omnia käsittelee puhetta jo soittajan puhuessa eikä jää odottamaan, että litterointi valmistuu.
+
+**Puheen ymmärtäminen.** Agentti ymmärtää eri aksentteja ja tunnistaa erisnimiä. Se pysyy mukana, vaikka soittaja vaihtaisi kieltä kesken lauseen, sillä erillinen puheentunnistusvaihe ei karsi puheesta tietoa. Yli 50 kielen tuki ei siis tarkoita vain listaa hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisellakin puhelinlinjalla normaalissa keskustelutahdissa.
+
+## Agentit, jotka tekevät muutakin kuin puhuvat
+
+Jos agentti osaa vain puhua, se on käytännössä vastaaja. Omnian agentit käyttävät järjestelmiäsi kesken keskustelun. Niihin kirjautumiseen tarvittavat tunnistetiedot ovat salattuina tallennettuina, eikä API koskaan palauta niitä. Kiinteät parametrit eivät koskaan näy mallille. Haut, jotka vain lukevat tietoja, käynnistetään ennakkoon, jotta puheluun ei tule hiljaisia taukoja. Jos tehtävä ei ehdi valmistua ennen aikakatkaisua, sen käsittelyä voidaan jatkaa myöhemmin jättämättä soittajaa turhaan odottamaan.
+
+## Kielituen syvyys
+
+Molemmat palvelut tukevat monia kieliä, mutta kielituen laatu vaihtelee kielen mukaan.
+
+Omnia on kehitetty toimimaan hyvin paitsi englanniksi ja espanjaksi myös suomeksi, ruotsiksi, norjaksi ja tanskaksi. Jos puheaineistosi on suomeksi, testaa sitä suoraan palveluissa. Tuettujen kielten määrä kertoo kattavuudesta, ei laadusta.
+
+## Hinta
+
+| | |
+| --- | --- |
+| Vain puheentunnistus | **0,04 $/min** |
+| Täysimittaiset puheagentit | **0,08 $/min** |
+| Suuret puhelumäärät | **alkaen 0,04 $/min** – sovit hinnasta kanssamme |
+
+Laskutamme yhdellä minuuttihinnalla. **Käytät omaa puhelinratkaisuasi.** Emme jälleenmyy puhelinpalveluja.
+
+Kahdella ensimmäisellä hinnalla pääset alkuun heti, kun rekisteröidyt. Suurten puhelumäärien hinta ei tule käyttöön automaattisesti, vaan siitä sovitaan erikseen. Jos puheluita on paljon, [ota yhteyttä](/fi/contact).
+
+## Missä se toimii
+
+Voit käyttää Omniaa pilvessä, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi. Kaikissa kolmessa vaihtoehdossa on sama API, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodia. Data säilytetään oletuksena EU:ssa ilman erillistä aluevalintaa.
+
+Ajo omassa ympäristössä ei ole vain käyttöönottovalinta: sen ansiosta voit jatkaa palvelun käyttöä meistä riippumatta. Vaikka Omnia ostettaisiin, vaihtaisimme suuntaa tai lopettaisimme palvelun, voit jatkaa sen käyttöä omassa ympäristössäsi. **Emme voi jättää sinua ilman toimivaa palvelua.**
+
+## Rinnakkain
+
+| | Omnia Voice | Deepgram |
+| --- | --- | --- |
+| Puheentunnistus | Kyllä, 0,04 $/min | Kyllä, ydintuote, selvästi halvempi |
+| Eräajo ja suoratoisto | Molemmat | Molemmat |
+| Täysimittaiset puheagentit | Kyllä | Kyllä, Voice Agent API |
+| Puheagentin hinta | Kiinteä minuuttihinta 0,08 $/min | Noin 0,056–0,163 $/min hintatasosta riippuen |
+| Työkalut omien järjestelmiesi käyttämiseen | Kyllä | Kyllä |
+| Puhelinratkaisun liittäminen | Käytät omaa puhelinratkaisuasi | Käytät omaa puhelinratkaisuasi |
+| Pohjoismaiset kielet | Kehityksen painopiste | Kuuluvat tuettuihin kieliin |
+| Ajo omassa ympäristössä | Kyllä | Saatavilla |
+| Datan sijainti EU:ssa | Kyllä | Riippuu alueesta |
+| Toimittajan koko | Pienempi | Suurempi |
+
+<Callout type="info">
+  Tarkistimme tiedot Deepgramin julkaisemasta hinnastosta elokuussa 2026.
+  Tarkista oikean sarakkeen tiedot Deepgramin ajantasaisesta dokumentaatiosta ennen päätöstä.
+</Callout>
+
+## Rehellinen yhteenveto
+
+Jos tarvitset vain puheentunnistusta, Deepgram on halvempi käyttömäärästä riippumatta. Olemme sanoneet sen tällä sivulla kahdesti, koska se on totta.
+
+Omniaa puoltavat muutamat tarkat tarpeet: eurooppalaisen puheaineiston on pysyttävä Euroopassa, palvelu pitää ehkä siirtää omalle laitteistollesi, agentin on ymmärrettävä pohjoismaisia kieliä normaalissa keskustelutahdissa tai haluat arvioida kulut yhden minuuttihinnan perusteella jo ennen käyttöönottoa. Jos mikään näistä ei ole sinulle ajankohtaista, Deepgramin pitkä kokemus ja vakiintunut toiminta ovat hyvä syy valita se.

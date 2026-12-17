@@ -39,7 +39,7 @@ export const siteConfig: SiteConfig = {
   // the guide (guide.omnia-voice.com) says. "~250ms response" came out: the
   // guide puts a typical answer at around a second after the caller stops.
   description:
-    "Build voice AI agents that answer the phone, use your tools, and speak 50+ languages. Audio-native, EU-hosted or self-hosted.",
+    "site.buildVoiceAiAgentsThat",
   url: site_url,
   ogImage: ogImageUrl("Voice AI agents that answer the phone"),
   links: {
@@ -51,31 +51,31 @@ export const siteConfig: SiteConfig = {
 
 export const footerLinks: SidebarNavItem[] = [
   {
-    title: "Company",
+    title: "common.company",
     items: [
-      { title: "Partners", href: "/partners" },
-      { title: "Pricing", href: "/pricing" },
-      { title: "Contact", href: "/contact" },
+      { title: "common.partners", href: "/partners" },
+      { title: "common.pricing", href: "/pricing" },
+      { title: "common.contact", href: "/contact" },
     ],
   },
   {
-    title: "Content",
+    title: "site.content",
     items: [
-      { title: "Docs", href: "https://guide.omnia-voice.com" },
-      { title: "Blog", href: "/blog" },
-      { title: "Healthcare AI", href: "/blog/ai-voice-automation-healthcare-transformation" },
-      { title: "IT Support AI", href: "/blog/ai-voice-automation-it-support-jira-integration" },
+      { title: "common.docs", href: "https://guide.omnia-voice.com" },
+      { title: "common.blog", href: "/blog" },
+      { title: "site.healthcareAi", href: "/blog/ai-voice-automation-healthcare-transformation" },
+      { title: "site.itSupportAi", href: "/blog/ai-voice-automation-it-support-jira-integration" },
     ],
   },
   {
-    title: "Compare",
+    title: "common.compare",
     items: comparisons.map(({ slug, label }) => ({ title: label, href: `/${slug}` })),
   },
   {
-    title: "Legal",
+    title: "common.legal",
     items: [
-      { title: "Privacy Policy", href: "/privacy" },
-      { title: "Terms & Conditions", href: "/terms" },
+      { title: "site.privacyPolicy", href: "/privacy" },
+      { title: "site.termsConditions", href: "/terms" },
     ],
   },
 ];

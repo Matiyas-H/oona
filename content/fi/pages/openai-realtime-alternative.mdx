@@ -1,0 +1,148 @@
+---
+# Generated from messages/content/pages/openai-realtime-alternative.json by scripts/i18n/translate-content.mjs.
+# Edit the JSON, not this file.
+title: "Omnia Voice vs OpenAI Realtime"
+metaTitle: "Vaihtoehto OpenAI Realtime API:lle – Omnia Voice vs OpenAI"
+description: "Realtime API on erinomainen, ja se on saatavilla vain OpenAI:n pilvipalveluna. Siitä johtuvat kaikki tällä sivulla kuvatut erot."
+---
+
+OpenAI:n Realtime API on teknisesti vakuuttava, ja mallit ovat niin laadukkaita
+kuin OpenAI:lta voi odottaa. Jos haluat rakentaa nopeasti puhuvan prototyypin,
+parempaa vaihtoehtoa on vaikea löytää.
+
+Se toimii myös vain OpenAI:n pilvessä: OpenAI:n infrastruktuurissa, OpenAI:n malleilla ja OpenAI:n hinnoilla. Siitä johtuvat kaikki tällä sivulla kuvatut erot.
+
+## Valitse OpenAI Realtime, jos
+
+- Haluat päästä ideasta puhuvaan prototyyppiin mahdollisimman nopeasti
+- Mallien laatu on tärkein kriteerisi
+- Käytät jo laajasti OpenAI:n palveluja
+- Sinulle sopii, että palvelu on saatavilla vain OpenAI:n ylläpitämänä
+
+## Valitse Omnia, jos
+
+- **Et voi lähettää ääntä ulkopuolisen yhdysvaltalaisen toimittajan API:in**
+  viranomaisvaatimusten, tietosuojavastaavan linjauksen tai asiakassopimuksen vuoksi
+- **Haluat ajaa ratkaisua itse** omassa infrastruktuurissasi tai omissa tiloissasi
+- Haluat oman puhelinratkaisun etkä itse koottavaa integraatiota
+- Haluat minuuttihinnan, joka ei muutu, kun toimittaja muuttaa hinnoitteluaan
+
+---
+
+## Yksi järjestelmä, ei osista koottu
+
+Omnia välittää äänen suoraan päättelykerrokseen. Erillistä puheentunnistusvaihetta
+ei tarvita, joten se ei lisää viivettä eikä kadota puheen vivahteita. Ratkaisusta
+on kaksi hyötyä:
+
+**Nopeus.** Ensimmäinen vastaus syntyy noin 250 millisekunnissa, koska käsittely
+alkaa jo soittajan puhuessa eikä vasta valmiin litteroinnin jälkeen.
+
+**Puheen ymmärtäminen.** Agentti tunnistaa aksentit ja erisnimet ja pysyy mukana,
+vaikka soittaja vaihtaisi kieltä kesken lauseen. Puheen vivahteet eivät katoa
+litteroinnissa, koska puhetta ei ensin muuteta tekstiksi. Yli 50 kielen tuki ei
+siis ole vain lista hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisella
+puhelinlinjalla normaalissa keskustelutahdissa.
+
+## Agentit, jotka tekevät muutakin kuin puhuvat
+
+Agentti, joka osaa puhua muttei tehdä mitään, on pelkkä vastaaja. Omnian agentit
+tekevät kutsuja järjestelmiisi kesken keskustelun. Todennustiedot ovat salattuja
+tallennettuina, eikä API koskaan palauta niitä. Malli ei näe staattisia
+parametreja. Pelkät lukukyselyt käynnistetään ennakoivasti, jotta puheluun ei
+tule hiljaisia taukoja. Jos tehtävä ei ehdi valmistua ennen aikakatkaisua, se
+siirretään tehtäväksi myöhemmin, eikä soittaja jää odottamaan.
+
+## Rajoitus: vain OpenAI:n pilvessä
+
+Realtime API ei ole ajettavissa omassa ympäristössäsi, etkä voi käyttää omia
+mallejasi. Voit valita asetuksen, mutta et saa takuuta siitä, että ääni pysyy
+EU:ssa. Kyse ei ole puutteista, vaan siitä, miten tuote on suunniteltu.
+
+Monelle tiimille tämä sopii hyvin. Suomalaiselle terveydenhuollon toimijalle,
+pankille tai julkisen sektorin organisaatiolle tämä ratkaisee asian jo ennen kuin
+ominaisuuksista ehditään puhua.
+
+Voit käyttää Omniaa pilvessämme, sinulle varatulla kapasiteetilla tai kokonaan
+omassa infrastruktuurissasi. API on kaikissa kolmessa sama, joten voit vaihtaa
+ympäristöä muuttamatta integraatiokoodia.
+
+Ajo omassa ympäristössä ei ole vain käyttöönottovalinta. Se antaa myös
+mahdollisuuden jatkaa ilman meitä. Jos Omnia myytäisiin tai vaihtaisimme suuntaa,
+ratkaisu toimisi edelleen omassa ympäristössäsi. **Emme voi jättää sinua tyhjän
+päälle.** Kun API on saatavilla vain toimittajan ylläpitämänä, tämä ei ole mahdollista.
+
+## Puhelinyhteydet
+
+Realtime tarjoaa reaaliaikaisen ääni-API:n. Jos haluat käyttää sitä puheluissa,
+sinun on hankittava operaattori, toteutettava mediasilta ja rakennettava niiden
+välinen integraatio.
+
+Omniassa puhelut ovat keskeinen käyttötapaus. Liitä puhelinnumero agenttiin,
+niin se vastaa numeroon tuleviin puheluihin. Voit myös käyttää omaa operaattoriasi,
+kuten Twiliota, Telnyxiä tai Plivoa, tai omaa SIP-runkoyhteyttäsi ja välittää äänen
+Omnian tarjoamaan WebSocketiin. **Maksat puheluista edelleen oman sopimuksesi
+mukaan.** Omnia ei jälleenmyy puhelinliikennettä.
+
+## Hinta
+
+| | |
+| --- | --- |
+| Puheagentit | **0,08 $/minuutti** |
+| Vain litterointi | **0,04 $/minuutti** |
+| Suuret puhelumäärät | **alimmillaan 0,04 $/minuutti** – sovitaan tiimimme kanssa |
+
+Keskusteluminuuteille on yksi hinta, joten voit ennakoida kustannukset.
+Toimittajan ylläpitämien mallien hinnat taas muuttuvat, kun toimittaja päättää
+muuttaa niitä.
+
+Kaksi ensimmäistä hintaa saat käyttöösi rekisteröitymällä. Suurten puhelumäärien
+hinnasta sovitaan erikseen, eikä se tule käyttöön automaattisesti. Jos puheluita
+on paljon, [ota yhteyttä](/fi/contact).
+
+## Missä se toimii
+
+Voit käyttää Omniaa pilvessämme, sinulle varatulla GPU-kapasiteetilla tai kokonaan
+omassa infrastruktuurissasi. API on kaikissa kolmessa sama, joten voit vaihtaa
+ympäristöä muuttamatta integraatiokoodia. Data säilytetään oletusarvoisesti EU:ssa
+ilman erillistä asetusta.
+
+Ajo omassa ympäristössä ei ole vain käyttöönottovalinta. Se antaa myös
+mahdollisuuden jatkaa ilman meitä. Jos Omnia myytäisiin, vaihtaisimme suuntaa
+tai lopettaisimme palvelun, ratkaisu toimisi edelleen omassa ympäristössäsi.
+**Emme voi jättää sinua tyhjän päälle.**
+
+
+## Kuka Omniaa käyttää
+
+Veikkaus, Elisa, Eltel Networks ja MySpeaker käyttävät Omniaa tuotannossa.
+Myös kumppanimme toimittavat Omniaa asiakkailleen: Nitor Finnairille, Postille
+ja OP Financial Groupille sekä Houston Inc. Telialle ja Wärtsilälle. Setera
+vastaa ratkaisun taustalla olevasta puhelintekniikasta yli 50 maassa.
+
+## Rinnakkain
+
+| | Omnia Voice | OpenAI Realtime |
+| --- | --- | --- |
+| Ajo omassa ympäristössä | Kyllä | — |
+| Omien mallien käyttö | Omassa ympäristössä | — |
+| Datan säilytys EU:ssa | Kyllä | — |
+| Puhelinratkaisut | Sisäänrakennettu puhelutuki, mahdollisuus käyttää omaa operaattoria | Toteutettava itse |
+| Hinnoitteluperuste | Ennustettava minuuttihinta | Tokenien ja äänen mukaan |
+| Kielen vaihtaminen kesken puhelun | Kyllä | Kyllä |
+| Mallien laatu | Korkea | Erinomainen |
+| Aika ensimmäiseen prototyyppiin | Lyhyt | Lyhin |
+
+<Callout type="info">
+  Vertailu tarkistettiin OpenAI:n julkaiseman hinnoittelun perusteella elokuussa 2026.
+  Tarkista oikean sarakkeen tiedot OpenAI:n ajantasaisesta dokumentaatiosta ennen päätöstä.
+</Callout>
+
+## Rehellinen yhteenveto
+
+Jos rakennat prototyyppiä ja OpenAI:n ylläpitämä palvelu sopii sinulle, valitse
+Realtime. Saat prototyypin valmiiksi nopeammin, ja mallit ovat erinomaisia.
+
+Jos olet viemässä tuotantoon ratkaisua, jonka pitää toimia EU:ssa, omalla
+laitteistollasi tai puhelinlinjalla, vaakakupissa painavat eri asiat. Sama pätee,
+jos kustannukset pitää voida ennakoida.

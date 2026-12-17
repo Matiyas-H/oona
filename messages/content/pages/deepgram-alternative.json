@@ -1,0 +1,154 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Omnia Voice vs Deepgram",
+      "fi": "Omnia Voice vs Deepgram"
+    },
+    "description": {
+      "en": "Deepgram is a mature speech platform with its own voice agents. Where Omnia differs is architecture, residency and where it can run.",
+      "fi": "Deepgram on vakiintunut puheteknologia-alusta, jolla on omat puheagentit. Omnia eroaa Deepgramista arkkitehtuurin, datan sijainnin ja käyttöympäristövaihtoehtojen osalta."
+    },
+    "metaTitle": {
+      "en": "Deepgram Alternative: Omnia Voice vs Deepgram",
+      "fi": "Vaihtoehto Deepgramille: vertailussa Omnia Voice ja Deepgram"
+    }
+  },
+  "blocks": [
+    {
+      "en": "Deepgram is one of the most established speech providers available, with the\nscale and operational maturity that implies. They also ship a Voice Agent API of\ntheir own, so this is not a comparison between a transcription vendor and an\nagent platform.",
+      "fi": "Deepgram on yksi alan vakiintuneimmista puheteknologian palveluntarjoajista. Se näkyy toiminnan laajuudessa ja vakiintuneissa toimintatavoissa. Deepgramilla on myös oma Voice Agent API, joten tässä ei verrata pelkkää puheentunnistuspalvelua puheagenttialustaan."
+    },
+    {
+      "en": "Start with the part that is not close: **for transcription alone, Deepgram is far\ncheaper than we are.** Their streaming and batch rates run at a fraction of a\ncent per minute against our $0.04. If raw speech-to-text at volume is what you\nare buying, buy theirs — we would be a poor recommendation and an expensive one.",
+      "fi": "Aloitetaan selvimmästä erosta: **pelkässä puheentunnistuksessa Deepgram on meitä huomattavasti halvempi.** Deepgramilla sekä suoratoisto että eräajo maksavat minuutissa vain murto-osan sentistä, meillä 0,04 $. Jos tarvitset pelkkää puheentunnistusta suurille äänimäärille, valitse Deepgram. Omnia olisi siihen huono ja kallis valinta."
+    },
+    {
+      "en": "What follows is about everything else.",
+      "fi": "Seuraavaksi vertaamme kaikkea muuta."
+    },
+    {
+      "en": "## Choose Deepgram if",
+      "fi": "## Valitse Deepgram, jos"
+    },
+    {
+      "en": "- **You need speech-to-text and nothing beyond it** — they are several times\n  cheaper per minute than us, and that gap does not close at volume\n- You are processing very large batch volumes and want a specialist\n- Vendor scale and a long operating history are decisive for you\n- Your audio is English or another language where their models are strongest",
+      "fi": "- **Tarvitset vain puheentunnistusta.** Deepgramin minuuttihinta on vain murto-osa omastamme, eikä hintaero katoa suurillakaan käyttömäärillä.\n- Käsittelet erittäin suuria määriä ääniaineistoa eräajoina ja haluat siihen erikoistuneen palveluntarjoajan\n- Toimittajan koko ja pitkä toimintahistoria ratkaisevat valinnan\n- Puheaineistosi on englanniksi tai muulla kielellä, jota Deepgramin mallit käsittelevät parhaiten"
+    },
+    {
+      "en": "## Choose Omnia if",
+      "fi": "## Valitse Omnia, jos"
+    },
+    {
+      "en": "- **You need EU data residency by default**, not as a regional configuration\n- **You want the option to run the whole thing on your own infrastructure**\n- Your callers speak Finnish, Swedish, Norwegian or Danish\n- You want one per-minute rate rather than one that moves with model choice",
+      "fi": "- **Tarvitset palvelun, jossa data säilytetään oletuksena EU:ssa**, ilman erillistä aluevalintaa\n- **Haluat voida ajaa koko palvelua omassa infrastruktuurissasi**\n- Soittajasi puhuvat suomea, ruotsia, norjaa tai tanskaa\n- Haluat yhden minuuttihinnan, joka ei vaihtele mallivalinnan mukaan"
+    },
+    {
+      "en": "## Where the two actually differ",
+      "fi": "## Missä ero oikeasti on"
+    },
+    {
+      "en": "Both of us will answer a phone and hold a conversation. The differences that\nsurvive a procurement review are narrower than a feature list suggests, and all\nthree are structural rather than incremental.",
+      "fi": "Molempien palvelujen agentit vastaavat puheluihin ja keskustelevat soittajan kanssa. Hankintapäätöksen kannalta olennaisia eroja on vähemmän kuin ominaisuuslistasta voisi päätellä. Kaikki kolme liittyvät palvelujen perusratkaisuihin, eivät yksittäisiin ominaisuusparannuksiin."
+    },
+    {
+      "en": "**Residency.** EU data residency is our default rather than a region you select.\nFor a European buyer that is usually the shortest conversation on this page.",
+      "fi": "**Datan sijainti.** Meillä data säilytetään oletuksena EU:ssa, eikä sinun tarvitse valita aluetta erikseen. Eurooppalaiselle ostajalle tämä on yleensä vertailun selkein kohta."
+    },
+    {
+      "en": "**Self-hosting.** Ours runs in production on customer infrastructure today, with\nthe same API as our cloud, so moving does not change integration code.",
+      "fi": "**Ajo omassa ympäristössä.** Omnia on jo tuotantokäytössä asiakkaiden omassa infrastruktuurissa. Käytössä on sama API kuin pilvessä, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodia."
+    },
+    {
+      "en": "**Nordic depth.** Finnish, Swedish, Norwegian and Danish are a core focus rather\nthan entries in a supported-languages list.",
+      "fi": "**Pohjoismaiset kielet.** Kehityksessämme painottuvat suomi, ruotsi, norja ja tanska. Ne eivät ole meille vain nimiä tuettujen kielten listalla."
+    },
+    {
+      "en": "## Architecture",
+      "fi": "## Arkkitehtuuri"
+    },
+    {
+      "en": "Omnia connects audio directly to the reasoning layer. There is no speech-to-text\nstage in the middle, which is where the round-trip time goes and where nuance\ngets dropped. One design decision, two consequences worth having:",
+      "fi": "Omnia välittää äänen suoraan päättelykerrokseen ilman erillistä puheentunnistusvaihetta. Juuri tämä välivaihe hidastaa vastaamista ja hävittää puheen vivahteita. Ratkaisulla on kaksi etua:"
+    },
+    {
+      "en": "**Speed.** About 250 milliseconds to first response, because processing starts\nwhile the caller is still speaking rather than after a transcript is finished.",
+      "fi": "**Nopeus.** Ensimmäinen vastaus alkaa noin 250 millisekunnissa. Omnia käsittelee puhetta jo soittajan puhuessa eikä jää odottamaan, että litterointi valmistuu."
+    },
+    {
+      "en": "**Robustness.** Accents, proper nouns, and callers who switch language\nmid-sentence survive, because there is no transcription step to flatten them\nfirst. That is what 50+ languages means in practice — not a list on a pricing\npage, but comprehension over a narrowband phone line, at conversational pace.",
+      "fi": "**Puheen ymmärtäminen.** Agentti ymmärtää eri aksentteja ja tunnistaa erisnimiä. Se pysyy mukana, vaikka soittaja vaihtaisi kieltä kesken lauseen, sillä erillinen puheentunnistusvaihe ei karsi puheesta tietoa. Yli 50 kielen tuki ei siis tarkoita vain listaa hinnoittelusivulla: agentti ymmärtää puhetta kapeakaistaisellakin puhelinlinjalla normaalissa keskustelutahdissa."
+    },
+    {
+      "en": "## Agents that act",
+      "fi": "## Agentit, jotka tekevät muutakin kuin puhuvat"
+    },
+    {
+      "en": "An agent that talks well and cannot do anything is an answering machine. Ours\ncall your systems mid-conversation, with credentials encrypted at rest and never\nreturned by the API, static parameters the model never sees, read-only lookups\nrun eagerly so they do not become dead air, and a deferred pattern for work that\ncannot finish inside a timeout without stranding the caller.",
+      "fi": "Jos agentti osaa vain puhua, se on käytännössä vastaaja. Omnian agentit käyttävät järjestelmiäsi kesken keskustelun. Niihin kirjautumiseen tarvittavat tunnistetiedot ovat salattuina tallennettuina, eikä API koskaan palauta niitä. Kiinteät parametrit eivät koskaan näy mallille. Haut, jotka vain lukevat tietoja, käynnistetään ennakkoon, jotta puheluun ei tule hiljaisia taukoja. Jos tehtävä ei ehdi valmistua ennen aikakatkaisua, sen käsittelyä voidaan jatkaa myöhemmin jättämättä soittajaa turhaan odottamaan."
+    },
+    {
+      "en": "## Language depth",
+      "fi": "## Kielituen syvyys"
+    },
+    {
+      "en": "Both support many languages. The depth differs by which ones.",
+      "fi": "Molemmat palvelut tukevat monia kieliä, mutta kielituen laatu vaihtelee kielen mukaan."
+    },
+    {
+      "en": "Omnia is built with real depth in the Nordic languages — Finnish, Swedish,\nNorwegian, Danish — alongside English and Spanish. If your audio is Finnish, that\nis worth testing directly rather than comparing language counts, which measure\ncoverage rather than quality.",
+      "fi": "Omnia on kehitetty toimimaan hyvin paitsi englanniksi ja espanjaksi myös suomeksi, ruotsiksi, norjaksi ja tanskaksi. Jos puheaineistosi on suomeksi, testaa sitä suoraan palveluissa. Tuettujen kielten määrä kertoo kattavuudesta, ei laadusta."
+    },
+    {
+      "en": "## Cost",
+      "fi": "## Hinta"
+    },
+    {
+      "en": "| | |\n| --- | --- |\n| Transcription only | **$0.04 / minute** |\n| Full voice agents | **$0.08 / minute** |\n| High volume | **as low as $0.04 / minute** — agreed with our team |",
+      "fi": "| | |\n| --- | --- |\n| Vain puheentunnistus | **0,04 $/min** |\n| Täysimittaiset puheagentit | **0,08 $/min** |\n| Suuret puhelumäärät | **alkaen 0,04 $/min** – sovit hinnasta kanssamme |"
+    },
+    {
+      "en": "One rate, billed per minute. **Telephony is your own**, unresold.",
+      "fi": "Laskutamme yhdellä minuuttihinnalla. **Käytät omaa puhelinratkaisuasi.** Emme jälleenmyy puhelinpalveluja."
+    },
+    {
+      "en": "The first two rates are self-serve: sign up and start. The volume rate is\nnegotiated rather than unlocked automatically, so [talk to us](/contact) if you\nare running at scale.",
+      "fi": "Kahdella ensimmäisellä hinnalla pääset alkuun heti, kun rekisteröidyt. Suurten puhelumäärien hinta ei tule käyttöön automaattisesti, vaan siitä sovitaan erikseen. Jos puheluita on paljon, [ota yhteyttä](/fi/contact)."
+    },
+    {
+      "en": "## Where it runs",
+      "fi": "## Missä se toimii"
+    },
+    {
+      "en": "Cloud, dedicated GPU capacity, or entirely your own infrastructure — the same API\nacross all three, so moving does not change your integration code. EU data\nresidency is the default rather than a configuration.",
+      "fi": "Voit käyttää Omniaa pilvessä, sinulle varatulla GPU-kapasiteetilla tai kokonaan omassa infrastruktuurissasi. Kaikissa kolmessa vaihtoehdossa on sama API, joten voit vaihtaa ympäristöä muuttamatta integraatiokoodia. Data säilytetään oletuksena EU:ssa ilman erillistä aluevalintaa."
+    },
+    {
+      "en": "Self-hosting is also an exit route, not only a deployment preference. If we were\nacquired, pivoted, or sunset a service, a self-hosted customer keeps running.\n**You cannot be orphaned by us.**",
+      "fi": "Ajo omassa ympäristössä ei ole vain käyttöönottovalinta: sen ansiosta voit jatkaa palvelun käyttöä meistä riippumatta. Vaikka Omnia ostettaisiin, vaihtaisimme suuntaa tai lopettaisimme palvelun, voit jatkaa sen käyttöä omassa ympäristössäsi. **Emme voi jättää sinua ilman toimivaa palvelua.**"
+    },
+    {
+      "en": "## Side by side",
+      "fi": "## Rinnakkain"
+    },
+    {
+      "en": "| | Omnia Voice | Deepgram |\n| --- | --- | --- |\n| Speech to text | Yes, $0.04/min | Yes, core product, far cheaper |\n| Batch and streaming | Both | Both |\n| Full conversational agents | Yes | Yes, Voice Agent API |\n| Voice agent rate | $0.08 / min flat | ~$0.056–$0.163 / min by tier |\n| Tools calling your systems | Yes | Yes |\n| Telephony integration | Bring your own | Bring your own |\n| Nordic language depth | Core focus | Supported |\n| Self-hosted | Yes | Available |\n| EU data residency | Yes | Region-dependent |\n| Vendor scale | Smaller | Larger |",
+      "fi": "| | Omnia Voice | Deepgram |\n| --- | --- | --- |\n| Puheentunnistus | Kyllä, 0,04 $/min | Kyllä, ydintuote, selvästi halvempi |\n| Eräajo ja suoratoisto | Molemmat | Molemmat |\n| Täysimittaiset puheagentit | Kyllä | Kyllä, Voice Agent API |\n| Puheagentin hinta | Kiinteä minuuttihinta 0,08 $/min | Noin 0,056–0,163 $/min hintatasosta riippuen |\n| Työkalut omien järjestelmiesi käyttämiseen | Kyllä | Kyllä |\n| Puhelinratkaisun liittäminen | Käytät omaa puhelinratkaisuasi | Käytät omaa puhelinratkaisuasi |\n| Pohjoismaiset kielet | Kehityksen painopiste | Kuuluvat tuettuihin kieliin |\n| Ajo omassa ympäristössä | Kyllä | Saatavilla |\n| Datan sijainti EU:ssa | Kyllä | Riippuu alueesta |\n| Toimittajan koko | Pienempi | Suurempi |"
+    },
+    {
+      "en": "<Callout type=\"info\">\n  Checked against their published pricing in August 2026. Verify the right-hand column\n  against Deepgram's current documentation before deciding.\n</Callout>",
+      "fi": "<Callout type=\"info\">\n  Tarkistimme tiedot Deepgramin julkaisemasta hinnastosta elokuussa 2026.\n  Tarkista oikean sarakkeen tiedot Deepgramin ajantasaisesta dokumentaatiosta ennen päätöstä.\n</Callout>"
+    },
+    {
+      "en": "## The honest summary",
+      "fi": "## Rehellinen yhteenveto"
+    },
+    {
+      "en": "For transcription alone, at any scale, Deepgram is cheaper and we have said so\ntwice on this page because it is true.",
+      "fi": "Jos tarvitset vain puheentunnistusta, Deepgram on halvempi käyttömäärästä riippumatta. Olemme sanoneet sen tällä sivulla kahdesti, koska se on totta."
+    },
+    {
+      "en": "Where we would argue for ourselves is narrower and more specific: European audio\nthat has to stay in Europe, a deployment that may need to move onto your own\nhardware, Nordic languages spoken at conversational pace, and one rate you can\nforecast before launch. If none of those are live concerns for you, their\nmaturity is a perfectly good reason to choose them.",
+      "fi": "Omniaa puoltavat muutamat tarkat tarpeet: eurooppalaisen puheaineiston on pysyttävä Euroopassa, palvelu pitää ehkä siirtää omalle laitteistollesi, agentin on ymmärrettävä pohjoismaisia kieliä normaalissa keskustelutahdissa tai haluat arvioida kulut yhden minuuttihinnan perusteella jo ennen käyttöönottoa. Jos mikään näistä ei ole sinulle ajankohtaista, Deepgramin pitkä kokemus ja vakiintunut toiminta ovat hyvä syy valita se."
+    }
+  ]
+}

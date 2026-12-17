@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+import { useI18n } from "@/lib/i18n/client";
 import { useMediaQuery } from "@/lib/use-client-value";
 
 // The FAQ as a stack of cards, swiped away like Tinder: drag or flick the top
@@ -17,6 +18,7 @@ const THROW = 90; // px of drag that throws the card
 const muted = "text-[color:var(--ov-muted)]";
 
 export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: number; onIndex: (i: number) => void }) {
+  const { t } = useI18n();
   const n = items.length;
   const [dx, setDx] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -107,7 +109,10 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
               }}
             >
               <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${muted}`}>
-                Question {String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
+                {t("faqStack.question", {
+                  number: String(i + 1).padStart(2, "0"),
+                  total: String(n).padStart(2, "0"),
+                })}
               </p>
               <h3 className="mt-5 font-heading text-[1.6rem] leading-[1.15] md:text-[2rem]">{f.question}</h3>
               <p className={`mt-4 max-w-[60ch] text-[16px] leading-relaxed ${muted}`}>{f.answer}</p>
@@ -119,7 +124,7 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
         <button
           type="button"
           onClick={() => go(-1)}
-          aria-label="Previous question"
+          aria-label={t("faqStack.previousQuestion")}
           className="grid size-11 place-items-center rounded-[2px] border border-[color:var(--ov-line-strong)] transition-colors hover:border-[color:var(--ov-line-stronger)]"
         >
           <ArrowLeft className="size-4" />
@@ -129,10 +134,10 @@ export function FaqStack({ items, index, onIndex }: { items: FaqCard[]; index: n
           onClick={() => go(1, 1)}
           className="inline-flex h-11 items-center gap-2 rounded-[2px] bg-[color:var(--ov-btn)] px-5 font-mono text-[12px] uppercase tracking-[0.08em] text-[color:var(--ov-btn-text)] transition-colors hover:bg-[color:var(--ov-btn-hover)]"
         >
-          Next question
+          {t("faqStack.nextQuestion")}
           <ArrowRight className="size-4" />
         </button>
-        <p className={`ml-auto hidden text-[13px] sm:block ${muted}`}>Swipe the card, or use the arrows</p>
+        <p className={`ml-auto hidden text-[13px] sm:block ${muted}`}>{t("faqStack.swipeTheCardOrUse")}</p>
       </div>
     </div>
   );

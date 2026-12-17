@@ -1,0 +1,218 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "Privacy Policy",
+      "fi": "Tietosuojakäytäntö"
+    },
+    "description": {
+      "en": "Omnia-Voice Oy Privacy Policy",
+      "fi": "Omnia-Voice Oy:n tietosuojakäytäntö"
+    }
+  },
+  "blocks": [
+    {
+      "en": "## Omnia-Voice Oy Privacy Policy",
+      "fi": "## Omnia-Voice Oy:n tietosuojakäytäntö"
+    },
+    {
+      "en": "**Last updated:** October 28, 2025  \n**Effective Date:** October 28, 2025",
+      "fi": "**Viimeksi päivitetty:** 28. lokakuuta 2025  \n**Voimaantulopäivä:** 28. lokakuuta 2025"
+    },
+    {
+      "en": "This Privacy Policy describes how Omnia-Voice Oy (\"Omnia-Voice,\" \"we,\" \"our,\" or \"us\") collects, uses, and safeguards personal data when users (\"you\") interact with our website, products, and services (the \"Services\"), including https://omnia-voice.com.",
+      "fi": "Tässä tietosuojakäytännössä kerromme, miten Omnia-Voice Oy (”Omnia-Voice” tai ”me”) kerää, käyttää ja suojaa henkilötietoja, kun käytät verkkosivustoamme osoitteessa https://omnia-voice.com tai muita tuotteitamme ja palveluitamme (yhdessä ”Palvelut”)."
+    },
+    {
+      "en": "We process personal data in accordance with the EU General Data Protection Regulation (GDPR) and applicable Finnish data protection laws.",
+      "fi": "Käsittelemme henkilötietoja EU:n yleisen tietosuoja-asetuksen (GDPR) ja sovellettavan suomalaisen tietosuojalainsäädännön mukaisesti."
+    },
+    {
+      "en": "By accessing or using our Services, you acknowledge that you have read and understood this Privacy Policy.",
+      "fi": "Kun siirryt Palveluihimme tai käytät niitä, vahvistat, että olet lukenut ja ymmärtänyt tämän tietosuojakäytännön."
+    },
+    {
+      "en": "## 1. Data Controller & Contact Information",
+      "fi": "## 1. Rekisterinpitäjä ja yhteystiedot"
+    },
+    {
+      "en": "**Data Controller:**  \nOmnia-Voice Oy  \nHelsinki, Finland  \n📧 Email: support@omnia-voice.com",
+      "fi": "**Rekisterinpitäjä:**  \nOmnia-Voice Oy  \nHelsinki, Suomi  \n📧 Sähköposti: support@omnia-voice.com"
+    },
+    {
+      "en": "If we appoint a Data Protection Officer (DPO), this Policy will be updated accordingly.",
+      "fi": "Jos nimitämme tietosuojavastaavan (DPO), päivitämme tietosuojakäytäntöä sen mukaisesti."
+    },
+    {
+      "en": "## 2. Personal Data We Collect",
+      "fi": "## 2. Keräämämme henkilötiedot"
+    },
+    {
+      "en": "### A. Information You Provide",
+      "fi": "### A. Tiedot, jotka annat meille"
+    },
+    {
+      "en": "- **Account registration:** Name, email address, authentication details (e.g. Google, GitHub)\n- **Communications:** Email contents, attachments, contact details\n- **Newsletter subscriptions:** Email address\n- **Career applications:** CV/resume data such as education and employment history\n- **Chat Inputs:** Any information typed into chat windows",
+      "fi": "- **Tilin rekisteröinti:** nimi, sähköpostiosoite, tunnistautumistiedot (esim. Google, GitHub)\n- **Viestintä:** sähköpostien sisältö, liitteet, yhteystiedot\n- **Uutiskirjetilaukset:** sähköpostiosoite\n- **Työhakemukset:** ansioluettelon tiedot, kuten koulutus- ja työhistoria\n- **Chatissa annetut tiedot:** kaikki tiedot, jotka kirjoitat chat-ikkunoihin"
+    },
+    {
+      "en": "### B. Information We Collect Automatically",
+      "fi": "### B. Automaattisesti keräämämme tiedot"
+    },
+    {
+      "en": "- **Device & technical data:** IP address, browser, OS, device identifiers\n- **Usage data:** Actions taken within the Services, pages visited, timestamps\n- **Cookies and similar technologies** (see Cookie Policy)",
+      "fi": "- **Laitetiedot ja muut tekniset tiedot:** IP-osoite, selain, käyttöjärjestelmä, laitetunnisteet\n- **Käyttötiedot:** mitä teet Palveluissa, millä sivuilla käyt sekä tapahtumien aikaleimat\n- **Evästeet ja vastaavat teknologiat** (katso evästekäytäntö)"
+    },
+    {
+      "en": "### C. Information from Third Parties",
+      "fi": "### C. Kolmansilta osapuolilta saatavat tiedot"
+    },
+    {
+      "en": "With your permission:\n- Service integrations (e.g., Google Calendar, GitHub, Slack)\n- Social network profile information",
+      "fi": "Luvallasi:\n- Palveluintegraatiot (esim. Google Calendar, GitHub, Slack)\n- Yhteisöpalvelujen profiilitiedot"
+    },
+    {
+      "en": "## 3. Legal Grounds for Processing (GDPR Article 6)",
+      "fi": "## 3. Käsittelyperusteet (GDPR:n 6 artikla)"
+    },
+    {
+      "en": "We process personal data under one or more of the following bases:",
+      "fi": "Käsittelemme henkilötietoja yhden tai useamman seuraavan käsittelyperusteen nojalla:"
+    },
+    {
+      "en": "| Purpose | Legal Basis |\n|---------|-------------|\n| Providing and improving Services | Performance of a contract |\n| Account creation and authentication | Performance of a contract |\n| Customer support and communication | Legitimate interests / Contract |\n| Marketing and newsletters | Consent |\n| Analytics and service enhancement | Legitimate interests |\n| Fraud prevention and security | Legal obligations / Legitimate interests |\n| Recruitment | Consent / Legitimate interests |\n| Compliance with legal requirements | Legal obligation |",
+      "fi": "| Tarkoitus | Käsittelyperuste |\n|---------|-------------|\n| Palvelujen tarjoaminen ja parantaminen | Sopimuksen täytäntöönpano |\n| Tilin luominen ja tunnistautuminen | Sopimuksen täytäntöönpano |\n| Asiakastuki ja viestintä | Oikeutettu etu / sopimus |\n| Markkinointi ja uutiskirjeet | Suostumus |\n| Analytiikka ja Palvelujen kehittäminen | Oikeutettu etu |\n| Petosten ehkäisy ja turvallisuus | Lakisääteiset velvoitteet / oikeutettu etu |\n| Rekrytointi | Suostumus / oikeutettu etu |\n| Lakisääteisten vaatimusten noudattaminen | Lakisääteinen velvoite |"
+    },
+    {
+      "en": "Where consent is required, you may withdraw it at any time.",
+      "fi": "Kun käsittely perustuu suostumukseen, voit peruuttaa suostumuksesi milloin tahansa."
+    },
+    {
+      "en": "## 4. How We Use Your Data",
+      "fi": "## 4. Miten käytämme tietojasi"
+    },
+    {
+      "en": "We use personal data to:",
+      "fi": "Käytämme henkilötietoja seuraaviin tarkoituksiin:"
+    },
+    {
+      "en": "- Deliver, operate, maintain, and improve our Services\n- Personalize user experience and recommendations\n- Support integrations with third-party platforms\n- Communicate updates and support\n- Perform analytics and monitor trends\n- Prevent fraud, security incidents, and misuse\n- Comply with applicable laws and enforce Terms of Service",
+      "fi": "- Palvelujemme tarjoaminen, toiminnassa pitäminen, ylläpito ja parantaminen\n- Käyttökokemuksen ja suositusten mukauttaminen sinulle\n- Kolmansien osapuolten alustoihin tehtävien integraatioiden tukeminen\n- Päivityksistä ja tuesta viestiminen\n- Käyttötietojen analysointi ja kehityssuuntien seuranta\n- Petosten, tietoturvapoikkeamien ja väärinkäytön ehkäiseminen\n- Sovellettavien lakien noudattaminen ja käyttöehtojen täytäntöönpano"
+    },
+    {
+      "en": "We may create anonymized, aggregated data for reporting and research.",
+      "fi": "Voimme koostaa anonymisoituja koontitietoja raportointia ja tutkimusta varten."
+    },
+    {
+      "en": "## 5. How We Share Personal Data",
+      "fi": "## 5. Kenelle voimme luovuttaa henkilötietoja"
+    },
+    {
+      "en": "We may share your data with:",
+      "fi": "Voimme luovuttaa henkilötietojasi seuraaville tahoille:"
+    },
+    {
+      "en": "- **Service providers and vendors** supporting hosting, analytics, infrastructure, and AI functionality\n- **Third-party integrations** — only when you choose to enable them\n- **Business transaction partners** if we undergo a merger or sale (GDPR safeguards apply)\n- **Public authorities** when required by law or to protect rights and safety",
+      "fi": "- **Palveluntarjoajat ja toimittajat**, jotka tukevat palvelinten ylläpitoa, analytiikkaa, infrastruktuuria ja AI-toiminnallisuutta\n- **Integraatioita tarjoavat kolmannet osapuolet** – vain, jos päätät ottaa kyseisen integraation käyttöön\n- **Yritysjärjestelyiden osapuolet**, jos yhtiömme sulautuu tai myydään (GDPR:n mukaisia suojatoimia sovelletaan)\n- **Viranomaiset**, kun laki sitä edellyttää tai oikeuksien ja turvallisuuden suojaamiseksi"
+    },
+    {
+      "en": "We do not sell personal data.",
+      "fi": "Emme myy henkilötietoja."
+    },
+    {
+      "en": "## 6. International Data Transfers",
+      "fi": "## 6. Kansainväliset tiedonsiirrot"
+    },
+    {
+      "en": "Your personal data may be processed outside the EU/EEA.\nWhere such transfers occur, we use lawful safeguards such as:",
+      "fi": "Henkilötietojasi voidaan käsitellä Euroopan unionin (EU) ja Euroopan talousalueen (ETA) ulkopuolella.\nTällaisissa siirroissa käytämme esimerkiksi seuraavia lainmukaisia suojatoimia:"
+    },
+    {
+      "en": "- European Commission's Standard Contractual Clauses (SCCs)\n- Transfers to countries deemed adequate under GDPR",
+      "fi": "- Euroopan komission vakiosopimuslausekkeet (SCC)\n- Siirrot maihin, joiden tietosuojan taso on todettu GDPR:n mukaisesti riittäväksi"
+    },
+    {
+      "en": "You may request a copy of transfer safeguards at any time.",
+      "fi": "Voit milloin tahansa pyytää jäljennöksen asiakirjoista, joissa tiedonsiirtojen suojatoimet kuvataan."
+    },
+    {
+      "en": "## 7. Data Retention",
+      "fi": "## 7. Säilytysaika"
+    },
+    {
+      "en": "We retain personal data only as long as necessary for the purposes described in this Policy, unless a longer retention period is legally required.",
+      "fi": "Säilytämme henkilötietoja vain niin kauan kuin tarvitsemme niitä tässä tietosuojakäytännössä kuvattuihin tarkoituksiin, ellei laki edellytä pidempää säilytysaikaa."
+    },
+    {
+      "en": "When no longer needed, data is securely deleted or anonymized.",
+      "fi": "Kun tietoja ei enää tarvita, ne poistetaan turvallisesti tai anonymisoidaan."
+    },
+    {
+      "en": "## 8. Your Rights (GDPR Articles 12–23)",
+      "fi": "## 8. Oikeutesi (GDPR:n 12–23 artikla)"
+    },
+    {
+      "en": "You have the right to:",
+      "fi": "Sinulla on oikeus:"
+    },
+    {
+      "en": "✔ Access your personal data  \n✔ Correct inaccurate or incomplete data  \n✔ Request deletion (\"Right to be Forgotten\")  \n✔ Restrict processing  \n✔ Object to processing based on legitimate interests  \n✔ Withdraw consent at any time  \n✔ Data portability (receive data in structured format)  \n✔ Lodge a complaint with a supervisory authority:",
+      "fi": "✔ Tarkastaa henkilötietosi  \n✔ Pyytää virheellisten tietojen oikaisemista tai puutteellisten tietojen täydentämistä  \n✔ Pyytää tietojen poistamista (”oikeus tulla unohdetuksi”)  \n✔ Rajoittaa käsittelyä  \n✔ Vastustaa oikeutettuun etuun perustuvaa käsittelyä  \n✔ Peruuttaa suostumus milloin tahansa  \n✔ Siirtää tiedot järjestelmästä toiseen (saada tiedot rakenteisessa muodossa)  \n✔ Tehdä valitus valvontaviranomaiselle:"
+    },
+    {
+      "en": "**Office of the Data Protection Ombudsman, Finland**  \nhttps://tietosuoja.fi",
+      "fi": "**Tietosuojavaltuutetun toimisto, Suomi**  \nhttps://tietosuoja.fi"
+    },
+    {
+      "en": "To exercise rights, contact: support@omnia-voice.com",
+      "fi": "Jos haluat käyttää oikeuksiasi, ota yhteyttä osoitteeseen support@omnia-voice.com."
+    },
+    {
+      "en": "## 9. Security",
+      "fi": "## 9. Tietoturva"
+    },
+    {
+      "en": "We use administrative, technical, and physical safeguards designed to protect personal data.\nHowever, no security system is completely infallible.",
+      "fi": "Käytämme hallinnollisia, teknisiä ja fyysisiä suojatoimia henkilötietojen suojaamiseksi.\nMikään tietoturvajärjestelmä ei kuitenkaan ole täysin aukoton."
+    },
+    {
+      "en": "## 10. Children's Privacy",
+      "fi": "## 10. Lasten tietosuoja"
+    },
+    {
+      "en": "Our Services are not intended for children under 13.\nWe do not knowingly collect personal data from children.\nReport concerns to support@omnia-voice.com.",
+      "fi": "Palveluitamme ei ole tarkoitettu alle 13-vuotiaille lapsille.\nEmme tietoisesti kerää henkilötietoja lapsilta.\nJos olet huolissasi lasten henkilötietojen käsittelystä, ota yhteyttä osoitteeseen support@omnia-voice.com."
+    },
+    {
+      "en": "## 11. Third-Party Websites and Services",
+      "fi": "## 11. Kolmansien osapuolten verkkosivustot ja palvelut"
+    },
+    {
+      "en": "Our Services may include links to external websites.\nWe are not responsible for their privacy practices.\nPlease review their respective Privacy Policies.",
+      "fi": "Palveluissamme voi olla linkkejä muiden ylläpitämille verkkosivustoille.\nEmme vastaa näiden sivustojen tietosuojakäytännöistä.\nTutustu kunkin sivuston tietosuojakäytäntöön."
+    },
+    {
+      "en": "## 12. Cookies & Similar Technologies",
+      "fi": "## 12. Evästeet ja vastaavat teknologiat"
+    },
+    {
+      "en": "Our website sets five cookies. Four are strictly necessary — they protect the\nsign-in form, return you to the right page afterwards, remember the answer you\ngave to the cookie banner, and record whether you are somewhere we have to ask.\nOne is optional: `ov_attr` records which campaign brought you to the site. In\nthe EEA, the UK, and Switzerland it is not stored unless you accept it; you can\nturn it off anywhere.",
+      "fi": "Sivustomme käyttää viittä evästettä, joista neljä on ehdottoman välttämättömiä. Ne suojaavat\nkirjautumislomaketta, ohjaavat sinut kirjautumisen jälkeen takaisin oikealle sivulle, muistavat\nevästebannerissa tekemäsi valinnan ja tallentavat tiedon siitä, onko alueellasi pyydettävä suostumus.\nValinnainen eväste `ov_attr` tallentaa tiedon siitä, mikä kampanja toi sinut sivustolle. ETA-alueella,\nYhdistyneessä kuningaskunnassa ja Sveitsissä eväste tallennetaan vain suostumuksellasi. Voit poistaa sen\nkäytöstä sijainnistasi riippumatta."
+    },
+    {
+      "en": "We use no third-party trackers and no advertising pixels.",
+      "fi": "Emme käytä kolmansien osapuolten seurantatyökaluja emmekä mainospikseleitä."
+    },
+    {
+      "en": "Our [Cookie Policy](/cookies) lists each cookie, what it holds, and how long it\nlasts, and lets you turn the optional one on or off at any time.",
+      "fi": "[Evästekäytännössämme](/fi/cookies) luetellaan kaikki evästeet ja kerrotaan, mitä tietoja kukin eväste sisältää\nja kuinka kauan se on voimassa. Samalla sivulla voit milloin tahansa ottaa valinnaisen evästeen käyttöön tai poistaa sen käytöstä."
+    },
+    {
+      "en": "## 13. Changes to This Privacy Policy",
+      "fi": "## 13. Tietosuojakäytännön muutokset"
+    },
+    {
+      "en": "We may update this Policy to reflect legal or operational changes.\nNew versions will be posted on https://omnia-voice.com and become effective upon posting.\nMaterial changes may be communicated directly to users.",
+      "fi": "Voimme päivittää tietosuojakäytäntöä, jos lainsäädäntö tai toimintamme muuttuu.\nUudet versiot julkaistaan osoitteessa https://omnia-voice.com, ja ne tulevat voimaan julkaisuhetkellä.\nOlennaisista muutoksista voidaan ilmoittaa käyttäjille suoraan."
+    }
+  ]
+}

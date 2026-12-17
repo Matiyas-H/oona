@@ -1,0 +1,194 @@
+{
+  "frontmatter": {
+    "title": {
+      "en": "How Voice AI Transformed 24/7 IT Support Into a Fast, Frictionless Experience",
+      "fi": "Näin puhetekoäly teki ympärivuorokautisesta IT-tuesta nopeaa ja sujuvaa"
+    },
+    "description": {
+      "en": "How Conversational Voice AI transformed phone-based IT support into an always-on, automated, and human-friendly service — reducing stress and accelerating resolution.",
+      "fi": "Näin keskusteleva puhetekoäly teki IT-puhelintuesta automatisoidun palvelun, joka on aina tavoitettavissa ja jossa asiointi tuntuu luontevalta. Stressi vähenee ja ongelmat ratkeavat nopeammin."
+    },
+    "metaTitle": {
+      "en": "Voice AI for 24/7 IT Support and Jira | Omnia Voice",
+      "fi": "Puhetekoäly ympärivuorokautiseen IT-tukeen ja Jiraan | Omnia Voice"
+    },
+    "metaDescription": {
+      "en": "How conversational voice AI turned phone-based IT support into an always-on, automated service that reduces stress and speeds up resolution.",
+      "fi": "Näin keskusteleva puhetekoäly teki IT-puhelintuesta ympärivuorokautisen, automatisoidun palvelun, joka vähentää stressiä ja nopeuttaa ongelmien ratkaisua."
+    }
+  },
+  "blocks": [
+    {
+      "en": "Always-on technology means always-on responsibility.\nBut traditional phone-based IT support has a breaking point.",
+      "fi": "Kun järjestelmät ovat käytössä vuorokauden ympäri, vastuu niistä ei pääty työpäivän lopussa.\nPerinteinen IT-puhelintuki ei kuitenkaan veny loputtomiin."
+    },
+    {
+      "en": "When critical systems fail outside office hours, engineers must wake up to answer calls — even when the caller only needs help logging a ticket.\nMeanwhile, callers sit in queues waiting for someone to pick up the phone.",
+      "fi": "Kun kriittiseen järjestelmään tulee vika toimistoajan ulkopuolella, tekniset asiantuntijat joutuvat heräämään vastaamaan puhelimeen, vaikka soittaja tarvitsisi vain apua tiketin kirjaamisessa.\nSillä välin soittajat odottavat jonossa, että joku vastaa."
+    },
+    {
+      "en": "This creates stress on both sides:",
+      "fi": "Tämä kuormittaa molempia osapuolia:"
+    },
+    {
+      "en": "- Lost time for engineers\n- Lost trust for users\n- Lost revenue during incidents",
+      "fi": "- Asiantuntijoiden aikaa kuluu hukkaan\n- Käyttäjien luottamus heikkenee\n- Häiriötilanteissa menetetään liikevaihtoa"
+    },
+    {
+      "en": "There had to be a better way.",
+      "fi": "Tukipuhelut oli hoidettava paremmin."
+    },
+    {
+      "en": "## A New Standard for IT Support",
+      "fi": "## IT-tuen uusi mittapuu"
+    },
+    {
+      "en": "One major Nordic tech organization decided to redesign how urgent phone support works.",
+      "fi": "Suuri pohjoismainen teknologia-alan organisaatio päätti uudistaa tapansa hoitaa kiireelliset tukipuhelut."
+    },
+    {
+      "en": "Their goal was simple:",
+      "fi": "Tavoite oli yksinkertainen:"
+    },
+    {
+      "en": "If someone needs help, they should get it right now, without waking half the engineering team.",
+      "fi": "Kun joku tarvitsee apua, sitä pitää saada heti herättämättä puolta teknisestä tiimistä."
+    },
+    {
+      "en": "Omnia-Voice delivered a Conversational AI support line that:",
+      "fi": "Omnia Voice toteutti tukilinjan, jolla tekoälyllä toimiva puheagentti:"
+    },
+    {
+      "en": "- Answers every call instantly\n- Speaks naturally (English + Finnish)\n- Understands the issue and urgency\n- Logs all required details\n- Automatically creates a structured Jira ticket\n- Alerts humans only when needed",
+      "fi": "- Vastaa jokaiseen puheluun heti\n- Puhuu luontevasti englantia ja suomea\n- Ymmärtää, mistä ongelmassa on kyse ja kuinka kiireellinen se on\n- Kirjaa kaikki tarvittavat tiedot\n- Luo automaattisesti rakenteisen Jira-tiketin\n- Hälyttää asiantuntijan vain tarvittaessa"
+    },
+    {
+      "en": "No human has to answer the phone.  \nNo critical detail gets lost.  \nNo caller waits.",
+      "fi": "Kenenkään ei tarvitse vastata puhelimeen.  \nYksikään kriittinen tieto ei jää kirjaamatta.  \nYhdenkään soittajan ei tarvitse odottaa."
+    },
+    {
+      "en": "## What The Caller Experiences",
+      "fi": "## Näin tukipuhelu etenee"
+    },
+    {
+      "en": "Instead of queuing or explaining a problem multiple times, the caller dials the same familiar support number.",
+      "fi": "Soittaja käyttää samaa tuttua tukinumeroa, mutta hänen ei tarvitse jonottaa eikä selittää ongelmaansa moneen kertaan."
+    },
+    {
+      "en": "They are greeted by a natural service experience:",
+      "fi": "Puhelu alkaa luontevalla tervehdyksellä:"
+    },
+    {
+      "en": "“Hi — how can I help you today?”",
+      "fi": "”Hei! Miten voin auttaa?”"
+    },
+    {
+      "en": "The voice assistant:",
+      "fi": "Puheagentti:"
+    },
+    {
+      "en": "- Listens and understands the issue\n- Asks clarifying questions\n- Confirms urgency\n- Logs the case into the existing ITSM (Jira)\n- Communicates next steps\n- Ends the call politely",
+      "fi": "- Kuuntelee ja ymmärtää ongelman\n- Esittää tarkentavia kysymyksiä\n- Varmistaa, kuinka kiireellinen asia on\n- Kirjaa tapauksen Jiraan, jota organisaatio käyttää IT-palvelunhallintaan (ITSM)\n- Kertoo seuraavat vaiheet\n- Päättää puhelun kohteliaasti"
+    },
+    {
+      "en": "Everything a human agent would do — but faster, and always available.",
+      "fi": "Puheagentti tekee kaiken, minkä tukihenkilökin tekisi, mutta nopeammin. Sen tavoittaa milloin tahansa."
+    },
+    {
+      "en": "## A Better Experience for Humans on Both Sides",
+      "fi": "## Parempi kokemus molemmille osapuolille"
+    },
+    {
+      "en": "### For users:\n- Zero wait times\n- Natural conversation\n- No complex menus\n- Clear expectations",
+      "fi": "### Käyttäjille:\n- Ei odotusaikoja\n- Luonteva keskustelu\n- Ei monimutkaisia valikkoja\n- Selkeä tieto siitä, mitä seuraavaksi tapahtuu"
+    },
+    {
+      "en": "### For engineers:\n- Only real incidents reach them\n- No unnecessary wake-ups\n- Structured tickets every time\n- Faster triage and quicker resolution",
+      "fi": "### Teknisille asiantuntijoille:\n- Vain todelliset häiriötilanteet ohjataan heidän käsiteltävikseen\n- Ei turhia herätyksiä\n- Rakenteiset tiketit joka kerta\n- Häiriöt arvioidaan, priorisoidaan ja ratkaistaan nopeammin"
+    },
+    {
+      "en": "Engineers now work on problems — not phone calls.",
+      "fi": "Asiantuntijat ratkovat nyt ongelmia sen sijaan, että vastaisivat puheluihin."
+    },
+    {
+      "en": "## Designed for High-Stakes Environments",
+      "fi": "## Suunniteltu kriittisiin ympäristöihin"
+    },
+    {
+      "en": "IT operations never slow down. This automation doesn’t either.",
+      "fi": "IT-palveluissa riittää töitä kellon ympäri. Automaatio pysyy tahdissa."
+    },
+    {
+      "en": "- Handles large call bursts during outages\n- Provides bilingual support (Finnish and English)\n- Captures required data for proper escalation\n- Built-in guardrails prevent off-topic requests\n- Works across production, staging, and development environments\n- Complies with GDPR and utilizes secure voice pipelines",
+      "fi": "- Selviää häiriötilanteissa suuristakin hetkellisistä puhelumääristä\n- Palvelee suomeksi ja englanniksi\n- Kerää tiedot, joita tarvitaan asian ohjaamiseen oikealle taholle\n- Sisäänrakennetut rajaukset estävät agenttia käsittelemästä aiheeseen kuulumattomia pyyntöjä\n- Toimii tuotanto-, esituotanto- ja kehitysympäristöissä\n- Noudattaa GDPR:ää ja hyödyntää suojattuja puheenkäsittelyketjuja"
+    },
+    {
+      "en": "Reliability that scales automatically.",
+      "fi": "Luotettavuutta, joka skaalautuu automaattisesti."
+    },
+    {
+      "en": "## Why It Matters",
+      "fi": "## Miksi sillä on merkitystä"
+    },
+    {
+      "en": "When automation becomes the first line of support:",
+      "fi": "Kun automaatio ottaa tukipuhelut vastaan:"
+    },
+    {
+      "en": "- Support delivery becomes cost-efficient\n- SLAs improve through faster escalation\n- Engineers maintain work-life balance\n- Availability and uptime increase\n- No important call is missed during critical moments",
+      "fi": "- Tuen tuottamisesta tulee kustannustehokasta\n- Palvelutasosopimusten (SLA) tavoitteet täyttyvät paremmin, kun häiriöt saadaan nopeammin asiantuntijoiden käsiteltäviksi\n- Teknisten asiantuntijoiden työ ja vapaa-aika pysyvät tasapainossa\n- Saatavuus paranee ja häiriötöntä käyttöaikaa kertyy enemmän\n- Kriittisissä tilanteissa yhteenkään tärkeään puheluun ei jää vastaamatta"
+    },
+    {
+      "en": "This is not about replacing people — it is about removing friction.",
+      "fi": "Tarkoitus ei ole korvata ihmisiä vaan sujuvoittaa tukipalvelua."
+    },
+    {
+      "en": "## Strategic Value for IT Leaders",
+      "fi": "## Strateginen arvo IT-johdolle"
+    },
+    {
+      "en": "- Increased operational resilience without additional staffing\n- Eliminated bottlenecks during peak incidents\n- Better user experience during stressful events\n- Measurable ROI from the very first day\n- A scalable platform for ongoing digitization",
+      "fi": "- Toiminta kestää häiriöitä paremmin ilman lisähenkilöstöä\n- Pullonkaulat poistuvat suurten häiriöiden aikana\n- Parempi käyttäjäkokemus stressaavissa tilanteissa\n- Investoinnin tuotto (ROI) on mitattavissa heti ensimmäisestä päivästä lähtien\n- Skaalautuva alusta, jolla voit jatkaa palvelujen digitalisointia"
+    },
+    {
+      "en": "This becomes a competitive strength — not just a support upgrade.",
+      "fi": "Kyse ei ole vain paremmasta tukipalvelusta, vaan kilpailuedusta."
+    },
+    {
+      "en": "## Strategic Collaboration",
+      "fi": "## Strateginen yhteistyö"
+    },
+    {
+      "en": "Omnia-Voice partners with [Houston Inc.](https://www.houston-inc.com/palvelut/ai-customer-service-solutions/) on selected customer deliveries where deep system integration and enterprise service development are required. Houston Inc. provides strong experience in digital service development while Omnia-Voice delivers the core Voice AI automation capabilities.",
+      "fi": "Omnia Voicen kumppanina on valikoiduissa asiakastoimituksissa [Houston Inc.](https://www.houston-inc.com/palvelut/ai-customer-service-solutions/), kun toimitus edellyttää laajaa järjestelmäintegraatiota ja suuryritysten tarpeisiin sopivien palvelujen kehittämistä. Houston Inc. tuo yhteistyöhön vankan kokemuksensa digitaalisten palvelujen kehittämisestä, ja Omnia Voice toimittaa ratkaisun perustana olevan puhetekoälyautomaation."
+    },
+    {
+      "en": "Together, we support organizations operating mission-critical services by enabling always-on voice support, faster incident response, and improved end-user experience.",
+      "fi": "Autamme yhdessä organisaatioita, jotka ylläpitävät toimintansa kannalta kriittisiä palveluja. Ne voivat tarjota puhelintukea ympäri vuorokauden, reagoida häiriöihin nopeammin ja parantaa loppukäyttäjien kokemusta."
+    },
+    {
+      "en": "## Modernize Your Support Line",
+      "fi": "## Uudista IT-puhelintukesi"
+    },
+    {
+      "en": "If your organization:",
+      "fi": "Tunnistatko organisaatiosi tästä?"
+    },
+    {
+      "en": "- Operates mission-critical systems\n- Uses phone calls for incident reporting\n- Relies on on-call engineering teams\n- Needs faster resolution and reduced stress\n- Works with Jira or similar ticketing systems",
+      "fi": "- Ylläpitää toimintansa kannalta kriittisiä järjestelmiä\n- Ottaa häiriöilmoituksia vastaan puhelimitse\n- Tukeutuu päivystäviin teknisiin asiantuntijoihin\n- Haluaa ratkaista häiriöt nopeammin ja vähentää stressiä\n- Käyttää Jiraa tai vastaavia tikettijärjestelmiä"
+    },
+    {
+      "en": "Voice automation will deliver immediate value.",
+      "fi": "Jos tunnistit organisaatiosi, puheautomaatiosta on sille hyötyä heti."
+    },
+    {
+      "en": "## Contact Us",
+      "fi": "## Ota yhteyttä"
+    },
+    {
+      "en": "Let’s discuss how conversational AI can transform your IT support experience.  \nHeadquartered in Helsinki — supporting global operations.  \nContact Omnia-Voice: hello@omnia-voice.com",
+      "fi": "Jutellaan siitä, miten puhetekoäly voisi uudistaa IT-tukesi.  \nPääkonttorimme on Helsingissä, ja tuemme toimintaa maailmanlaajuisesti.  \nOta yhteyttä Omnia Voiceen: hello@omnia-voice.com"
+    }
+  ]
+}

@@ -8,6 +8,11 @@ import("./env.mjs");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Pages live under app/[lang]/, so there is no single root layout for a
+    // URL that matches no page: app/global-not-found.tsx answers those.
+    globalNotFound: true,
+  },
   // The share-image route reads its fonts from disk (app/api/og/route.tsx).
   outputFileTracingIncludes: {
     "/api/og": ["./assets/fonts/Inter-Regular.ttf", "./assets/fonts/CalSans-SemiBold.ttf"],
@@ -72,6 +77,11 @@ const nextConfig = {
           { key: "Vary", value: "Accept" },
         ],
       },
+      // Previews (staging.omnia-voice.com among them) copy the live site, so
+      // search engines are told to leave them out.
+      ...(process.env.VERCEL_ENV === "preview"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+        : []),
     ];
   },
 }

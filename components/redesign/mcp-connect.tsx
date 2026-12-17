@@ -3,18 +3,20 @@
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
+import { useI18n } from "@/lib/i18n/client";
+
 // How to add the hosted MCP server in each client, as the omnia-voice-mcp
 // README gives it. Sign-in is OAuth: no key to copy.
 export const MCP_URL = "https://mcp.omnia-voice.com";
 
 const clients: { name: string; how: string; code?: string }[] = [
-  { name: "Claude", how: "Settings → Connectors → Add custom connector, then paste the URL." },
-  { name: "ChatGPT", how: "In developer mode, add a custom MCP server with the URL and OAuth." },
-  { name: "Claude Code", how: "Run:", code: `claude mcp add --transport http omnia-voice ${MCP_URL}` },
-  { name: "Cursor", how: "Add to .cursor/mcp.json:", code: `{ "mcpServers": { "omnia-voice": { "url": "${MCP_URL}" } } }` },
+  { name: "Claude", how: "mcpConnect.settingsConnectorsAddCustomConnector" },
+  { name: "ChatGPT", how: "mcpConnect.inDeveloperModeAddA" },
+  { name: "Claude Code", how: "mcpConnect.run", code: `claude mcp add --transport http omnia-voice ${MCP_URL}` },
+  { name: "Cursor", how: "mcpConnect.addToCursorMcpJson", code: `{ "mcpServers": { "omnia-voice": { "url": "${MCP_URL}" } } }` },
   {
     name: "VS Code",
-    how: "Run:",
+    how: "mcpConnect.run",
     code: `code --add-mcp '{"name":"omnia-voice","type":"http","url":"${MCP_URL}"}'`,
   },
 ];
@@ -39,16 +41,17 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
 }
 
 export function McpConnect({ className = "" }: { className?: string }) {
+  const { t } = useI18n();
   const [active, setActive] = useState(clients[0].name);
   const client = clients.find((c) => c.name === active) ?? clients[0];
   return (
     <div className={`w-full text-left ${className}`}>
       <div className="flex items-center gap-3 rounded-md border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-field)] py-1.5 pl-4 pr-1.5">
         <code className="min-w-0 flex-1 truncate font-mono text-[15px]">{MCP_URL}</code>
-        <CopyButton text={MCP_URL} label="Copy the MCP server URL" />
+        <CopyButton text={MCP_URL} label={t("mcpConnect.copyTheMcpServerUrl")} />
       </div>
 
-      <div role="tablist" aria-label="MCP client" className="mt-6 flex gap-1 overflow-x-auto">
+      <div role="tablist" aria-label={t("mcpConnect.mcpClient")} className="mt-6 flex gap-1 overflow-x-auto">
         {clients.map((c) => (
           <button
             key={c.name}
@@ -67,13 +70,13 @@ export function McpConnect({ className = "" }: { className?: string }) {
         ))}
       </div>
       <div role="tabpanel" className="mt-3 min-h-[4.5rem] text-[15px] text-[color:var(--ov-muted)]">
-        <p>{client.how}</p>
+        <p>{t(client.how)}</p>
         {client.code && (
           <div className="mt-2 flex items-center gap-2 rounded-md border border-[color:var(--ov-line)] bg-[color:var(--ov-field-alt)] py-1 pl-3 pr-1">
             <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[13px] text-[color:var(--ov-text-soft)]">
               {client.code}
             </code>
-            <CopyButton text={client.code} label={`Copy the ${client.name} command`} />
+            <CopyButton text={client.code} label={t("mcpConnect.copyTheCommand", { name: client.name })} />
           </div>
         )}
       </div>
@@ -134,13 +137,14 @@ const codePaths: { name: string; lines: string[] }[] = [
 ];
 
 export function CodeTabs() {
+  const { t } = useI18n();
   const [active, setActive] = useState(codePaths[0].name);
   const path = codePaths.find((c) => c.name === active) ?? codePaths[0];
   const text = path.lines.join("\n");
   return (
     <div className="w-full overflow-hidden rounded-md border border-[color:var(--ov-line-strong)] bg-[color:var(--ov-field)] text-left">
       <div className="flex items-center justify-between gap-2 border-b border-[color:var(--ov-line)] py-1 pl-1.5 pr-1">
-        <div role="tablist" aria-label="Build on the API" className="flex min-w-0 gap-1 overflow-x-auto">
+        <div role="tablist" aria-label={t("mcpConnect.buildOnTheApi")} className="flex min-w-0 gap-1 overflow-x-auto">
           {codePaths.map((c) => (
             <button
               key={c.name}
@@ -158,7 +162,7 @@ export function CodeTabs() {
             </button>
           ))}
         </div>
-        <CopyButton text={text} label={`Copy the ${path.name} example`} />
+        <CopyButton text={text} label={t("mcpConnect.copyTheExample", { name: path.name })} />
       </div>
       <pre className="m-0 min-h-[12.5rem] overflow-x-auto rounded-none bg-transparent p-4 font-mono text-[13px] leading-[1.7] text-[color:var(--ov-text-soft)]">
         <code>{text}</code>

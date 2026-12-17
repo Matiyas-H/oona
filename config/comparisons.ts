@@ -6,10 +6,10 @@
 //
 // A new page still has to be added to publicRoutes in routes.ts on purpose.
 export const comparisons = [
-  { slug: "vapi-alternative", label: "Vapi alternative" },
-  { slug: "retell-alternative", label: "Retell alternative" },
-  { slug: "bland-alternative", label: "Bland AI alternative" },
-  { slug: "elevenlabs-alternative", label: "ElevenLabs alternative" },
-  { slug: "deepgram-alternative", label: "Deepgram alternative" },
-  { slug: "openai-realtime-alternative", label: "OpenAI Realtime alternative" },
+  { slug: "vapi-alternative", label: "comparisons.vapiAlternative.vapiAlternative" },
+  { slug: "retell-alternative", label: "comparisons.retellAlternative.retellAlternative" },
+  { slug: "bland-alternative", label: "comparisons.blandAlternative.blandAiAlternative" },
+  { slug: "elevenlabs-alternative", label: "comparisons.elevenlabsAlternative.elevenlabsAlternative" },
+  { slug: "deepgram-alternative", label: "comparisons.deepgramAlternative.deepgramAlternative" },
+  { slug: "openai-realtime-alternative", label: "comparisons.openaiRealtimeAlternative.openaiRealtimeAlternative" },
 ] as const;
