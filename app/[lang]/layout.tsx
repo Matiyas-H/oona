@@ -17,12 +17,14 @@ import { lunaSectionPages } from "@/components/redesign/luna-pages";
 import { themeCss } from "@/components/redesign/theme";
 import { themeBootScript } from "@/components/redesign/theme-switcher";
 import { WordmarkFooter } from "@/components/redesign/wordmark-footer";
+import { TranslationReview } from "@/components/review/translation-review";
 import { TailwindIndicator } from "@/components/tailwind-indicator";
 import { Toaster } from "@/components/ui/toaster";
 import { LandingVoiceControl } from "@/components/voice/landing-voice-control";
 import { I18nProvider } from "@/lib/i18n/client";
 import { localizeHref, locales } from "@/lib/i18n/paths";
 import { clientMessages, getI18n } from "@/lib/i18n/server";
+import { reviewEnabled } from "@/lib/review/enabled";
 
 // The root layout of every page, in both languages: English pages are
 // app/[lang]/… with lang "en" (proxy.ts serves them without the prefix),
@@ -106,7 +108,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   );
 
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html
+      lang={lang}
+      // On staging, reviewers must see the real Finnish, not their browser's
+      // automatic translation of it.
+      translate={reviewEnabled && lang === "fi" ? "no" : undefined}
+      suppressHydrationWarning
+    >
       <head />
       <body
         // Browser extensions write to <body> before React loads (Grammarly adds
@@ -149,6 +157,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <CookieBanner />
               </div>
               <GoogleTag />
+              {/* Staging only: Finnish reviewers suggest better wording. */}
+              {reviewEnabled && lang === "fi" ? <TranslationReview /> : null}
             </div>
           </I18nProvider>
           <Analytics />

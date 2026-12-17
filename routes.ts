@@ -69,4 +69,5 @@ export const publicApiRoutes = [
   "/api/markdown", // the homepage as markdown, for Accept: text/markdown
   "/api/og", // share images
   "/api/well-known", // /.well-known/agent-skills, rewritten here in next.config.js
+  "/api/review", // the translation review tool; 404 on the live site (lib/review/enabled.ts)
 ];

@@ -77,6 +77,11 @@ const nextConfig = {
           { key: "Vary", value: "Accept" },
         ],
       },
+      // Previews (staging.omnia-voice.com among them) copy the live site, so
+      // search engines are told to leave them out.
+      ...(process.env.VERCEL_ENV === "preview"
+        ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
+        : []),
     ];
   },
 }

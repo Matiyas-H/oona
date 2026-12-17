@@ -64,6 +64,12 @@ Claude Code read the proposals in both passes, rejected or rewrote the bad ones 
 
 After that, Claude Code rewrote about 270 strings by hand as Finnish copy rather than translation: the homepage, pricing, contact, and the product and use-case pages. Those strings are shorter and plainer than the model output; when `review.mjs` proposes changes to them, prefer keeping the hand-written version unless the proposal fixes a real error. No native speaker has checked any of it yet.
 
+### Native speakers, on staging
+
+https://staging.omnia-voice.com serves the `feat/finnish` branch. On its Finnish pages a **Review translation** button lets a reviewer click or select any text and see the English it came from, the Finnish now, and a box for how it should read and why (`components/review/translation-review.tsx`). Each suggestion is saved in the project's private Blob store and emailed to `REVIEW_NOTIFY_TO` when that is set in Vercel; **All suggestions** lists them for everyone reviewing. The tool, and its API at `/api/review`, exist only on previews and in `next dev` (`lib/review/enabled.ts`); previews also send `X-Robots-Tag: noindex`.
+
+`node scripts/i18n/suggestions.mjs` downloads them to `messages/suggestions.json` and prints each one with its `ref`: the ID in `fi.json`, or `content/<kind>/<slug>.json#<block>` for a long page (with “a piece of it” when the reviewer picked one cell or list item of that block). Apply the accepted ones there, then run `catalog.mjs` and `check.mjs` as for any copy change.
+
 A native speaker should still read the glossary first, then the pages. To change a term everywhere, fix it in the glossary and run `review.mjs`: it proposes the change wherever the old wording appears. 
 
 The Finnish legal pages say that the English version applies.
